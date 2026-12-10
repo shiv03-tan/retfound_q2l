@@ -1,0 +1,37 @@
+{
+  "n_resamples": 10000,
+  "seed": 42,
+  "resampling": "image-level, paired",
+  "rows": [
+    {
+      "A": "j1_wm_s42",
+      "B": "j0_wm_s42",
+      "modality": "cfp",
+      "n_images": 2225,
+      "F1_A": 0.6941,
+      "F1_B": 0.6595,
+      "diff": 0.0345,
+      "ci_low": 0.0061,
+      "ci_high": 0.0643,
+      "p": 0.0186,
+      "macroAP_A": 0.7676,
+      "macroAP_B": 0.732,
+      "p_holm": 0.0372
+    },
+    {
+      "A": "j1_wm_s42",
+      "B": "j0_wm_s42",
+      "modality": "uwf",
+      "n_images": 2597,
+      "F1_A": 0.7663,
+      "F1_B": 0.7604,
+      "diff": 0.0059,
+      "ci_low": -0.0047,
+      "ci_high": 0.0165,
+      "p": 0.269,
+      "macroAP_A": 0.8193,
+      "macroAP_B": 0.8112,
+      "p_holm": 0.269
+    }
+  ]
+}

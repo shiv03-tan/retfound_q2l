@@ -1,0 +1,2 @@
+epoch,timestamp,train_loss,val_loss,macro_f1,MA_f1,HE_f1,IH_f1,VB_IRMA_f1,NV_f1,VH_f1,RD_f1,lr_backbone,lr_decoder,epoch_time_s,elapsed_s,eta_s,best_macro_f1,checkpoint_saved,checkpoint_path,thresholds_computed,session_remaining_hrs
+1,2026-12-04 22:21:26,0.086949,0.085757,0.2026,0.1809,0.4801,0.4468,0.055,0.1726,0.0831,0.0,2.0000000000000003e-06,2e-05,1275.5,1290.8,94386.9,0.2026,True,outputs\exp_j0_wm_s72\best_model.pth,False,

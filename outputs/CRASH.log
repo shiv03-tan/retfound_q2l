@@ -207,3 +207,1352 @@ Sticky error detected
 Returning 999 (CUDA_ERROR_UNKNOWN) from cuStreamGetCaptureInfo_v3
 
 
+
+======================================================================
+CRASH at 2026-10-24 20:19:49
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1197, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 879, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 321, in train_one_epoch
+    scaler.scale(loss).backward()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUBLAS_STATUS_INTERNAL_ERROR when calling `cublasGemmEx( handle, opa, opb, m, n, k, alpha_ptr, a, CUDA_R_16F, lda, b, CUDA_R_16F, ldb, beta_ptr, c, std::is_same_v<C_Dtype, float> ? CUDA_R_32F : CUDA_R_16F, ldc, compute_type, CUBLAS_GEMM_DEFAULT_TENSOR_OP)`
+
+======================================================================
+CRASH at 2026-10-30 00:00:02
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1197, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 879, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 321, in train_one_epoch
+    scaler.scale(loss).backward()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUBLAS_STATUS_INTERNAL_ERROR when calling `cublasGemmEx( handle, opa, opb, m, n, k, alpha_ptr, a, CUDA_R_16F, lda, b, CUDA_R_16F, ldb, beta_ptr, c, std::is_same_v<C_Dtype, float> ? CUDA_R_32F : CUDA_R_16F, ldc, compute_type, CUBLAS_GEMM_DEFAULT_TENSOR_OP)`
+
+======================================================================
+CRASH at 2026-10-30 00:37:27
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1197, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 879, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 321, in train_one_epoch
+    scaler.scale(loss).backward()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-10-31 09:18:35
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1215, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 606, in main
+    model = Q2LLesionModel(cfg, weights_path=args.backbone_weights)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\src\model.py", line 53, in __init__
+    self.backbone = RETFoundBackbone(
+                    ^^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\src\backbone.py", line 164, in __init__
+    self._load_retfound_weights(weights_path)
+  File "C:\Research\retfound_q2l\src\backbone.py", line 209, in _load_retfound_weights
+    raw = torch.load(weights_path, map_location="cpu", weights_only=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\serialization.py", line 1605, in load
+    return _load(
+           ^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\serialization.py", line 2241, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_weights_only_unpickler.py", line 535, in load
+    self.append(self.persistent_load(pid))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\serialization.py", line 2205, in persistent_load
+    typed_storage = load_tensor(
+                    ^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\serialization.py", line 2148, in load_tensor
+    zip_file.get_storage_from_record(name, nbytes, torch.UntypedStorage)
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-11-02 16:14:04
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1215, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 897, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 392, in train_one_epoch
+    scaler.step(optimizer)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\amp\grad_scaler.py", line 478, in step
+    retval = self._maybe_opt_step(optimizer, optimizer_state, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\amp\grad_scaler.py", line 371, in _maybe_opt_step
+    if not sum(v.item() for v in optimizer_state["found_inf_per_device"].values()):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\amp\grad_scaler.py", line 371, in <genexpr>
+    if not sum(v.item() for v in optimizer_state["found_inf_per_device"].values()):
+               ^^^^^^^^
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-11-11 17:28:09
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 323, in train_one_epoch
+    scaler.scale(loss).backward()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 328, in train_one_epoch
+    _log_oom_and_raise(batch_idx, images, cfg, rt_err)
+  File "C:\Research\retfound_q2l\train.py", line 175, in _log_oom_and_raise
+    raise RuntimeError(
+RuntimeError: CUDA OOM at batch 1387 (see train.log for full diagnostics). Reduce batch_size/grad_accum, enable gradient_checkpointing, or re-freeze early backbone stages.
+
+======================================================================
+CRASH at 2026-11-13 02:38:07
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 957, in main
+    val_metrics = validate(val_model, val_loader, device, cfg, criterion=criterion)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 467, in validate
+    metrics = compute_metrics(all_probs, all_labels, thresholds=None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\src\metrics.py", line 75, in compute_metrics
+    auc = roc_auc_score(y_true, y_prob)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\sklearn\utils\_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\sklearn\metrics\_ranking.py", line 710, in roc_auc_score
+    y_score = check_array(y_score, ensure_2d=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\sklearn\utils\validation.py", line 1087, in check_array
+    _assert_all_finite(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\sklearn\utils\validation.py", line 137, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\sklearn\utils\validation.py", line 186, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input contains NaN.
+
+======================================================================
+CRASH at 2026-11-15 15:49:09
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 323, in train_one_epoch
+    scaler.scale(loss).backward()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-11-15 17:16:29
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 323, in train_one_epoch
+    scaler.scale(loss).backward()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-11-16 15:43:11
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 394, in train_one_epoch
+    scaler.step(optimizer)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\amp\grad_scaler.py", line 478, in step
+    retval = self._maybe_opt_step(optimizer, optimizer_state, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\amp\grad_scaler.py", line 371, in _maybe_opt_step
+    if not sum(v.item() for v in optimizer_state["found_inf_per_device"].values()):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\amp\grad_scaler.py", line 371, in <genexpr>
+    if not sum(v.item() for v in optimizer_state["found_inf_per_device"].values()):
+               ^^^^^^^^
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-11-17 18:30:52
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 323, in train_one_epoch
+    scaler.scale(loss).backward()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-11-19 22:17:45
+======================================================================
+Traceback (most recent call last):
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\random.py", line 235, in fork_rng
+    yield
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 1962, in recompute_fn
+    fn(*args, **kwargs)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\_manipulate.py", line 261, in forward
+    _x = functions[j](_x)
+         ^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\vision_transformer.py", line 155, in forward
+    x = x + self.drop_path1(self.ls1(self.attn(self.norm1(x), attn_mask=attn_mask)))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\layers\attention.py", line 78, in forward
+    qkv = self.qkv(x).reshape(B, N, 3, self.num_heads, self.head_dim).permute(2, 0, 3, 1, 4)
+          ^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 323, in train_one_epoch
+    scaler.scale(loss).backward()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 1369, in unpack_hook
+    _run_fn_with_dynamo_disabled(frame.recompute_fn, *args)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_dynamo\eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 1336, in _run_fn_with_dynamo_disabled
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 1936, in recompute_fn
+    with torch.random.fork_rng(
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\random.py", line 239, in fork_rng
+    device_mod.set_rng_state(device_rng_state, device)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\cuda\random.py", line 76, in set_rng_state
+    _lazy_call(cb)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\cuda\__init__.py", line 522, in _lazy_call
+    callable()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\cuda\random.py", line 74, in cb
+    default_generator.set_state(new_state)
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+The CUDA driver logged these messages, which may provide useful details:
+Sticky error detected
+Returning 2 (CUDA_ERROR_OUT_OF_MEMORY) from cuStreamGetCaptureInfo_v3
+
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 328, in train_one_epoch
+    _log_oom_and_raise(batch_idx, images, cfg, rt_err)
+  File "C:\Research\retfound_q2l\train.py", line 175, in _log_oom_and_raise
+    raise RuntimeError(
+RuntimeError: CUDA OOM at batch 1828 (see train.log for full diagnostics). Reduce batch_size/grad_accum, enable gradient_checkpointing, or re-freeze early backbone stages.
+
+======================================================================
+CRASH at 2026-11-21 00:46:41
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 259, in train_one_epoch
+    for batch_idx, batch in enumerate(loader):
+                            ^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\data\dataloader.py", line 1531, in _next_data
+    return self._process_data(data, worker_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\data\dataloader.py", line 1569, in _process_data
+    data.reraise()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_utils.py", line 803, in reraise
+    raise exception
+MemoryError: Caught MemoryError in DataLoader worker process 2.
+Original Traceback (most recent call last):
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\data\_utils\worker.py", line 375, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Research\retfound_q2l\src\dataset.py", line 234, in __getitem__
+    return self.datasets[i][idx - offset]
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\src\dataset.py", line 198, in __getitem__
+    image = Image.open(img_path).convert("RGB")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\PIL\Image.py", line 1081, in convert
+    return self.copy()
+           ^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\PIL\Image.py", line 1365, in copy
+    return self._new(self.im.copy())
+                     ^^^^^^^^^^^^^^
+MemoryError
+
+
+======================================================================
+CRASH at 2026-11-21 00:47:49
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 259, in train_one_epoch
+    for batch_idx, batch in enumerate(loader):
+                            ^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\data\dataloader.py", line 1531, in _next_data
+    return self._process_data(data, worker_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\data\dataloader.py", line 1569, in _process_data
+    data.reraise()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_utils.py", line 803, in reraise
+    raise exception
+MemoryError: Caught MemoryError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\data\_utils\worker.py", line 375, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Research\retfound_q2l\src\dataset.py", line 234, in __getitem__
+    return self.datasets[i][idx - offset]
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\src\dataset.py", line 198, in __getitem__
+    image = Image.open(img_path).convert("RGB")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\PIL\Image.py", line 1081, in convert
+    return self.copy()
+           ^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\PIL\Image.py", line 1365, in copy
+    return self._new(self.im.copy())
+                     ^^^^^^^^^^^^^^
+MemoryError
+
+
+======================================================================
+CRASH at 2026-11-21 00:48:30
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 310, in train_one_epoch
+    logits = model(images, mod_ids)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\src\model.py", line 110, in forward
+    features = self.backbone(images)          # (B, 1024, 16, 16)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\src\backbone.py", line 488, in forward
+    tokens = self.backbone.forward_features(x)  # (B, 1 + N, 1024)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\vision_transformer.py", line 945, in forward_features
+    x = checkpoint_seq(self.blocks, x)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\_manipulate.py", line 278, in checkpoint_seq
+    x = torch.utils.checkpoint.checkpoint(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_dynamo\eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 606, in checkpoint
+    return _checkpoint_impl(
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 681, in _checkpoint_impl
+    gen.throw(e)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 1988, in _checkpoint_without_reentrant_generator_impl
+    yield
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 678, in _checkpoint_impl
+    ret = function(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\_manipulate.py", line 261, in forward
+    _x = functions[j](_x)
+         ^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\vision_transformer.py", line 156, in forward
+    x = x + self.drop_path2(self.ls2(self.mlp(self.norm2(x))))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\layers\mlp.py", line 49, in forward
+    x = self.act(x)
+        ^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 66.00 MiB. GPU 0 has a total capacity of 11.94 GiB of which 2.93 GiB is free. Process 1924 has 17179869184.00 GiB memory in use. Process 3864 has 17179869184.00 GiB memory in use. Process 8668 has 17179869184.00 GiB memory in use. Process 10680 has 17179869184.00 GiB memory in use. Process 10704 has 17179869184.00 GiB memory in use. Process 8532 has 17179869184.00 GiB memory in use. Process 14212 has 17179869184.00 GiB memory in use. Process 15580 has 17179869184.00 GiB memory in use. Process 17040 has 17179869184.00 GiB memory in use. Process 18076 has 17179869184.00 GiB memory in use. Process 20360 has 17179869184.00 GiB memory in use. Process 1804 has 17179869184.00 GiB memory in use. Process 23660 has 17179869184.00 GiB memory in use. Process 1792 has 17179869184.00 GiB memory in use. Process 19544 has 17179869184.00 GiB memory in use. Process 11704 has 17179869184.00 GiB memory in use. Process 28484 has 17179869184.00 GiB memory in use. Process 28140 has 17179869184.00 GiB memory in use. Process 23556 has 17179869184.00 GiB memory in use. Process 27980 has 17179869184.00 GiB memory in use. Process 15628 has 17179869184.00 GiB memory in use. Process 23252 has 17179869184.00 GiB memory in use. Process 21904 has 17179869184.00 GiB memory in use. Process 13804 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. Of the allocated memory 7.60 GiB is allocated by PyTorch, and 193.35 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 325, in train_one_epoch
+    _log_oom_and_raise(batch_idx, images, cfg, oom_err)
+  File "C:\Research\retfound_q2l\train.py", line 175, in _log_oom_and_raise
+    raise RuntimeError(
+RuntimeError: CUDA OOM at batch 3 (see train.log for full diagnostics). Reduce batch_size/grad_accum, enable gradient_checkpointing, or re-freeze early backbone stages.
+
+======================================================================
+CRASH at 2026-11-21 00:49:12
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 310, in train_one_epoch
+    logits = model(images, mod_ids)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\src\model.py", line 110, in forward
+    features = self.backbone(images)          # (B, 1024, 16, 16)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\src\backbone.py", line 488, in forward
+    tokens = self.backbone.forward_features(x)  # (B, 1 + N, 1024)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\vision_transformer.py", line 945, in forward_features
+    x = checkpoint_seq(self.blocks, x)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\_manipulate.py", line 278, in checkpoint_seq
+    x = torch.utils.checkpoint.checkpoint(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_dynamo\eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 606, in checkpoint
+    return _checkpoint_impl(
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 681, in _checkpoint_impl
+    gen.throw(e)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 1988, in _checkpoint_without_reentrant_generator_impl
+    yield
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 678, in _checkpoint_impl
+    ret = function(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\_manipulate.py", line 261, in forward
+    _x = functions[j](_x)
+         ^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\vision_transformer.py", line 156, in forward
+    x = x + self.drop_path2(self.ls2(self.mlp(self.norm2(x))))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\layers\mlp.py", line 49, in forward
+    x = self.act(x)
+        ^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 66.00 MiB. GPU 0 has a total capacity of 11.94 GiB of which 3.17 GiB is free. Process 1924 has 17179869184.00 GiB memory in use. Process 3864 has 17179869184.00 GiB memory in use. Process 8668 has 17179869184.00 GiB memory in use. Process 10680 has 17179869184.00 GiB memory in use. Process 10704 has 17179869184.00 GiB memory in use. Process 8532 has 17179869184.00 GiB memory in use. Process 14212 has 17179869184.00 GiB memory in use. Process 15580 has 17179869184.00 GiB memory in use. Process 17040 has 17179869184.00 GiB memory in use. Process 18076 has 17179869184.00 GiB memory in use. Process 20360 has 17179869184.00 GiB memory in use. Process 1804 has 17179869184.00 GiB memory in use. Process 23660 has 17179869184.00 GiB memory in use. Process 1792 has 17179869184.00 GiB memory in use. Process 19544 has 17179869184.00 GiB memory in use. Process 11704 has 17179869184.00 GiB memory in use. Process 28484 has 17179869184.00 GiB memory in use. Process 28140 has 17179869184.00 GiB memory in use. Process 23556 has 17179869184.00 GiB memory in use. Process 27980 has 17179869184.00 GiB memory in use. Process 15628 has 17179869184.00 GiB memory in use. Process 23252 has 17179869184.00 GiB memory in use. Process 21904 has 17179869184.00 GiB memory in use. Process 13804 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. Of the allocated memory 7.38 GiB is allocated by PyTorch, and 179.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 325, in train_one_epoch
+    _log_oom_and_raise(batch_idx, images, cfg, oom_err)
+  File "C:\Research\retfound_q2l\train.py", line 175, in _log_oom_and_raise
+    raise RuntimeError(
+RuntimeError: CUDA OOM at batch 3 (see train.log for full diagnostics). Reduce batch_size/grad_accum, enable gradient_checkpointing, or re-freeze early backbone stages.
+
+======================================================================
+CRASH at 2026-11-21 00:49:54
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 310, in train_one_epoch
+    logits = model(images, mod_ids)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\src\model.py", line 110, in forward
+    features = self.backbone(images)          # (B, 1024, 16, 16)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\src\backbone.py", line 488, in forward
+    tokens = self.backbone.forward_features(x)  # (B, 1 + N, 1024)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\vision_transformer.py", line 945, in forward_features
+    x = checkpoint_seq(self.blocks, x)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\_manipulate.py", line 278, in checkpoint_seq
+    x = torch.utils.checkpoint.checkpoint(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_dynamo\eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 606, in checkpoint
+    return _checkpoint_impl(
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 681, in _checkpoint_impl
+    gen.throw(e)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 1988, in _checkpoint_without_reentrant_generator_impl
+    yield
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 678, in _checkpoint_impl
+    ret = function(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\_manipulate.py", line 261, in forward
+    _x = functions[j](_x)
+         ^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\vision_transformer.py", line 156, in forward
+    x = x + self.drop_path2(self.ls2(self.mlp(self.norm2(x))))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\layers\mlp.py", line 49, in forward
+    x = self.act(x)
+        ^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 66.00 MiB. GPU 0 has a total capacity of 11.94 GiB of which 2.85 GiB is free. Process 1924 has 17179869184.00 GiB memory in use. Process 3864 has 17179869184.00 GiB memory in use. Process 8668 has 17179869184.00 GiB memory in use. Process 10680 has 17179869184.00 GiB memory in use. Process 10704 has 17179869184.00 GiB memory in use. Process 8532 has 17179869184.00 GiB memory in use. Process 14212 has 17179869184.00 GiB memory in use. Process 15580 has 17179869184.00 GiB memory in use. Process 17040 has 17179869184.00 GiB memory in use. Process 18076 has 17179869184.00 GiB memory in use. Process 20360 has 17179869184.00 GiB memory in use. Process 1804 has 17179869184.00 GiB memory in use. Process 23660 has 17179869184.00 GiB memory in use. Process 1792 has 17179869184.00 GiB memory in use. Process 19544 has 17179869184.00 GiB memory in use. Process 11704 has 17179869184.00 GiB memory in use. Process 28484 has 17179869184.00 GiB memory in use. Process 28140 has 17179869184.00 GiB memory in use. Process 23556 has 17179869184.00 GiB memory in use. Process 27980 has 17179869184.00 GiB memory in use. Process 15628 has 17179869184.00 GiB memory in use. Process 23252 has 17179869184.00 GiB memory in use. Process 21904 has 17179869184.00 GiB memory in use. Process 13804 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. Of the allocated memory 7.71 GiB is allocated by PyTorch, and 165.02 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 325, in train_one_epoch
+    _log_oom_and_raise(batch_idx, images, cfg, oom_err)
+  File "C:\Research\retfound_q2l\train.py", line 175, in _log_oom_and_raise
+    raise RuntimeError(
+RuntimeError: CUDA OOM at batch 3 (see train.log for full diagnostics). Reduce batch_size/grad_accum, enable gradient_checkpointing, or re-freeze early backbone stages.
+
+======================================================================
+CRASH at 2026-11-21 00:50:40
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 310, in train_one_epoch
+    logits = model(images, mod_ids)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\src\model.py", line 110, in forward
+    features = self.backbone(images)          # (B, 1024, 16, 16)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\src\backbone.py", line 488, in forward
+    tokens = self.backbone.forward_features(x)  # (B, 1 + N, 1024)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\vision_transformer.py", line 945, in forward_features
+    x = checkpoint_seq(self.blocks, x)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\_manipulate.py", line 278, in checkpoint_seq
+    x = torch.utils.checkpoint.checkpoint(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_dynamo\eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 606, in checkpoint
+    return _checkpoint_impl(
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 681, in _checkpoint_impl
+    gen.throw(e)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 1988, in _checkpoint_without_reentrant_generator_impl
+    yield
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\checkpoint.py", line 678, in _checkpoint_impl
+    ret = function(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\_manipulate.py", line 261, in forward
+    _x = functions[j](_x)
+         ^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\models\vision_transformer.py", line 156, in forward
+    x = x + self.drop_path2(self.ls2(self.mlp(self.norm2(x))))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\timm\layers\mlp.py", line 49, in forward
+    x = self.act(x)
+        ^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 66.00 MiB. GPU 0 has a total capacity of 11.94 GiB of which 3.10 GiB is free. Of the allocated memory 7.49 GiB is allocated by PyTorch, and 133.39 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 325, in train_one_epoch
+    _log_oom_and_raise(batch_idx, images, cfg, oom_err)
+  File "C:\Research\retfound_q2l\train.py", line 175, in _log_oom_and_raise
+    raise RuntimeError(
+RuntimeError: CUDA OOM at batch 3 (see train.log for full diagnostics). Reduce batch_size/grad_accum, enable gradient_checkpointing, or re-freeze early backbone stages.
+
+======================================================================
+CRASH at 2026-11-21 00:59:09
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 323, in train_one_epoch
+    scaler.scale(loss).backward()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-11-25 13:55:53
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 323, in train_one_epoch
+    scaler.scale(loss).backward()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-11-26 10:13:57
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 323, in train_one_epoch
+    scaler.scale(loss).backward()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-11-26 20:14:32
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 416, in train_one_epoch
+    total_loss += loss.item() * accum_steps  # undo the 1/accum scaling
+                  ^^^^^^^^^^^
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-11-28 10:53:49
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 323, in train_one_epoch
+    scaler.scale(loss).backward()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 328, in train_one_epoch
+    _log_oom_and_raise(batch_idx, images, cfg, rt_err)
+  File "C:\Research\retfound_q2l\train.py", line 175, in _log_oom_and_raise
+    raise RuntimeError(
+RuntimeError: CUDA OOM at batch 1616 (see train.log for full diagnostics). Reduce batch_size/grad_accum, enable gradient_checkpointing, or re-freeze early backbone stages.
+
+======================================================================
+CRASH at 2026-11-28 11:23:10
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 416, in train_one_epoch
+    total_loss += loss.item() * accum_steps  # undo the 1/accum scaling
+                  ^^^^^^^^^^^
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-11-30 08:33:06
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 323, in train_one_epoch
+    scaler.scale(loss).backward()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-11-30 10:10:38
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 323, in train_one_epoch
+    scaler.scale(loss).backward()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-11-30 10:11:51
+======================================================================
+Traceback (most recent call last):
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1943, in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2184, in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2113, in consume_optional
+    take_action(action, args, option_string)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2003, in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2514, in _get_values
+    self._check_value(action, value)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2573, in _check_value
+    raise ArgumentError(action, msg % args)
+argparse.ArgumentError: argument --experiment/-e: invalid choice: 'a_pool' (choose from a, b, c, d, p0, p1, j0, j1, j3, j4, j5, a_pad, b_pad, p0_pad, p1_pad, j0_pad, j1_pad, j5_pad, a_imnet, b_imnet, p0_imnet, p1_imnet, j0_imnet, j1_imnet, j5_imnet, d_imnet, d_pad)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 531, in main
+    args = parser.parse_args()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1904, in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1914, in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1945, in _parse_known_args2
+    self.error(str(err))
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2650, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2637, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+======================================================================
+CRASH at 2026-11-30 10:11:57
+======================================================================
+Traceback (most recent call last):
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1943, in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2184, in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2113, in consume_optional
+    take_action(action, args, option_string)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2003, in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2514, in _get_values
+    self._check_value(action, value)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2573, in _check_value
+    raise ArgumentError(action, msg % args)
+argparse.ArgumentError: argument --experiment/-e: invalid choice: 'b_pool' (choose from a, b, c, d, p0, p1, j0, j1, j3, j4, j5, a_pad, b_pad, p0_pad, p1_pad, j0_pad, j1_pad, j5_pad, a_imnet, b_imnet, p0_imnet, p1_imnet, j0_imnet, j1_imnet, j5_imnet, d_imnet, d_pad)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 531, in main
+    args = parser.parse_args()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1904, in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1914, in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1945, in _parse_known_args2
+    self.error(str(err))
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2650, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2637, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+======================================================================
+CRASH at 2026-11-30 10:12:02
+======================================================================
+Traceback (most recent call last):
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1943, in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2184, in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2113, in consume_optional
+    take_action(action, args, option_string)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2003, in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2514, in _get_values
+    self._check_value(action, value)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2573, in _check_value
+    raise ArgumentError(action, msg % args)
+argparse.ArgumentError: argument --experiment/-e: invalid choice: 'a_pool' (choose from a, b, c, d, p0, p1, j0, j1, j3, j4, j5, a_pad, b_pad, p0_pad, p1_pad, j0_pad, j1_pad, j5_pad, a_imnet, b_imnet, p0_imnet, p1_imnet, j0_imnet, j1_imnet, j5_imnet, d_imnet, d_pad)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 531, in main
+    args = parser.parse_args()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1904, in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1914, in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1945, in _parse_known_args2
+    self.error(str(err))
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2650, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2637, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+======================================================================
+CRASH at 2026-11-30 10:12:07
+======================================================================
+Traceback (most recent call last):
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1943, in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2184, in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2113, in consume_optional
+    take_action(action, args, option_string)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2003, in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2514, in _get_values
+    self._check_value(action, value)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2573, in _check_value
+    raise ArgumentError(action, msg % args)
+argparse.ArgumentError: argument --experiment/-e: invalid choice: 'b_pool' (choose from a, b, c, d, p0, p1, j0, j1, j3, j4, j5, a_pad, b_pad, p0_pad, p1_pad, j0_pad, j1_pad, j5_pad, a_imnet, b_imnet, p0_imnet, p1_imnet, j0_imnet, j1_imnet, j5_imnet, d_imnet, d_pad)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 531, in main
+    args = parser.parse_args()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1904, in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1914, in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1945, in _parse_known_args2
+    self.error(str(err))
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2650, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2637, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+======================================================================
+CRASH at 2026-11-30 10:12:12
+======================================================================
+Traceback (most recent call last):
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1943, in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2184, in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2113, in consume_optional
+    take_action(action, args, option_string)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2003, in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2514, in _get_values
+    self._check_value(action, value)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2573, in _check_value
+    raise ArgumentError(action, msg % args)
+argparse.ArgumentError: argument --experiment/-e: invalid choice: 'a_pool' (choose from a, b, c, d, p0, p1, j0, j1, j3, j4, j5, a_pad, b_pad, p0_pad, p1_pad, j0_pad, j1_pad, j5_pad, a_imnet, b_imnet, p0_imnet, p1_imnet, j0_imnet, j1_imnet, j5_imnet, d_imnet, d_pad)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 531, in main
+    args = parser.parse_args()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1904, in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1914, in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1945, in _parse_known_args2
+    self.error(str(err))
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2650, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2637, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+======================================================================
+CRASH at 2026-11-30 10:12:18
+======================================================================
+Traceback (most recent call last):
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1943, in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2184, in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2113, in consume_optional
+    take_action(action, args, option_string)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2003, in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2514, in _get_values
+    self._check_value(action, value)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2573, in _check_value
+    raise ArgumentError(action, msg % args)
+argparse.ArgumentError: argument --experiment/-e: invalid choice: 'b_pool' (choose from a, b, c, d, p0, p1, j0, j1, j3, j4, j5, a_pad, b_pad, p0_pad, p1_pad, j0_pad, j1_pad, j5_pad, a_imnet, b_imnet, p0_imnet, p1_imnet, j0_imnet, j1_imnet, j5_imnet, d_imnet, d_pad)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 531, in main
+    args = parser.parse_args()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1904, in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1914, in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 1945, in _parse_known_args2
+    self.error(str(err))
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2650, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\argparse.py", line 2637, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+======================================================================
+CRASH at 2026-11-30 10:13:56
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 323, in train_one_epoch
+    scaler.scale(loss).backward()
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-12-01 16:05:23
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 401, in train_one_epoch
+    ema.update(model)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\src\utils.py", line 254, in update
+    ema_p.data.mul_(self.decay).add_(model_p.data, alpha=1.0 - self.decay)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+
+======================================================================
+CRASH at 2026-12-02 01:23:21
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 394, in train_one_epoch
+    scaler.step(optimizer)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\amp\grad_scaler.py", line 478, in step
+    retval = self._maybe_opt_step(optimizer, optimizer_state, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\amp\grad_scaler.py", line 371, in _maybe_opt_step
+    if not sum(v.item() for v in optimizer_state["found_inf_per_device"].values()):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\amp\grad_scaler.py", line 371, in <genexpr>
+    if not sum(v.item() for v in optimizer_state["found_inf_per_device"].values()):
+               ^^^^^^^^
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-12-04 14:02:56
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 807, in main
+    rank = _checkpoint_rank(cand)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 789, in _checkpoint_rank
+    ck = torch.load(path, map_location="cpu", weights_only=False)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\serialization.py", line 1615, in load
+    return _load(
+           ^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\serialization.py", line 2241, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\serialization.py", line 2205, in persistent_load
+    typed_storage = load_tensor(
+                    ^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\serialization.py", line 2148, in load_tensor
+    zip_file.get_storage_from_record(name, nbytes, torch.UntypedStorage)
+KeyboardInterrupt
+
+======================================================================
+CRASH at 2026-12-04 22:34:05
+======================================================================
+Traceback (most recent call last):
+  File "C:\Research\retfound_q2l\train.py", line 1228, in <module>
+    main()
+  File "C:\Research\retfound_q2l\train.py", line 910, in main
+    train_loss, global_step = train_one_epoch(
+                              ^^^^^^^^^^^^^^^^
+  File "C:\Research\retfound_q2l\train.py", line 394, in train_one_epoch
+    scaler.step(optimizer)
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\amp\grad_scaler.py", line 478, in step
+    retval = self._maybe_opt_step(optimizer, optimizer_state, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\amp\grad_scaler.py", line 371, in _maybe_opt_step
+    if not sum(v.item() for v in optimizer_state["found_inf_per_device"].values()):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\d1121\miniconda3\envs\mmrdr\Lib\site-packages\torch\amp\grad_scaler.py", line 371, in <genexpr>
+    if not sum(v.item() for v in optimizer_state["found_inf_per_device"].values()):
+               ^^^^^^^^
+KeyboardInterrupt

@@ -1,0 +1,39 @@
+14:02:40 | ======================================================================
+14:02:40 | Experiment: exp_a_cfp_wm_s72
+14:02:40 | Description: CFP-only baseline (Q2L + ASL)
+14:02:40 | Modalities: ['cfp']
+14:02:40 | Backbone: RETFound ViT-Large/16 (d=1024, LOCKED)
+14:02:40 | Device: cuda
+14:02:40 | Output: outputs\exp_a_cfp_wm_s72
+14:02:40 | ======================================================================
+14:02:40 | Building dataloaders...
+14:02:40 |   Training seed: 72 (split seed: 42)
+14:02:40 |   Train batches: 972
+14:02:40 |   Val batches:   139
+14:02:40 |   Test (cfp):    2225 samples
+14:02:40 | Building model...
+14:02:40 |   --backbone-weights received: 'C:/Research/retfound_q2l/weights/RETFound_mae_meh.pth'
+14:02:52 |   RETFound checkpoint: RETFound_mae_meh.pth (C:/Research/retfound_q2l/weights/RETFound_mae_meh.pth) — 294/294 backbone params matched, 0 missing, 0 unrecognized unexpected keys — success=True
+14:02:52 |   Backbone: 304,149,504 total, 304,149,504 trainable
+14:02:52 |   Decoder:  46,205,959 total, 46,205,959 trainable
+14:02:52 |   Total:    350,355,463 params, 350,355,463 trainable
+14:02:52 |   Gradient checkpointing: ENABLED (requested=True)
+14:02:52 |   Class-balanced weighting (β=0.999):
+14:02:52 |     MA      :  3046 positives → weight 0.217
+14:02:52 |     HE      :  1855 positives → weight 0.245
+14:02:52 |     IH      :  1796 positives → weight 0.247
+14:02:52 |     VB_IRMA :   173 positives → weight 1.299
+14:02:52 |     NV      :   371 positives → weight 0.666
+14:02:52 |     VH      :   262 positives → weight 0.895
+14:02:52 |     RD      :    62 positives → weight 3.432
+14:02:52 |   ASL: γ+=0.0, γ-=6.0, clip=0.1, reduction=mean
+14:02:52 |   LR backbone: 1e-05
+14:02:52 |   LR decoder:  0.0001
+14:02:52 |   Weight decay: 0.05
+14:02:52 |   Grad accumulation: 2 steps (effective batch=16)
+14:02:52 |   Per-class classifiers: True
+14:02:52 |   Augmentation: CutMix(α=1.0) + MixUp(α=0.8) @ p=0.5
+14:02:52 |   Mixing partners: same modality only
+14:02:52 |   CUDA devices visible to this process: 1 (CUDA_VISIBLE_DEVICES='0') — training on cuda only, no DataParallel/DDP.
+14:02:52 |   No self-imposed session timeout — training runs until Kaggle itself ends the session, or until cfg.epochs / early stopping is reached, whichever comes first. Resuming after a Kaggle-imposed stop is handled entirely by checkpoint auto-detection below, not by any wall-clock budget this process tracks itself.
+14:02:52 |   Mid-epoch checkpoint interval: 200 optimizer steps (enabled) — this, not any timeout prediction, is what makes an abrupt Kaggle kill resumable.

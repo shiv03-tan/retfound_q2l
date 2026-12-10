@@ -12,6 +12,7 @@ import torch.nn as nn
 
 from .backbone import RETFoundBackbone
 from .q2l_decoder import Q2LDecoder
+from .pooled_head import PooledLinearHead
 from .config import Config
 
 
@@ -77,6 +78,15 @@ class Q2LLesionModel(nn.Module):
             add_positional_encoding=cfg.decoder_add_positional_encoding,
             adaptive_query_mode=getattr(cfg, "adaptive_query_mode", "none"),
         )
+        # P0/P1 baselines: replace the Q2L decoder with a pooled linear head
+        head_type = getattr(cfg, "head_type", "q2l")
+        if head_type in ("pooled_shared", "pooled_modality"):
+            self.decoder = PooledLinearHead(
+                d_model=cfg.d_model, num_labels=cfg.num_labels,
+                num_modalities=cfg.num_modalities,
+                per_modality=(head_type == "pooled_modality"),
+                dropout=cfg.dropout,
+            )
 
     def forward(
         self,

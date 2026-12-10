@@ -2,3 +2,12 @@ __pycache__/
 *.pyc 
 *.pth 
 *.zip 
+
+*.pth
+*.pt
+*.ckpt
+*.zip
+weights/
+cache*/
+__pycache__/
+figure_images/

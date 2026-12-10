@@ -1,0 +1,79 @@
+21:59:56 | ======================================================================
+21:59:56 | Experiment: exp_j0_wm_s72
+21:59:56 | Description: Adaptive lesion-query gating: shared (J0)
+21:59:56 | Modalities: ['cfp', 'uwf']
+21:59:56 | Backbone: RETFound ViT-Large/16 (d=1024, LOCKED)
+21:59:56 | Device: cuda
+21:59:56 | Output: outputs\exp_j0_wm_s72
+21:59:56 | ======================================================================
+21:59:56 | Building dataloaders...
+21:59:56 |   Training seed: 72 (split seed: 42)
+21:59:56 |   Train batches: 1945
+21:59:56 |   Val batches:   261
+21:59:56 |   Test (cfp):    2225 samples
+21:59:56 |   Test (uwf):    2597 samples
+21:59:56 | Building model...
+21:59:56 |   --backbone-weights received: 'C:/Research/retfound_q2l/weights/RETFound_mae_meh.pth'
+22:00:04 |   RETFound checkpoint: RETFound_mae_meh.pth (C:/Research/retfound_q2l/weights/RETFound_mae_meh.pth) — 294/294 backbone params matched, 0 missing, 0 unrecognized unexpected keys — success=True
+22:00:04 |   Backbone: 304,149,504 total, 304,149,504 trainable
+22:00:04 |   Decoder:  46,205,959 total, 46,205,959 trainable
+22:00:04 |   Total:    350,355,463 params, 350,355,463 trainable
+22:00:04 |   Gradient checkpointing: ENABLED (requested=True)
+22:00:04 |   Class-balanced weighting (β=0.999):
+22:00:04 |     MA      :  7562 positives → weight 0.535
+22:00:04 |     HE      :  4341 positives → weight 0.541
+22:00:04 |     IH      :  4360 positives → weight 0.541
+22:00:04 |     VB_IRMA :   855 positives → weight 0.929
+22:00:04 |     NV      :  1151 positives → weight 0.781
+22:00:04 |     VH      :  1062 positives → weight 0.816
+22:00:04 |     RD      :   207 positives → weight 2.856
+22:00:04 |   ASL: γ+=0.0, γ-=6.0, clip=0.1, reduction=mean
+22:00:04 |   LR backbone: 1e-05
+22:00:04 |   LR decoder:  0.0001
+22:00:04 |   Weight decay: 0.05
+22:00:04 |   Grad accumulation: 2 steps (effective batch=16)
+22:00:04 |   Per-class classifiers: True
+22:00:04 |   Augmentation: CutMix(α=1.0) + MixUp(α=0.8) @ p=0.5
+22:00:04 |   Mixing partners: same modality only
+22:00:04 |   CUDA devices visible to this process: 1 (CUDA_VISIBLE_DEVICES='0') — training on cuda only, no DataParallel/DDP.
+22:00:04 |   No self-imposed session timeout — training runs until Kaggle itself ends the session, or until cfg.epochs / early stopping is reached, whichever comes first. Resuming after a Kaggle-imposed stop is handled entirely by checkpoint auto-detection below, not by any wall-clock budget this process tracks itself.
+22:00:04 |   Mid-epoch checkpoint interval: 200 optimizer steps (enabled) — this, not any timeout prediction, is what makes an abrupt Kaggle kill resumable.
+22:00:04 | Config saved to outputs\exp_j0_wm_s72\config.json
+22:00:04 | 
+22:00:04 | Starting training...
+22:00:26 |     [mem] batch 0/1945 | alloc=4.33GB reserved=5.41GB peak=5.01GB | RAM=10.41/17.01GB
+22:00:26 |            self_rss=2.39GB children_rss=3.16GB children=4 | gpu0=6.14/11.94GB(100%)
+22:04:20 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.42GB peak=9.25GB | RAM=10.67/17.01GB
+22:04:20 |            self_rss=2.40GB children_rss=3.22GB children=4 | gpu0=9.88/11.94GB(99%)
+22:04:31 |     [checkpoint] mid-epoch save at batch 399 (global_step=200)
+22:08:18 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.42GB peak=9.25GB | RAM=9.45/17.01GB
+22:08:18 |            self_rss=2.17GB children_rss=3.14GB children=4 | gpu0=9.88/11.94GB(100%)
+22:08:36 |     [checkpoint] mid-epoch save at batch 799 (global_step=400)
+22:12:17 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.42GB peak=9.25GB | RAM=9.37/17.01GB
+22:12:17 |            self_rss=2.17GB children_rss=3.14GB children=4 | gpu0=9.88/11.94GB(100%)
+22:12:41 |     [checkpoint] mid-epoch save at batch 1199 (global_step=600)
+22:16:15 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.42GB peak=9.25GB | RAM=9.47/17.01GB
+22:16:15 |            self_rss=2.17GB children_rss=3.13GB children=4 | gpu0=9.88/11.94GB(100%)
+22:16:46 |     [checkpoint] mid-epoch save at batch 1599 (global_step=800)
+22:20:14 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.42GB peak=9.25GB | RAM=9.77/17.01GB
+22:20:14 |            self_rss=2.17GB children_rss=3.10GB children=4 | gpu0=9.89/11.94GB(100%)
+22:21:26 | Epoch 1/75  |  train_loss=0.0869  val_loss=0.0858
+22:21:26 |   Macro F1: 0.2026  (best: 0.2026 @ epoch 1)
+22:21:26 |   MA=0.181  HE=0.480  IH=0.447  VB/IRMA=0.055  NV=0.173  VH=0.083  RD=0.000
+22:21:26 |   LR: backbone=2.0e-06  decoder=2.0e-05
+22:21:26 |   Epoch time: 1275s  |  Elapsed: 21m 30s  |  ETA: 26h 13m 6s
+22:21:26 |   Checkpoint: saved -> outputs\exp_j0_wm_s72\best_model.pth
+22:21:26 |   Thresholds: not yet optimized (runs after training completes)
+22:21:26 |   Resources: RAM=8.80/17.01GB  self_rss=2.20GB  GPU=[gpu0=9.89/11.94GB(9%)]  peak_ram=10.67GB  peak_gpu=7.14GB
+22:21:26 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+22:21:47 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.42GB peak=9.25GB | RAM=10.76/17.01GB
+22:21:47 |            self_rss=2.20GB children_rss=3.22GB children=4 | gpu0=9.89/11.94GB(95%)
+22:22:22 |     [checkpoint] mid-epoch save at batch 51 (global_step=1000)
+22:25:45 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.42GB peak=9.25GB | RAM=9.49/17.01GB
+22:25:45 |            self_rss=2.17GB children_rss=3.13GB children=4 | gpu0=9.89/11.94GB(98%)
+22:26:27 |     [checkpoint] mid-epoch save at batch 451 (global_step=1200)
+22:29:44 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.42GB peak=9.25GB | RAM=9.58/17.01GB
+22:29:44 |            self_rss=2.17GB children_rss=3.10GB children=4 | gpu0=9.89/11.94GB(100%)
+22:30:33 |     [checkpoint] mid-epoch save at batch 851 (global_step=1400)
+22:33:49 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.42GB peak=9.25GB | RAM=10.15/17.01GB
+22:33:49 |            self_rss=2.17GB children_rss=3.11GB children=4 | gpu0=9.90/11.94GB(99%)

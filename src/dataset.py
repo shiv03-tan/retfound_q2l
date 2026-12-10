@@ -28,8 +28,25 @@ from .config import (
 # Transforms
 # ──────────────────────────────────────────────────────────────────────
 
-def get_train_transform(image_size: int = IMAGE_SIZE) -> transforms.Compose:
-    return transforms.Compose([
+class PadToSquare:
+    """Pad a PIL image to a square with black borders, keeping the aspect ratio."""
+
+    def __call__(self, img):
+        w, h = img.size
+        if w == h:
+            return img
+        s = max(w, h)
+        out = Image.new(img.mode, (s, s), 0)
+        out.paste(img, ((s - w) // 2, (s - h) // 2))
+        return out
+
+
+def _pre(preprocess: str):
+    return [PadToSquare()] if preprocess == "pad" else []
+
+
+def get_train_transform(image_size: int = IMAGE_SIZE, preprocess: str = "resize") -> transforms.Compose:
+    return transforms.Compose(_pre(preprocess) + [
         transforms.Resize((image_size, image_size)),
         transforms.RandAugment(num_ops=2, magnitude=9),
         transforms.RandomHorizontalFlip(p=0.5),
@@ -40,8 +57,8 @@ def get_train_transform(image_size: int = IMAGE_SIZE) -> transforms.Compose:
     ])
 
 
-def get_val_transform(image_size: int = IMAGE_SIZE) -> transforms.Compose:
-    return transforms.Compose([
+def get_val_transform(image_size: int = IMAGE_SIZE, preprocess: str = "resize") -> transforms.Compose:
+    return transforms.Compose(_pre(preprocess) + [
         transforms.Resize((image_size, image_size)),
         transforms.ToTensor(),
         transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
@@ -85,7 +102,18 @@ def rand_bbox(size, lam):
     return bbx1, bby1, bbx2, bby2
 
 
-def apply_cutmix(images, labels, alpha=1.0):
+def _mix_partner_index(batch_size, device, group=None):
+    """Random mixing partner for each image; within the same group if given."""
+    if group is None:
+        return torch.randperm(batch_size, device=device)
+    index = torch.arange(batch_size, device=device)
+    for g in torch.unique(group):
+        pos = torch.nonzero(group == g, as_tuple=False).flatten()
+        index[pos] = pos[torch.randperm(pos.numel(), device=device)]
+    return index
+
+
+def apply_cutmix(images, labels, alpha=1.0, group=None):
     """Apply CutMix augmentation to a batch (multi-label safe).
 
     Randomly cuts a patch from a permuted image and pastes it onto the
@@ -105,7 +133,7 @@ def apply_cutmix(images, labels, alpha=1.0):
     """
     lam = np.random.beta(alpha, alpha)
     batch_size = images.size(0)
-    index = torch.randperm(batch_size, device=images.device)
+    index = _mix_partner_index(batch_size, images.device, group)
 
     bbx1, bby1, bbx2, bby2 = rand_bbox(images.size(), lam)
     images[:, :, bbx1:bbx2, bby1:bby2] = images[index, :, bbx1:bbx2, bby1:bby2]
@@ -120,7 +148,7 @@ def apply_cutmix(images, labels, alpha=1.0):
     return images, mixed_labels
 
 
-def apply_mixup(images, labels, alpha=0.8):
+def apply_mixup(images, labels, alpha=0.8, group=None):
     """Apply MixUp augmentation to a batch (multi-label safe).
 
     Linearly blends images and labels from a random permutation.
@@ -139,7 +167,7 @@ def apply_mixup(images, labels, alpha=0.8):
     """
     lam = np.random.beta(alpha, alpha)
     batch_size = images.size(0)
-    index = torch.randperm(batch_size, device=images.device)
+    index = _mix_partner_index(batch_size, images.device, group)
 
     mixed_images = lam * images + (1 - lam) * images[index]
     mixed_labels = lam * labels + (1 - lam) * labels[index]
@@ -516,8 +544,9 @@ def build_dataloaders(cfg: Config):
     """
     project = Path(cfg.project_root)
 
-    train_transform = get_train_transform(IMAGE_SIZE)
-    val_transform = get_val_transform(IMAGE_SIZE)
+    _pp = getattr(cfg, "preprocess", "resize")
+    train_transform = get_train_transform(IMAGE_SIZE, _pp)
+    val_transform = get_val_transform(IMAGE_SIZE, _pp)
 
     def _worker_kwargs():
         """Shared DataLoader worker-lifecycle settings (Mod 4 — hardening).

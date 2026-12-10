@@ -170,6 +170,10 @@ class Config:
     # "gated_content" (J4), "gated_full" (J5). Mutually exclusive with
     # use_modality_conditioning -- Q2LDecoder raises if both are set.
     adaptive_query_mode: str = "none"
+    # "q2l" (default) or "pooled_shared" (P0) / "pooled_modality" (P1)
+    head_type: str = "q2l"
+    # "resize" (default, direct resize) or "pad" (pad to square, then resize)
+    preprocess: str = "resize"
 
     # ── Training ─────────────────────────────────────────────────────
     epochs: int = 75
@@ -291,7 +295,7 @@ class Config:
 # Experiment-specific config factories
 # ──────────────────────────────────────────────────────────────────────
 
-def get_config(experiment: str, project_root: str = ".") -> Config:
+def _get_config_base(experiment: str, project_root: str = ".") -> Config:
     """Return a Config for one of the four planned experiments."""
 
     if experiment == "a":
@@ -330,6 +334,17 @@ def get_config(experiment: str, project_root: str = ".") -> Config:
             use_modality_conditioning=True,
             project_root=project_root,
         )
+    elif experiment in ("p0", "p1"):
+        head = {"p0": "pooled_shared", "p1": "pooled_modality"}[experiment]
+        return Config(
+            experiment=f"exp_{experiment}",
+            description=f"Baseline: RETFound + pooled linear head ({head}, {experiment.upper()})",
+            modalities=["cfp", "uwf"],
+            balanced_sampling=True,
+            use_modality_conditioning=False,
+            head_type=head,
+            project_root=project_root,
+        )
     elif experiment in ("j0", "j1", "j3", "j4", "j5"):
         # Adaptive lesion-query gating pilot ladder. All run joint CFP+UWF
         # training under the SAME balanced-sampling protocol as C/D, so J0
@@ -353,5 +368,24 @@ def get_config(experiment: str, project_root: str = ".") -> Config:
         )
     else:
         raise ValueError(
-            f"Unknown experiment: {experiment!r}. Choose from a/b/c/d/j0/j1/j3/j4/j5."
+            f"Unknown experiment: {experiment!r}. Choose from a/b/c/d/p0/p1/j0/j1/j3/j4/j5."
         )
+
+
+def get_config(experiment: str, project_root: str = ".") -> Config:
+    """Base experiments, plus <exp>_pad (pad-to-square preprocessing) and
+    <exp>_imnet (separate folder for the ImageNet MAE backbone)."""
+    if experiment in ("a_pool", "b_pool"):
+        cfg = _get_config_base(experiment[0], project_root)
+        cfg.experiment = cfg.experiment + "_pool"
+        cfg.head_type = "pooled_shared"
+        cfg.description = cfg.description.replace("Q2L", "pooled linear head")
+        return cfg
+    for suffix in ("_pad", "_imnet"):
+        if experiment.endswith(suffix):
+            cfg = _get_config_base(experiment[: -len(suffix)], project_root)
+            cfg.experiment = cfg.experiment + suffix
+            if suffix == "_pad":
+                cfg.preprocess = "pad"
+            return cfg
+    return _get_config_base(experiment, project_root)

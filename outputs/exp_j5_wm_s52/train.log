@@ -1,0 +1,2045 @@
+12:13:17 | ======================================================================
+12:13:17 | Experiment: exp_j5_wm_s52
+12:13:17 | Description: Adaptive lesion-query gating: gated_full (J5)
+12:13:17 | Modalities: ['cfp', 'uwf']
+12:13:17 | Backbone: RETFound ViT-Large/16 (d=1024, LOCKED)
+12:13:17 | Device: cuda
+12:13:17 | Output: outputs\exp_j5_wm_s52
+12:13:17 | ======================================================================
+12:13:17 | Building dataloaders...
+12:13:17 |   Training seed: 52 (split seed: 42)
+12:13:17 |   Train batches: 1945
+12:13:17 |   Val batches:   261
+12:13:17 |   Test (cfp):    2225 samples
+12:13:17 |   Test (uwf):    2597 samples
+12:13:17 | Building model...
+12:13:17 |   --backbone-weights received: 'C:/Research/retfound_q2l/weights/RETFound_mae_meh.pth'
+12:13:28 |   RETFound checkpoint: RETFound_mae_meh.pth (C:/Research/retfound_q2l/weights/RETFound_mae_meh.pth) — 294/294 backbone params matched, 0 missing, 0 unrecognized unexpected keys — success=True
+12:13:28 |   Backbone: 304,149,504 total, 304,149,504 trainable
+12:13:28 |   Decoder:  46,313,288 total, 46,313,288 trainable
+12:13:28 |   Total:    350,462,792 params, 350,462,792 trainable
+12:13:28 |   Gradient checkpointing: ENABLED (requested=True)
+12:13:29 |   Class-balanced weighting (β=0.999):
+12:13:29 |     MA      :  7562 positives → weight 0.535
+12:13:29 |     HE      :  4341 positives → weight 0.541
+12:13:29 |     IH      :  4360 positives → weight 0.541
+12:13:29 |     VB_IRMA :   855 positives → weight 0.929
+12:13:29 |     NV      :  1151 positives → weight 0.781
+12:13:29 |     VH      :  1062 positives → weight 0.816
+12:13:29 |     RD      :   207 positives → weight 2.856
+12:13:29 |   ASL: γ+=0.0, γ-=6.0, clip=0.1, reduction=mean
+12:13:29 |   LR backbone: 1e-05
+12:13:29 |   LR decoder:  0.0001
+12:13:29 |   Weight decay: 0.05
+12:13:29 |   Grad accumulation: 2 steps (effective batch=16)
+12:13:29 |   Per-class classifiers: True
+12:13:29 |   Augmentation: CutMix(α=1.0) + MixUp(α=0.8) @ p=0.5
+12:13:29 |   Mixing partners: same modality only
+12:13:29 |   CUDA devices visible to this process: 1 (CUDA_VISIBLE_DEVICES='0') — training on cuda only, no DataParallel/DDP.
+12:13:29 |   No self-imposed session timeout — training runs until Kaggle itself ends the session, or until cfg.epochs / early stopping is reached, whichever comes first. Resuming after a Kaggle-imposed stop is handled entirely by checkpoint auto-detection below, not by any wall-clock budget this process tracks itself.
+12:13:29 |   Mid-epoch checkpoint interval: 200 optimizer steps (enabled) — this, not any timeout prediction, is what makes an abrupt Kaggle kill resumable.
+12:13:29 | Config saved to outputs\exp_j5_wm_s52\config.json
+12:13:29 | 
+12:13:29 | Starting training...
+12:13:55 |     [mem] batch 0/1945 | alloc=4.33GB reserved=5.41GB peak=5.01GB | RAM=12.62/17.01GB
+12:13:55 |            self_rss=2.36GB children_rss=3.16GB children=4 | gpu0=7.28/11.94GB(80%)
+12:18:06 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.10/17.01GB
+12:18:06 |            self_rss=2.10GB children_rss=3.17GB children=4 | gpu0=10.11/11.94GB(100%)
+12:18:18 |     [checkpoint] mid-epoch save at batch 399 (global_step=200)
+12:22:16 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.01/17.01GB
+12:22:16 |            self_rss=2.11GB children_rss=3.20GB children=4 | gpu0=10.09/11.94GB(100%)
+12:22:34 |     [checkpoint] mid-epoch save at batch 799 (global_step=400)
+12:26:27 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.55/17.01GB
+12:26:27 |            self_rss=2.10GB children_rss=3.18GB children=4 | gpu0=10.25/11.94GB(100%)
+12:26:54 |     [checkpoint] mid-epoch save at batch 1199 (global_step=600)
+12:30:40 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.71/17.01GB
+12:30:40 |            self_rss=2.11GB children_rss=3.18GB children=4 | gpu0=10.25/11.94GB(99%)
+12:31:14 |     [checkpoint] mid-epoch save at batch 1599 (global_step=800)
+12:34:55 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.99/17.01GB
+12:34:55 |            self_rss=1.56GB children_rss=3.15GB children=4 | gpu0=10.93/11.94GB(97%)
+12:36:41 | Epoch 1/75  |  train_loss=0.1212  val_loss=0.1339
+12:36:41 |   Macro F1: 0.1135  (best: 0.1135 @ epoch 1)
+12:36:41 |   MA=0.606  HE=0.000  IH=0.025  VB/IRMA=0.116  NV=0.012  VH=0.000  RD=0.037
+12:36:41 |   LR: backbone=2.0e-06  decoder=2.0e-05
+12:36:41 |   Epoch time: 1382s  |  Elapsed: 23m 23s  |  ETA: 28h 24m 56s
+12:36:41 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+12:36:41 |   Thresholds: not yet optimized (runs after training completes)
+12:36:41 |   Resources: RAM=11.07/17.01GB  self_rss=0.52GB  GPU=[gpu0=10.98/11.94GB(8%)]  peak_ram=12.99GB  peak_gpu=7.14GB
+12:36:41 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+12:37:13 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.93/17.01GB
+12:37:13 |            self_rss=0.52GB children_rss=3.20GB children=4 | gpu0=10.99/11.94GB(99%)
+12:37:53 |     [checkpoint] mid-epoch save at batch 51 (global_step=1000)
+12:41:28 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.26/17.01GB
+12:41:28 |            self_rss=0.50GB children_rss=3.15GB children=4 | gpu0=10.26/11.94GB(99%)
+12:42:14 |     [checkpoint] mid-epoch save at batch 451 (global_step=1200)
+12:45:42 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.29/17.01GB
+12:45:42 |            self_rss=0.48GB children_rss=3.12GB children=4 | gpu0=10.24/11.94GB(97%)
+12:46:36 |     [checkpoint] mid-epoch save at batch 851 (global_step=1400)
+12:49:57 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.13/17.01GB
+12:49:57 |            self_rss=0.48GB children_rss=3.10GB children=4 | gpu0=10.24/11.94GB(99%)
+12:50:56 |     [checkpoint] mid-epoch save at batch 1251 (global_step=1600)
+12:54:09 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.25/17.01GB
+12:54:09 |            self_rss=0.48GB children_rss=3.13GB children=4 | gpu0=10.31/11.94GB(99%)
+12:55:16 |     [checkpoint] mid-epoch save at batch 1651 (global_step=1800)
+13:00:36 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.10/17.01GB
+13:00:36 |            self_rss=0.62GB children_rss=3.09GB children=4 | gpu0=11.26/11.94GB(81%)
+13:02:28 | Epoch 2/75  |  train_loss=0.0570  val_loss=0.0569
+13:02:28 |   Macro F1: 0.3264  (best: 0.3264 @ epoch 2)
+13:02:28 |   MA=0.701  HE=0.480  IH=0.465  VB/IRMA=0.130  NV=0.153  VH=0.171  RD=0.185
+13:02:28 |   LR: backbone=4.0e-06  decoder=4.0e-05
+13:02:28 |   Epoch time: 1538s  |  Elapsed: 49m 10s  |  ETA: 28h 58m 33s
+13:02:28 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+13:02:28 |   Thresholds: not yet optimized (runs after training completes)
+13:02:28 |   Resources: RAM=9.62/17.01GB  self_rss=1.01GB  GPU=[gpu0=10.09/11.94GB(8%)]  peak_ram=12.99GB  peak_gpu=7.14GB
+13:02:28 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+13:02:55 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.64/17.01GB
+13:02:55 |            self_rss=0.94GB children_rss=3.20GB children=4 | gpu0=10.12/11.94GB(0%)
+13:04:13 |     [checkpoint] mid-epoch save at batch 103 (global_step=2000)
+13:08:42 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.13/17.01GB
+13:08:42 |            self_rss=0.53GB children_rss=3.15GB children=4 | gpu0=11.43/11.94GB(95%)
+13:10:31 |     [checkpoint] mid-epoch save at batch 503 (global_step=2200)
+13:15:16 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.25/17.01GB
+13:15:16 |            self_rss=0.49GB children_rss=3.13GB children=4 | gpu0=11.21/11.94GB(100%)
+13:17:27 |     [checkpoint] mid-epoch save at batch 903 (global_step=2400)
+13:20:15 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.60/17.01GB
+13:20:15 |            self_rss=0.55GB children_rss=3.09GB children=4 | gpu0=10.03/11.94GB(97%)
+13:21:47 |     [checkpoint] mid-epoch save at batch 1303 (global_step=2600)
+13:24:27 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.48/17.01GB
+13:24:27 |            self_rss=0.47GB children_rss=3.07GB children=4 | gpu0=10.00/11.94GB(97%)
+13:26:06 |     [checkpoint] mid-epoch save at batch 1703 (global_step=2800)
+13:28:39 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.36/17.01GB
+13:28:39 |            self_rss=0.47GB children_rss=3.04GB children=4 | gpu0=10.00/11.94GB(96%)
+13:30:11 | Epoch 3/75  |  train_loss=0.0488  val_loss=0.0490
+13:30:11 |   Macro F1: 0.3771  (best: 0.3771 @ epoch 3)
+13:30:11 |   MA=0.701  HE=0.480  IH=0.465  VB/IRMA=0.161  NV=0.215  VH=0.246  RD=0.372
+13:30:11 |   LR: backbone=6.0e-06  decoder=6.0e-05
+13:30:11 |   Epoch time: 1654s  |  Elapsed: 1h 16m 53s  |  ETA: 29h 55m 50s
+13:30:11 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+13:30:11 |   Thresholds: not yet optimized (runs after training completes)
+13:30:11 |   Resources: RAM=9.43/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.00/11.94GB(8%)]  peak_ram=13.13GB  peak_gpu=7.14GB
+13:30:11 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+13:30:36 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.61/17.01GB
+13:30:36 |            self_rss=0.49GB children_rss=3.20GB children=4 | gpu0=10.00/11.94GB(81%)
+13:32:20 |     [checkpoint] mid-epoch save at batch 155 (global_step=3000)
+13:34:48 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.18/17.01GB
+13:34:48 |            self_rss=0.47GB children_rss=3.19GB children=4 | gpu0=10.00/11.94GB(100%)
+13:36:39 |     [checkpoint] mid-epoch save at batch 555 (global_step=3200)
+13:39:00 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.36/17.01GB
+13:39:00 |            self_rss=0.47GB children_rss=3.15GB children=4 | gpu0=10.00/11.94GB(100%)
+13:40:58 |     [checkpoint] mid-epoch save at batch 955 (global_step=3400)
+13:43:12 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.47/17.01GB
+13:43:12 |            self_rss=0.47GB children_rss=3.11GB children=4 | gpu0=10.00/11.94GB(100%)
+13:45:17 |     [checkpoint] mid-epoch save at batch 1355 (global_step=3600)
+13:47:24 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.48/17.01GB
+13:47:24 |            self_rss=0.47GB children_rss=3.13GB children=4 | gpu0=10.00/11.94GB(92%)
+13:49:36 |     [checkpoint] mid-epoch save at batch 1755 (global_step=3800)
+13:51:36 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.34/17.01GB
+13:51:36 |            self_rss=0.47GB children_rss=3.09GB children=4 | gpu0=10.00/11.94GB(81%)
+13:53:08 | Epoch 4/75  |  train_loss=0.0448  val_loss=0.0406
+13:53:08 |   Macro F1: 0.4008  (best: 0.4008 @ epoch 4)
+13:53:08 |   MA=0.701  HE=0.480  IH=0.465  VB/IRMA=0.228  NV=0.312  VH=0.323  RD=0.297
+13:53:08 |   LR: backbone=8.0e-06  decoder=8.0e-05
+13:53:08 |   Epoch time: 1368s  |  Elapsed: 1h 39m 50s  |  ETA: 28h 45m 22s
+13:53:08 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+13:53:08 |   Thresholds: not yet optimized (runs after training completes)
+13:53:08 |   Resources: RAM=9.36/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.00/11.94GB(13%)]  peak_ram=13.13GB  peak_gpu=7.14GB
+13:53:08 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+13:53:32 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.52/17.01GB
+13:53:32 |            self_rss=0.49GB children_rss=3.22GB children=4 | gpu0=10.00/11.94GB(100%)
+13:55:49 |     [checkpoint] mid-epoch save at batch 207 (global_step=4000)
+13:57:44 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.44/17.01GB
+13:57:44 |            self_rss=0.47GB children_rss=3.13GB children=4 | gpu0=10.00/11.94GB(79%)
+14:00:08 |     [checkpoint] mid-epoch save at batch 607 (global_step=4200)
+14:01:56 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.49/17.01GB
+14:01:56 |            self_rss=0.47GB children_rss=3.14GB children=4 | gpu0=10.00/11.94GB(89%)
+14:04:27 |     [checkpoint] mid-epoch save at batch 1007 (global_step=4400)
+14:06:08 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.49/17.01GB
+14:06:08 |            self_rss=0.47GB children_rss=3.07GB children=4 | gpu0=10.00/11.94GB(100%)
+14:08:46 |     [checkpoint] mid-epoch save at batch 1407 (global_step=4600)
+14:10:20 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.46/17.01GB
+14:10:20 |            self_rss=0.47GB children_rss=3.13GB children=4 | gpu0=10.00/11.94GB(100%)
+14:13:05 |     [checkpoint] mid-epoch save at batch 1807 (global_step=4800)
+14:14:32 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.36/17.01GB
+14:14:32 |            self_rss=0.48GB children_rss=3.09GB children=4 | gpu0=10.00/11.94GB(100%)
+14:16:04 | Epoch 5/75  |  train_loss=0.0428  val_loss=0.0343
+14:16:04 |   Macro F1: 0.4186  (best: 0.4186 @ epoch 5)
+14:16:04 |   MA=0.701  HE=0.511  IH=0.465  VB/IRMA=0.235  NV=0.321  VH=0.360  RD=0.338
+14:16:04 |   LR: backbone=1.0e-05  decoder=1.0e-04
+14:16:04 |   Epoch time: 1367s  |  Elapsed: 2h 2m 46s  |  ETA: 27h 49m 7s
+14:16:04 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+14:16:04 |   Thresholds: not yet optimized (runs after training completes)
+14:16:04 |   Resources: RAM=9.37/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.00/11.94GB(13%)]  peak_ram=13.13GB  peak_gpu=7.14GB
+14:16:04 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+14:16:27 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.48/17.01GB
+14:16:27 |            self_rss=0.49GB children_rss=3.22GB children=4 | gpu0=10.00/11.94GB(0%)
+14:19:17 |     [checkpoint] mid-epoch save at batch 259 (global_step=5000)
+14:20:39 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.30/17.01GB
+14:20:39 |            self_rss=0.49GB children_rss=3.16GB children=4 | gpu0=10.00/11.94GB(96%)
+14:23:37 |     [checkpoint] mid-epoch save at batch 659 (global_step=5200)
+14:24:52 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.24/17.01GB
+14:24:52 |            self_rss=0.48GB children_rss=3.16GB children=4 | gpu0=10.00/11.94GB(96%)
+14:27:56 |     [checkpoint] mid-epoch save at batch 1059 (global_step=5400)
+14:29:04 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.44/17.01GB
+14:29:04 |            self_rss=0.49GB children_rss=3.11GB children=4 | gpu0=10.00/11.94GB(100%)
+14:32:15 |     [checkpoint] mid-epoch save at batch 1459 (global_step=5600)
+14:33:16 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.48/17.01GB
+14:33:16 |            self_rss=0.49GB children_rss=3.13GB children=4 | gpu0=10.00/11.94GB(74%)
+14:36:34 |     [checkpoint] mid-epoch save at batch 1859 (global_step=5800)
+14:37:28 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.34/17.01GB
+14:37:28 |            self_rss=0.47GB children_rss=3.09GB children=4 | gpu0=10.00/11.94GB(100%)
+14:39:00 | Epoch 6/75  |  train_loss=0.0417  val_loss=0.0318
+14:39:00 |   Macro F1: 0.4444  (best: 0.4444 @ epoch 6)
+14:39:00 |   MA=0.701  HE=0.545  IH=0.475  VB/IRMA=0.224  NV=0.339  VH=0.469  RD=0.357
+14:39:00 |   LR: backbone=1.0e-05  decoder=1.0e-04
+14:39:00 |   Epoch time: 1368s  |  Elapsed: 2h 25m 43s  |  ETA: 27h 3m 38s
+14:39:00 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+14:39:00 |   Thresholds: not yet optimized (runs after training completes)
+14:39:00 |   Resources: RAM=9.34/17.01GB  self_rss=0.50GB  GPU=[gpu0=10.00/11.94GB(14%)]  peak_ram=13.13GB  peak_gpu=7.14GB
+14:39:00 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+14:39:25 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.65/17.01GB
+14:39:25 |            self_rss=0.50GB children_rss=3.22GB children=4 | gpu0=10.00/11.94GB(100%)
+14:42:47 |     [checkpoint] mid-epoch save at batch 311 (global_step=6000)
+14:43:37 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.48/17.01GB
+14:43:37 |            self_rss=0.49GB children_rss=3.08GB children=4 | gpu0=10.00/11.94GB(100%)
+14:47:06 |     [checkpoint] mid-epoch save at batch 711 (global_step=6200)
+14:47:49 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.55/17.01GB
+14:47:49 |            self_rss=0.49GB children_rss=3.15GB children=4 | gpu0=10.00/11.94GB(83%)
+14:51:25 |     [checkpoint] mid-epoch save at batch 1111 (global_step=6400)
+14:52:01 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.59/17.01GB
+14:52:01 |            self_rss=0.49GB children_rss=3.13GB children=4 | gpu0=10.00/11.94GB(99%)
+14:55:44 |     [checkpoint] mid-epoch save at batch 1511 (global_step=6600)
+14:56:13 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.58/17.01GB
+14:56:13 |            self_rss=0.49GB children_rss=3.11GB children=4 | gpu0=10.00/11.94GB(98%)
+15:00:03 |     [checkpoint] mid-epoch save at batch 1911 (global_step=6800)
+15:00:25 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.64/17.01GB
+15:00:25 |            self_rss=0.49GB children_rss=3.09GB children=4 | gpu0=10.00/11.94GB(100%)
+15:01:56 | Epoch 7/75  |  train_loss=0.0402  val_loss=0.0304
+15:01:56 |   Macro F1: 0.4566  (best: 0.4566 @ epoch 7)
+15:01:56 |   MA=0.701  HE=0.562  IH=0.493  VB/IRMA=0.213  NV=0.345  VH=0.487  RD=0.396
+15:01:56 |   LR: backbone=1.0e-05  decoder=1.0e-04
+15:01:56 |   Epoch time: 1367s  |  Elapsed: 2h 48m 39s  |  ETA: 26h 24m 51s
+15:01:56 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+15:01:56 |   Thresholds: not yet optimized (runs after training completes)
+15:01:56 |   Resources: RAM=9.42/17.01GB  self_rss=0.50GB  GPU=[gpu0=10.00/11.94GB(14%)]  peak_ram=13.13GB  peak_gpu=7.14GB
+15:01:56 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+15:02:20 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.50/17.01GB
+15:02:20 |            self_rss=0.50GB children_rss=3.22GB children=4 | gpu0=10.00/11.94GB(100%)
+15:06:16 |     [checkpoint] mid-epoch save at batch 363 (global_step=7000)
+15:06:32 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.50/17.01GB
+15:06:32 |            self_rss=0.49GB children_rss=3.20GB children=4 | gpu0=10.00/11.94GB(85%)
+15:10:35 |     [checkpoint] mid-epoch save at batch 763 (global_step=7200)
+15:10:44 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.60/17.01GB
+15:10:44 |            self_rss=0.49GB children_rss=3.17GB children=4 | gpu0=10.00/11.94GB(93%)
+15:14:55 |     [checkpoint] mid-epoch save at batch 1163 (global_step=7400)
+15:14:57 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.12/17.01GB
+15:14:57 |            self_rss=0.49GB children_rss=3.11GB children=4 | gpu0=10.00/11.94GB(76%)
+15:19:03 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.60/17.01GB
+15:19:03 |            self_rss=0.47GB children_rss=3.12GB children=4 | gpu0=10.00/11.94GB(100%)
+15:19:13 |     [checkpoint] mid-epoch save at batch 1563 (global_step=7600)
+15:23:15 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.42/17.01GB
+15:23:15 |            self_rss=0.48GB children_rss=3.09GB children=4 | gpu0=10.00/11.94GB(77%)
+15:24:45 | Epoch 8/75  |  train_loss=0.0399  val_loss=0.0293
+15:24:45 |   Macro F1: 0.4732  (best: 0.4732 @ epoch 8)
+15:24:45 |   MA=0.701  HE=0.563  IH=0.496  VB/IRMA=0.212  NV=0.372  VH=0.572  RD=0.396
+15:24:45 |   LR: backbone=1.0e-05  decoder=1.0e-04
+15:24:45 |   Epoch time: 1360s  |  Elapsed: 3h 11m 28s  |  ETA: 25h 48m 46s
+15:24:45 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+15:24:45 |   Thresholds: not yet optimized (runs after training completes)
+15:24:45 |   Resources: RAM=9.40/17.01GB  self_rss=0.50GB  GPU=[gpu0=10.00/11.94GB(12%)]  peak_ram=13.13GB  peak_gpu=7.14GB
+15:24:45 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+15:25:10 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.56/17.01GB
+15:25:10 |            self_rss=0.49GB children_rss=3.26GB children=4 | gpu0=10.00/11.94GB(0%)
+15:25:25 |     [checkpoint] mid-epoch save at batch 15 (global_step=7800)
+15:29:22 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.41/17.01GB
+15:29:22 |            self_rss=0.47GB children_rss=3.08GB children=4 | gpu0=10.00/11.94GB(100%)
+15:29:44 |     [checkpoint] mid-epoch save at batch 415 (global_step=8000)
+15:33:34 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.53/17.01GB
+15:33:34 |            self_rss=0.48GB children_rss=3.10GB children=4 | gpu0=10.00/11.94GB(99%)
+15:34:03 |     [checkpoint] mid-epoch save at batch 815 (global_step=8200)
+15:37:46 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.79/17.01GB
+15:37:46 |            self_rss=0.48GB children_rss=3.16GB children=4 | gpu0=10.00/11.94GB(99%)
+15:38:23 |     [checkpoint] mid-epoch save at batch 1215 (global_step=8400)
+15:41:59 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.66/17.01GB
+15:41:59 |            self_rss=0.48GB children_rss=3.12GB children=4 | gpu0=10.03/11.94GB(97%)
+15:42:43 |     [checkpoint] mid-epoch save at batch 1615 (global_step=8600)
+15:46:12 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.60/17.01GB
+15:46:12 |            self_rss=0.48GB children_rss=3.09GB children=4 | gpu0=10.08/11.94GB(96%)
+15:47:44 | Epoch 9/75  |  train_loss=0.0391  val_loss=0.0287
+15:47:44 |   Macro F1: 0.4814  (best: 0.4814 @ epoch 9)
+15:47:44 |   MA=0.701  HE=0.573  IH=0.494  VB/IRMA=0.212  NV=0.382  VH=0.605  RD=0.402
+15:47:44 |   LR: backbone=9.9e-06  decoder=9.9e-05
+15:47:44 |   Epoch time: 1369s  |  Elapsed: 3h 34m 26s  |  ETA: 25h 19m 42s
+15:47:44 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+15:47:44 |   Thresholds: not yet optimized (runs after training completes)
+15:47:44 |   Resources: RAM=10.55/17.01GB  self_rss=0.50GB  GPU=[gpu0=10.17/11.94GB(6%)]  peak_ram=13.13GB  peak_gpu=7.14GB
+15:47:44 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+15:48:08 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.47/17.01GB
+15:48:08 |            self_rss=0.50GB children_rss=3.22GB children=4 | gpu0=10.16/11.94GB(81%)
+15:48:57 |     [checkpoint] mid-epoch save at batch 67 (global_step=8800)
+15:52:19 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.97/17.01GB
+15:52:19 |            self_rss=0.48GB children_rss=3.17GB children=4 | gpu0=10.11/11.94GB(79%)
+15:53:15 |     [checkpoint] mid-epoch save at batch 467 (global_step=9000)
+15:56:31 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.92/17.01GB
+15:56:31 |            self_rss=0.48GB children_rss=3.23GB children=4 | gpu0=10.09/11.94GB(94%)
+15:57:33 |     [checkpoint] mid-epoch save at batch 867 (global_step=9200)
+16:00:42 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.04/17.01GB
+16:00:42 |            self_rss=0.48GB children_rss=3.16GB children=4 | gpu0=10.08/11.94GB(100%)
+16:01:51 |     [checkpoint] mid-epoch save at batch 1267 (global_step=9400)
+16:04:54 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.00/17.01GB
+16:04:54 |            self_rss=0.47GB children_rss=3.12GB children=4 | gpu0=10.12/11.94GB(92%)
+16:06:13 |     [checkpoint] mid-epoch save at batch 1667 (global_step=9600)
+16:09:09 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.64/17.01GB
+16:09:09 |            self_rss=0.48GB children_rss=3.09GB children=4 | gpu0=10.08/11.94GB(100%)
+16:10:45 | Epoch 10/75  |  train_loss=0.0384  val_loss=0.0280
+16:10:45 |   Macro F1: 0.4992  (best: 0.4992 @ epoch 10)
+16:10:45 |   MA=0.728  HE=0.577  IH=0.557  VB/IRMA=0.218  NV=0.407  VH=0.591  RD=0.416
+16:10:45 |   LR: backbone=9.9e-06  decoder=9.9e-05
+16:10:45 |   Epoch time: 1372s  |  Elapsed: 3h 57m 27s  |  ETA: 24h 53m 37s
+16:10:45 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+16:10:45 |   Thresholds: not yet optimized (runs after training completes)
+16:10:45 |   Resources: RAM=10.67/17.01GB  self_rss=0.50GB  GPU=[gpu0=10.05/11.94GB(7%)]  peak_ram=13.13GB  peak_gpu=7.14GB
+16:10:45 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+16:11:12 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.80/17.01GB
+16:11:12 |            self_rss=0.49GB children_rss=3.22GB children=4 | gpu0=10.05/11.94GB(1%)
+16:12:34 |     [checkpoint] mid-epoch save at batch 119 (global_step=9800)
+16:15:25 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.24/17.01GB
+16:15:25 |            self_rss=0.49GB children_rss=3.19GB children=4 | gpu0=10.13/11.94GB(95%)
+16:16:54 |     [checkpoint] mid-epoch save at batch 519 (global_step=10000)
+16:19:37 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.25/17.01GB
+16:19:37 |            self_rss=0.47GB children_rss=3.24GB children=4 | gpu0=10.13/11.94GB(43%)
+16:21:13 |     [checkpoint] mid-epoch save at batch 919 (global_step=10200)
+16:23:51 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.22/17.01GB
+16:23:51 |            self_rss=0.47GB children_rss=3.20GB children=4 | gpu0=10.30/11.94GB(97%)
+16:25:34 |     [checkpoint] mid-epoch save at batch 1319 (global_step=10400)
+16:28:03 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.97/17.01GB
+16:28:03 |            self_rss=0.49GB children_rss=3.17GB children=4 | gpu0=10.33/11.94GB(100%)
+16:29:53 |     [checkpoint] mid-epoch save at batch 1719 (global_step=10600)
+16:32:15 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.88/17.01GB
+16:32:15 |            self_rss=0.47GB children_rss=3.15GB children=4 | gpu0=10.28/11.94GB(82%)
+16:33:49 | Epoch 11/75  |  train_loss=0.0378  val_loss=0.0276
+16:33:49 |   Macro F1: 0.5040  (best: 0.5040 @ epoch 11)
+16:33:49 |   MA=0.732  HE=0.575  IH=0.562  VB/IRMA=0.216  NV=0.405  VH=0.620  RD=0.418
+16:33:49 |   LR: backbone=9.8e-06  decoder=9.8e-05
+16:33:49 |   Epoch time: 1375s  |  Elapsed: 4h 20m 32s  |  ETA: 24h 29m 34s
+16:33:49 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+16:33:49 |   Thresholds: not yet optimized (runs after training completes)
+16:33:49 |   Resources: RAM=11.92/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.23/11.94GB(8%)]  peak_ram=13.97GB  peak_gpu=7.14GB
+16:33:49 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+16:34:16 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=14.19/17.01GB
+16:34:16 |            self_rss=0.49GB children_rss=3.18GB children=4 | gpu0=10.22/11.94GB(79%)
+16:36:10 |     [checkpoint] mid-epoch save at batch 171 (global_step=10800)
+16:38:27 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.54/17.01GB
+16:38:27 |            self_rss=0.47GB children_rss=3.16GB children=4 | gpu0=10.27/11.94GB(100%)
+16:40:29 |     [checkpoint] mid-epoch save at batch 571 (global_step=11000)
+16:42:40 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=14.31/17.01GB
+16:42:40 |            self_rss=0.47GB children_rss=3.18GB children=4 | gpu0=10.30/11.94GB(100%)
+16:44:49 |     [checkpoint] mid-epoch save at batch 971 (global_step=11200)
+16:46:53 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=14.36/17.01GB
+16:46:53 |            self_rss=0.45GB children_rss=3.20GB children=4 | gpu0=10.32/11.94GB(96%)
+16:49:09 |     [checkpoint] mid-epoch save at batch 1371 (global_step=11400)
+16:51:06 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.81/17.01GB
+16:51:06 |            self_rss=0.45GB children_rss=3.17GB children=4 | gpu0=10.28/11.94GB(93%)
+16:53:28 |     [checkpoint] mid-epoch save at batch 1771 (global_step=11600)
+16:55:18 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.24/17.01GB
+16:55:18 |            self_rss=0.47GB children_rss=3.16GB children=4 | gpu0=10.30/11.94GB(95%)
+16:56:53 | Epoch 12/75  |  train_loss=0.0370  val_loss=0.0273
+16:56:53 |   Macro F1: 0.5126  (best: 0.5126 @ epoch 12)
+16:56:53 |   MA=0.704  HE=0.574  IH=0.577  VB/IRMA=0.217  NV=0.429  VH=0.630  RD=0.457
+16:56:53 |   LR: backbone=9.8e-06  decoder=9.8e-05
+16:56:53 |   Epoch time: 1374s  |  Elapsed: 4h 43m 35s  |  ETA: 24h 5m 30s
+16:56:53 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+16:56:53 |   Thresholds: not yet optimized (runs after training completes)
+16:56:53 |   Resources: RAM=11.12/17.01GB  self_rss=0.47GB  GPU=[gpu0=10.29/11.94GB(6%)]  peak_ram=14.36GB  peak_gpu=7.14GB
+16:56:53 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+16:57:20 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.06/17.01GB
+16:57:20 |            self_rss=0.47GB children_rss=3.21GB children=4 | gpu0=10.23/11.94GB(100%)
+16:59:48 |     [checkpoint] mid-epoch save at batch 223 (global_step=11800)
+17:01:33 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.69/17.01GB
+17:01:33 |            self_rss=0.47GB children_rss=3.20GB children=4 | gpu0=10.44/11.94GB(100%)
+17:04:08 |     [checkpoint] mid-epoch save at batch 623 (global_step=12000)
+17:05:46 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.37/17.01GB
+17:05:46 |            self_rss=0.45GB children_rss=3.17GB children=4 | gpu0=10.38/11.94GB(79%)
+17:08:28 |     [checkpoint] mid-epoch save at batch 1023 (global_step=12200)
+17:09:59 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.54/17.01GB
+17:09:59 |            self_rss=0.47GB children_rss=3.20GB children=4 | gpu0=10.38/11.94GB(82%)
+17:12:47 |     [checkpoint] mid-epoch save at batch 1423 (global_step=12400)
+17:14:12 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.44/17.01GB
+17:14:12 |            self_rss=0.47GB children_rss=3.16GB children=4 | gpu0=10.31/11.94GB(100%)
+17:17:08 |     [checkpoint] mid-epoch save at batch 1823 (global_step=12600)
+17:18:25 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.92/17.01GB
+17:18:25 |            self_rss=0.45GB children_rss=2.98GB children=4 | gpu0=10.45/11.94GB(97%)
+17:20:07 | Epoch 13/75  |  train_loss=0.0369  val_loss=0.0265
+17:20:07 |   Macro F1: 0.5212  (best: 0.5212 @ epoch 13)
+17:20:07 |   MA=0.702  HE=0.592  IH=0.589  VB/IRMA=0.218  NV=0.415  VH=0.648  RD=0.484
+17:20:07 |   LR: backbone=9.7e-06  decoder=9.7e-05
+17:20:07 |   Epoch time: 1385s  |  Elapsed: 5h 6m 50s  |  ETA: 23h 45m 14s
+17:20:07 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+17:20:07 |   Thresholds: not yet optimized (runs after training completes)
+17:20:07 |   Resources: RAM=11.63/17.01GB  self_rss=0.47GB  GPU=[gpu0=10.50/11.94GB(9%)]  peak_ram=14.36GB  peak_gpu=7.14GB
+17:20:07 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+17:20:37 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.36/17.01GB
+17:20:37 |            self_rss=0.47GB children_rss=3.19GB children=4 | gpu0=10.49/11.94GB(99%)
+17:23:40 |     [checkpoint] mid-epoch save at batch 275 (global_step=12800)
+17:24:54 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=15.12/17.01GB
+17:24:54 |            self_rss=0.47GB children_rss=3.17GB children=4 | gpu0=10.49/11.94GB(77%)
+17:28:05 |     [checkpoint] mid-epoch save at batch 675 (global_step=13000)
+17:29:11 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=15.36/17.01GB
+17:29:11 |            self_rss=0.47GB children_rss=1.97GB children=4 | gpu0=10.31/11.94GB(100%)
+17:32:27 |     [checkpoint] mid-epoch save at batch 1075 (global_step=13200)
+17:33:26 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=15.61/17.01GB
+17:33:26 |            self_rss=0.45GB children_rss=1.06GB children=4 | gpu0=10.28/11.94GB(82%)
+17:36:49 |     [checkpoint] mid-epoch save at batch 1475 (global_step=13400)
+17:37:40 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.02/17.01GB
+17:37:40 |            self_rss=0.45GB children_rss=0.89GB children=4 | gpu0=10.29/11.94GB(100%)
+17:41:09 |     [checkpoint] mid-epoch save at batch 1875 (global_step=13600)
+17:41:53 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=9.99/17.01GB
+17:41:53 |            self_rss=0.45GB children_rss=0.87GB children=4 | gpu0=10.29/11.94GB(100%)
+17:43:27 | Epoch 14/75  |  train_loss=0.0366  val_loss=0.0265
+17:43:27 |   Macro F1: 0.5243  (best: 0.5243 @ epoch 14)
+17:43:27 |   MA=0.722  HE=0.611  IH=0.604  VB/IRMA=0.219  NV=0.419  VH=0.653  RD=0.443
+17:43:27 |   LR: backbone=9.6e-06  decoder=9.6e-05
+17:43:27 |   Epoch time: 1391s  |  Elapsed: 5h 30m 10s  |  ETA: 23h 25m 53s
+17:43:27 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+17:43:27 |   Thresholds: not yet optimized (runs after training completes)
+17:43:27 |   Resources: RAM=9.93/17.01GB  self_rss=0.47GB  GPU=[gpu0=10.26/11.94GB(8%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+17:43:27 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+17:43:52 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.09/17.01GB
+17:43:52 |            self_rss=0.47GB children_rss=3.22GB children=4 | gpu0=10.26/11.94GB(100%)
+17:47:25 |     [checkpoint] mid-epoch save at batch 327 (global_step=13800)
+17:48:04 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.90/17.01GB
+17:48:04 |            self_rss=0.46GB children_rss=3.15GB children=4 | gpu0=10.24/11.94GB(100%)
+17:51:44 |     [checkpoint] mid-epoch save at batch 727 (global_step=14000)
+17:52:16 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.88/17.01GB
+17:52:16 |            self_rss=0.46GB children_rss=3.14GB children=4 | gpu0=10.24/11.94GB(97%)
+17:56:04 |     [checkpoint] mid-epoch save at batch 1127 (global_step=14200)
+17:56:29 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.11/17.01GB
+17:56:29 |            self_rss=0.46GB children_rss=3.10GB children=4 | gpu0=10.24/11.94GB(100%)
+18:00:23 |     [checkpoint] mid-epoch save at batch 1527 (global_step=14400)
+18:00:41 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.37/17.01GB
+18:00:41 |            self_rss=0.47GB children_rss=3.10GB children=4 | gpu0=10.24/11.94GB(97%)
+18:04:42 |     [checkpoint] mid-epoch save at batch 1927 (global_step=14600)
+18:04:54 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.38/17.01GB
+18:04:54 |            self_rss=0.47GB children_rss=3.08GB children=4 | gpu0=10.24/11.94GB(82%)
+18:06:26 | Epoch 15/75  |  train_loss=0.0366  val_loss=0.0261
+18:06:26 |   Macro F1: 0.5399  (best: 0.5399 @ epoch 15)
+18:06:26 |   MA=0.777  HE=0.615  IH=0.610  VB/IRMA=0.219  NV=0.438  VH=0.639  RD=0.480
+18:06:26 |   LR: backbone=9.5e-06  decoder=9.5e-05
+18:06:26 |   Epoch time: 1369s  |  Elapsed: 5h 53m 8s  |  ETA: 22h 58m 47s
+18:06:26 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+18:06:26 |   Thresholds: not yet optimized (runs after training completes)
+18:06:26 |   Resources: RAM=9.95/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.24/11.94GB(8%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+18:06:26 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+18:06:50 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.18/17.01GB
+18:06:50 |            self_rss=0.48GB children_rss=3.19GB children=4 | gpu0=10.24/11.94GB(1%)
+18:10:56 |     [checkpoint] mid-epoch save at batch 379 (global_step=14800)
+18:11:02 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.20/17.01GB
+18:11:02 |            self_rss=0.47GB children_rss=3.18GB children=4 | gpu0=10.20/11.94GB(99%)
+18:15:09 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.13/17.01GB
+18:15:09 |            self_rss=0.46GB children_rss=3.19GB children=4 | gpu0=10.20/11.94GB(73%)
+18:15:16 |     [checkpoint] mid-epoch save at batch 779 (global_step=15000)
+18:19:21 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.12/17.01GB
+18:19:21 |            self_rss=0.46GB children_rss=3.20GB children=4 | gpu0=10.19/11.94GB(100%)
+18:19:35 |     [checkpoint] mid-epoch save at batch 1179 (global_step=15200)
+18:23:33 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.19/17.01GB
+18:23:33 |            self_rss=0.46GB children_rss=3.11GB children=4 | gpu0=10.19/11.94GB(97%)
+18:23:54 |     [checkpoint] mid-epoch save at batch 1579 (global_step=15400)
+18:27:46 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.37/17.01GB
+18:27:46 |            self_rss=0.46GB children_rss=3.08GB children=4 | gpu0=10.19/11.94GB(81%)
+18:29:17 | Epoch 16/75  |  train_loss=0.0360  val_loss=0.0260
+18:29:17 |   Macro F1: 0.5430  (best: 0.5430 @ epoch 16)
+18:29:17 |   MA=0.770  HE=0.602  IH=0.621  VB/IRMA=0.218  NV=0.444  VH=0.653  RD=0.493
+18:29:17 |   LR: backbone=9.4e-06  decoder=9.4e-05
+18:29:17 |   Epoch time: 1362s  |  Elapsed: 6h 15m 59s  |  ETA: 22h 30m 57s
+18:29:17 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+18:29:17 |   Thresholds: not yet optimized (runs after training completes)
+18:29:17 |   Resources: RAM=10.29/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.19/11.94GB(15%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+18:29:17 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+18:29:42 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.56/17.01GB
+18:29:42 |            self_rss=0.48GB children_rss=3.22GB children=4 | gpu0=10.19/11.94GB(100%)
+18:30:08 |     [checkpoint] mid-epoch save at batch 31 (global_step=15600)
+18:33:55 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.31/17.01GB
+18:33:55 |            self_rss=0.46GB children_rss=3.15GB children=4 | gpu0=10.19/11.94GB(96%)
+18:34:28 |     [checkpoint] mid-epoch save at batch 431 (global_step=15800)
+18:38:07 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.32/17.01GB
+18:38:07 |            self_rss=0.46GB children_rss=3.14GB children=4 | gpu0=10.19/11.94GB(91%)
+18:38:48 |     [checkpoint] mid-epoch save at batch 831 (global_step=16000)
+18:42:20 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.41/17.01GB
+18:42:20 |            self_rss=0.46GB children_rss=3.11GB children=4 | gpu0=10.19/11.94GB(99%)
+18:43:07 |     [checkpoint] mid-epoch save at batch 1231 (global_step=16200)
+18:46:33 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.18/17.01GB
+18:46:33 |            self_rss=0.46GB children_rss=3.14GB children=4 | gpu0=10.19/11.94GB(97%)
+18:47:26 |     [checkpoint] mid-epoch save at batch 1631 (global_step=16400)
+18:50:45 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.37/17.01GB
+18:50:45 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.19/11.94GB(97%)
+18:52:14 | Epoch 17/75  |  train_loss=0.0358  val_loss=0.0263
+18:52:14 |   Macro F1: 0.5405  (best: 0.5430 @ epoch —)
+18:52:14 |   MA=0.768  HE=0.594  IH=0.627  VB/IRMA=0.229  NV=0.439  VH=0.641  RD=0.486
+18:52:14 |   LR: backbone=9.3e-06  decoder=9.3e-05
+18:52:14 |   Epoch time: 1371s  |  Elapsed: 6h 38m 56s  |  ETA: 22h 7m 12s
+18:52:14 |   Checkpoint: not saved (val F1 below best)
+18:52:14 |   Thresholds: not yet optimized (runs after training completes)
+18:52:14 |   Resources: RAM=10.19/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.19/11.94GB(6%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+18:52:14 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+18:52:37 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.32/17.01GB
+18:52:37 |            self_rss=0.48GB children_rss=3.19GB children=4 | gpu0=10.19/11.94GB(100%)
+18:53:36 |     [checkpoint] mid-epoch save at batch 83 (global_step=16600)
+18:56:49 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.16/17.01GB
+18:56:49 |            self_rss=0.46GB children_rss=3.17GB children=4 | gpu0=10.19/11.94GB(80%)
+18:57:55 |     [checkpoint] mid-epoch save at batch 483 (global_step=16800)
+19:01:02 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.28/17.01GB
+19:01:02 |            self_rss=0.46GB children_rss=3.21GB children=4 | gpu0=10.20/11.94GB(96%)
+19:02:15 |     [checkpoint] mid-epoch save at batch 883 (global_step=17000)
+19:05:15 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.21/17.01GB
+19:05:15 |            self_rss=0.46GB children_rss=3.17GB children=4 | gpu0=10.20/11.94GB(100%)
+19:06:34 |     [checkpoint] mid-epoch save at batch 1283 (global_step=17200)
+19:09:27 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.35/17.01GB
+19:09:27 |            self_rss=0.46GB children_rss=3.18GB children=4 | gpu0=10.20/11.94GB(100%)
+19:10:53 |     [checkpoint] mid-epoch save at batch 1683 (global_step=17400)
+19:13:38 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.38/17.01GB
+19:13:38 |            self_rss=0.46GB children_rss=3.08GB children=4 | gpu0=10.20/11.94GB(98%)
+19:15:10 | Epoch 18/75  |  train_loss=0.0356  val_loss=0.0263
+19:15:10 |   Macro F1: 0.5477  (best: 0.5477 @ epoch 18)
+19:15:10 |   MA=0.764  HE=0.616  IH=0.627  VB/IRMA=0.233  NV=0.450  VH=0.664  RD=0.479
+19:15:10 |   LR: backbone=9.2e-06  decoder=9.2e-05
+19:15:10 |   Epoch time: 1367s  |  Elapsed: 7h 1m 53s  |  ETA: 21h 42m 44s
+19:15:10 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+19:15:10 |   Thresholds: not yet optimized (runs after training completes)
+19:15:10 |   Resources: RAM=10.35/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.20/11.94GB(11%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+19:15:10 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+19:15:34 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.45/17.01GB
+19:15:34 |            self_rss=0.48GB children_rss=3.19GB children=4 | gpu0=10.20/11.94GB(100%)
+19:17:05 |     [checkpoint] mid-epoch save at batch 135 (global_step=17600)
+19:19:45 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.25/17.01GB
+19:19:45 |            self_rss=0.46GB children_rss=3.24GB children=4 | gpu0=10.20/11.94GB(99%)
+19:21:24 |     [checkpoint] mid-epoch save at batch 535 (global_step=17800)
+19:23:57 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.47/17.01GB
+19:23:57 |            self_rss=0.46GB children_rss=3.10GB children=4 | gpu0=10.20/11.94GB(100%)
+19:25:42 |     [checkpoint] mid-epoch save at batch 935 (global_step=18000)
+19:28:08 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.50/17.01GB
+19:28:08 |            self_rss=0.46GB children_rss=3.11GB children=4 | gpu0=10.20/11.94GB(100%)
+19:30:00 |     [checkpoint] mid-epoch save at batch 1335 (global_step=18200)
+19:32:20 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.45/17.01GB
+19:32:20 |            self_rss=0.46GB children_rss=3.14GB children=4 | gpu0=10.20/11.94GB(95%)
+19:34:19 |     [checkpoint] mid-epoch save at batch 1735 (global_step=18400)
+19:36:31 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.55/17.01GB
+19:36:31 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.20/11.94GB(97%)
+19:38:03 | Epoch 19/75  |  train_loss=0.0351  val_loss=0.0261
+19:38:03 |   Macro F1: 0.5526  (best: 0.5526 @ epoch 19)
+19:38:03 |   MA=0.768  HE=0.613  IH=0.624  VB/IRMA=0.238  NV=0.459  VH=0.651  RD=0.515
+19:38:03 |   LR: backbone=9.0e-06  decoder=9.0e-05
+19:38:03 |   Epoch time: 1364s  |  Elapsed: 7h 24m 45s  |  ETA: 21h 17m 48s
+19:38:03 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+19:38:03 |   Thresholds: not yet optimized (runs after training completes)
+19:38:03 |   Resources: RAM=10.37/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.20/11.94GB(8%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+19:38:03 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+19:38:27 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.48/17.01GB
+19:38:27 |            self_rss=0.48GB children_rss=3.24GB children=4 | gpu0=10.20/11.94GB(95%)
+19:40:31 |     [checkpoint] mid-epoch save at batch 187 (global_step=18600)
+19:42:39 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.48/17.01GB
+19:42:39 |            self_rss=0.46GB children_rss=3.19GB children=4 | gpu0=10.20/11.94GB(100%)
+19:44:50 |     [checkpoint] mid-epoch save at batch 587 (global_step=18800)
+19:46:51 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.46/17.01GB
+19:46:51 |            self_rss=0.46GB children_rss=3.16GB children=4 | gpu0=10.20/11.94GB(99%)
+19:49:09 |     [checkpoint] mid-epoch save at batch 987 (global_step=19000)
+19:51:02 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.52/17.01GB
+19:51:02 |            self_rss=0.46GB children_rss=3.20GB children=4 | gpu0=10.20/11.94GB(100%)
+19:53:27 |     [checkpoint] mid-epoch save at batch 1387 (global_step=19200)
+19:55:14 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.61/17.01GB
+19:55:14 |            self_rss=0.48GB children_rss=3.10GB children=4 | gpu0=10.20/11.94GB(83%)
+19:57:45 |     [checkpoint] mid-epoch save at batch 1787 (global_step=19400)
+19:59:25 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.64/17.01GB
+19:59:25 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.20/11.94GB(100%)
+20:00:54 | Epoch 20/75  |  train_loss=0.0352  val_loss=0.0260
+20:00:54 |   Macro F1: 0.5462  (best: 0.5526 @ epoch —)
+20:00:54 |   MA=0.769  HE=0.624  IH=0.631  VB/IRMA=0.229  NV=0.455  VH=0.629  RD=0.486
+20:00:54 |   LR: backbone=8.9e-06  decoder=8.9e-05
+20:00:54 |   Epoch time: 1364s  |  Elapsed: 7h 47m 36s  |  ETA: 20h 53m 43s
+20:00:54 |   Checkpoint: not saved (val F1 below best)
+20:00:54 |   Thresholds: not yet optimized (runs after training completes)
+20:00:54 |   Resources: RAM=10.57/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.20/11.94GB(6%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+20:00:54 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+20:01:17 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.73/17.01GB
+20:01:17 |            self_rss=0.48GB children_rss=3.18GB children=4 | gpu0=10.20/11.94GB(80%)
+20:03:54 |     [checkpoint] mid-epoch save at batch 239 (global_step=19600)
+20:05:29 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.47/17.01GB
+20:05:29 |            self_rss=0.46GB children_rss=3.19GB children=4 | gpu0=10.20/11.94GB(100%)
+20:08:13 |     [checkpoint] mid-epoch save at batch 639 (global_step=19800)
+20:09:40 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.65/17.01GB
+20:09:40 |            self_rss=0.48GB children_rss=3.14GB children=4 | gpu0=10.20/11.94GB(93%)
+20:12:31 |     [checkpoint] mid-epoch save at batch 1039 (global_step=20000)
+20:13:52 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.61/17.01GB
+20:13:52 |            self_rss=0.48GB children_rss=3.11GB children=4 | gpu0=10.20/11.94GB(97%)
+20:16:50 |     [checkpoint] mid-epoch save at batch 1439 (global_step=20200)
+20:18:03 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.61/17.01GB
+20:18:03 |            self_rss=0.46GB children_rss=3.12GB children=4 | gpu0=10.20/11.94GB(100%)
+20:21:08 |     [checkpoint] mid-epoch save at batch 1839 (global_step=20400)
+20:22:15 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.58/17.01GB
+20:22:15 |            self_rss=0.48GB children_rss=3.08GB children=4 | gpu0=10.20/11.94GB(100%)
+20:23:43 | Epoch 21/75  |  train_loss=0.0347  val_loss=0.0259
+20:23:43 |   Macro F1: 0.5475  (best: 0.5526 @ epoch —)
+20:23:43 |   MA=0.766  HE=0.620  IH=0.622  VB/IRMA=0.233  NV=0.451  VH=0.658  RD=0.483
+20:23:43 |   LR: backbone=8.8e-06  decoder=8.8e-05
+20:23:43 |   Epoch time: 1364s  |  Elapsed: 8h 10m 26s  |  ETA: 20h 29m 51s
+20:23:43 |   Checkpoint: not saved (val F1 below best)
+20:23:43 |   Thresholds: not yet optimized (runs after training completes)
+20:23:43 |   Resources: RAM=10.42/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.20/11.94GB(6%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+20:23:43 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+20:24:06 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.67/17.01GB
+20:24:06 |            self_rss=0.48GB children_rss=3.23GB children=4 | gpu0=10.20/11.94GB(61%)
+20:27:16 |     [checkpoint] mid-epoch save at batch 291 (global_step=20600)
+20:28:18 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.49/17.01GB
+20:28:18 |            self_rss=0.48GB children_rss=3.21GB children=4 | gpu0=10.20/11.94GB(99%)
+20:31:35 |     [checkpoint] mid-epoch save at batch 691 (global_step=20800)
+20:32:29 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.39/17.01GB
+20:32:29 |            self_rss=0.46GB children_rss=3.18GB children=4 | gpu0=10.20/11.94GB(97%)
+20:35:53 |     [checkpoint] mid-epoch save at batch 1091 (global_step=21000)
+20:36:41 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.59/17.01GB
+20:36:41 |            self_rss=0.48GB children_rss=3.20GB children=4 | gpu0=10.20/11.94GB(97%)
+20:40:12 |     [checkpoint] mid-epoch save at batch 1491 (global_step=21200)
+20:40:52 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.85/17.01GB
+20:40:52 |            self_rss=0.48GB children_rss=3.18GB children=4 | gpu0=10.20/11.94GB(96%)
+20:44:30 |     [checkpoint] mid-epoch save at batch 1891 (global_step=21400)
+20:45:04 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.84/17.01GB
+20:45:04 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.20/11.94GB(82%)
+20:46:36 | Epoch 22/75  |  train_loss=0.0348  val_loss=0.0258
+20:46:36 |   Macro F1: 0.5563  (best: 0.5563 @ epoch 22)
+20:46:36 |   MA=0.752  HE=0.646  IH=0.635  VB/IRMA=0.232  NV=0.462  VH=0.657  RD=0.511
+20:46:36 |   LR: backbone=8.6e-06  decoder=8.6e-05
+20:46:36 |   Epoch time: 1363s  |  Elapsed: 8h 33m 18s  |  ETA: 20h 6m 17s
+20:46:36 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+20:46:36 |   Thresholds: not yet optimized (runs after training completes)
+20:46:36 |   Resources: RAM=10.47/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.20/11.94GB(15%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+20:46:36 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+20:47:00 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.75/17.01GB
+20:47:00 |            self_rss=0.48GB children_rss=3.19GB children=4 | gpu0=10.20/11.94GB(76%)
+20:50:42 |     [checkpoint] mid-epoch save at batch 343 (global_step=21600)
+20:51:11 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.59/17.01GB
+20:51:11 |            self_rss=0.48GB children_rss=3.22GB children=4 | gpu0=10.20/11.94GB(99%)
+20:55:01 |     [checkpoint] mid-epoch save at batch 743 (global_step=21800)
+20:55:22 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.79/17.01GB
+20:55:22 |            self_rss=0.48GB children_rss=3.11GB children=4 | gpu0=10.20/11.94GB(94%)
+20:59:19 |     [checkpoint] mid-epoch save at batch 1143 (global_step=22000)
+20:59:34 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.77/17.01GB
+20:59:34 |            self_rss=0.48GB children_rss=3.13GB children=4 | gpu0=10.20/11.94GB(100%)
+21:03:37 |     [checkpoint] mid-epoch save at batch 1543 (global_step=22200)
+21:03:45 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.89/17.01GB
+21:03:45 |            self_rss=0.48GB children_rss=3.14GB children=4 | gpu0=10.20/11.94GB(100%)
+21:07:56 |     [checkpoint] mid-epoch save at batch 1943 (global_step=22400)
+21:07:57 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.11/17.01GB
+21:07:57 |            self_rss=0.48GB children_rss=3.09GB children=4 | gpu0=10.20/11.94GB(100%)
+21:09:28 | Epoch 23/75  |  train_loss=0.0346  val_loss=0.0258
+21:09:28 |   Macro F1: 0.5576  (best: 0.5576 @ epoch 23)
+21:09:28 |   MA=0.779  HE=0.652  IH=0.632  VB/IRMA=0.235  NV=0.445  VH=0.630  RD=0.529
+21:09:28 |   LR: backbone=8.5e-06  decoder=8.5e-05
+21:09:28 |   Epoch time: 1364s  |  Elapsed: 8h 56m 11s  |  ETA: 19h 43m 7s
+21:09:28 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+21:09:28 |   Thresholds: not yet optimized (runs after training completes)
+21:09:28 |   Resources: RAM=10.44/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.20/11.94GB(13%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+21:09:28 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+21:09:52 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.75/17.01GB
+21:09:52 |            self_rss=0.48GB children_rss=3.21GB children=4 | gpu0=10.20/11.94GB(82%)
+21:13:58 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.79/17.01GB
+21:13:58 |            self_rss=0.46GB children_rss=3.15GB children=4 | gpu0=10.20/11.94GB(99%)
+21:14:08 |     [checkpoint] mid-epoch save at batch 395 (global_step=22600)
+21:18:10 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.65/17.01GB
+21:18:10 |            self_rss=0.46GB children_rss=3.20GB children=4 | gpu0=10.20/11.94GB(99%)
+21:18:27 |     [checkpoint] mid-epoch save at batch 795 (global_step=22800)
+21:22:21 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.58/17.01GB
+21:22:21 |            self_rss=0.46GB children_rss=3.19GB children=4 | gpu0=10.20/11.94GB(100%)
+21:22:45 |     [checkpoint] mid-epoch save at batch 1195 (global_step=23000)
+21:26:33 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.64/17.01GB
+21:26:33 |            self_rss=0.46GB children_rss=3.13GB children=4 | gpu0=10.20/11.94GB(90%)
+21:27:04 |     [checkpoint] mid-epoch save at batch 1595 (global_step=23200)
+21:30:45 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.58/17.01GB
+21:30:45 |            self_rss=0.46GB children_rss=3.08GB children=4 | gpu0=10.20/11.94GB(100%)
+21:32:14 | Epoch 24/75  |  train_loss=0.0355  val_loss=0.0257
+21:32:14 |   Macro F1: 0.5520  (best: 0.5576 @ epoch —)
+21:32:14 |   MA=0.775  HE=0.656  IH=0.629  VB/IRMA=0.234  NV=0.447  VH=0.633  RD=0.490
+21:32:14 |   LR: backbone=8.3e-06  decoder=8.3e-05
+21:32:14 |   Epoch time: 1359s  |  Elapsed: 9h 18m 56s  |  ETA: 19h 18m 55s
+21:32:14 |   Checkpoint: not saved (val F1 below best)
+21:32:14 |   Thresholds: not yet optimized (runs after training completes)
+21:32:14 |   Resources: RAM=10.54/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.20/11.94GB(3%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+21:32:14 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+21:32:37 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.64/17.01GB
+21:32:37 |            self_rss=0.48GB children_rss=3.19GB children=4 | gpu0=10.20/11.94GB(100%)
+21:33:13 |     [checkpoint] mid-epoch save at batch 47 (global_step=23400)
+21:36:49 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.54/17.01GB
+21:36:49 |            self_rss=0.46GB children_rss=3.19GB children=4 | gpu0=10.20/11.94GB(79%)
+21:37:31 |     [checkpoint] mid-epoch save at batch 447 (global_step=23600)
+21:41:00 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.72/17.01GB
+21:41:00 |            self_rss=0.46GB children_rss=3.13GB children=4 | gpu0=10.20/11.94GB(100%)
+21:41:50 |     [checkpoint] mid-epoch save at batch 847 (global_step=23800)
+21:45:12 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.80/17.01GB
+21:45:12 |            self_rss=0.46GB children_rss=3.11GB children=4 | gpu0=10.20/11.94GB(75%)
+21:46:08 |     [checkpoint] mid-epoch save at batch 1247 (global_step=24000)
+21:49:23 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.60/17.01GB
+21:49:23 |            self_rss=0.46GB children_rss=3.11GB children=4 | gpu0=10.20/11.94GB(100%)
+21:50:27 |     [checkpoint] mid-epoch save at batch 1647 (global_step=24200)
+21:53:35 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.65/17.01GB
+21:53:35 |            self_rss=0.46GB children_rss=3.08GB children=4 | gpu0=10.20/11.94GB(82%)
+21:55:07 | Epoch 25/75  |  train_loss=0.0348  val_loss=0.0257
+21:55:07 |   Macro F1: 0.5672  (best: 0.5672 @ epoch 25)
+21:55:07 |   MA=0.784  HE=0.663  IH=0.640  VB/IRMA=0.236  NV=0.475  VH=0.675  RD=0.497
+21:55:07 |   LR: backbone=8.1e-06  decoder=8.1e-05
+21:55:07 |   Epoch time: 1364s  |  Elapsed: 9h 41m 50s  |  ETA: 18h 56m 24s
+21:55:07 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+21:55:07 |   Thresholds: not yet optimized (runs after training completes)
+21:55:07 |   Resources: RAM=10.53/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.20/11.94GB(14%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+21:55:07 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+21:55:31 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.71/17.01GB
+21:55:31 |            self_rss=0.49GB children_rss=3.22GB children=4 | gpu0=10.20/11.94GB(100%)
+21:56:42 |     [checkpoint] mid-epoch save at batch 99 (global_step=24400)
+21:59:45 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.51/17.01GB
+21:59:45 |            self_rss=0.46GB children_rss=3.19GB children=4 | gpu0=10.20/11.94GB(100%)
+22:01:01 |     [checkpoint] mid-epoch save at batch 499 (global_step=24600)
+22:03:57 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.51/17.01GB
+22:03:57 |            self_rss=0.46GB children_rss=3.16GB children=4 | gpu0=10.20/11.94GB(99%)
+22:05:19 |     [checkpoint] mid-epoch save at batch 899 (global_step=24800)
+22:08:08 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.49/17.01GB
+22:08:08 |            self_rss=0.46GB children_rss=3.16GB children=4 | gpu0=10.20/11.94GB(100%)
+22:09:38 |     [checkpoint] mid-epoch save at batch 1299 (global_step=25000)
+22:12:20 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.61/17.01GB
+22:12:20 |            self_rss=0.46GB children_rss=3.14GB children=4 | gpu0=10.20/11.94GB(97%)
+22:13:56 |     [checkpoint] mid-epoch save at batch 1699 (global_step=25200)
+22:16:31 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.69/17.01GB
+22:16:31 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.20/11.94GB(100%)
+22:18:00 | Epoch 26/75  |  train_loss=0.0345  val_loss=0.0257
+22:18:00 |   Macro F1: 0.5617  (best: 0.5672 @ epoch —)
+22:18:00 |   MA=0.787  HE=0.664  IH=0.647  VB/IRMA=0.243  NV=0.475  VH=0.634  RD=0.483
+22:18:00 |   LR: backbone=7.9e-06  decoder=7.9e-05
+22:18:00 |   Epoch time: 1366s  |  Elapsed: 10h 4m 42s  |  ETA: 18h 34m 19s
+22:18:00 |   Checkpoint: not saved (val F1 below best)
+22:18:00 |   Thresholds: not yet optimized (runs after training completes)
+22:18:00 |   Resources: RAM=10.57/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.20/11.94GB(7%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+22:18:00 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+22:18:23 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.74/17.01GB
+22:18:23 |            self_rss=0.48GB children_rss=3.21GB children=4 | gpu0=10.20/11.94GB(100%)
+22:20:04 |     [checkpoint] mid-epoch save at batch 151 (global_step=25400)
+22:22:34 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.47/17.01GB
+22:22:34 |            self_rss=0.48GB children_rss=3.18GB children=4 | gpu0=10.20/11.94GB(100%)
+22:24:23 |     [checkpoint] mid-epoch save at batch 551 (global_step=25600)
+22:26:46 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.65/17.01GB
+22:26:46 |            self_rss=0.46GB children_rss=3.10GB children=4 | gpu0=10.20/11.94GB(80%)
+22:28:41 |     [checkpoint] mid-epoch save at batch 951 (global_step=25800)
+22:30:57 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.78/17.01GB
+22:30:57 |            self_rss=0.46GB children_rss=3.14GB children=4 | gpu0=10.21/11.94GB(95%)
+22:32:59 |     [checkpoint] mid-epoch save at batch 1351 (global_step=26000)
+22:35:09 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.99/17.01GB
+22:35:09 |            self_rss=0.48GB children_rss=3.14GB children=4 | gpu0=10.21/11.94GB(100%)
+22:37:18 |     [checkpoint] mid-epoch save at batch 1751 (global_step=26200)
+22:39:21 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.85/17.01GB
+22:39:21 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.21/11.94GB(97%)
+22:40:53 | Epoch 27/75  |  train_loss=0.0342  val_loss=0.0256
+22:40:53 |   Macro F1: 0.5687  (best: 0.5687 @ epoch 27)
+22:40:53 |   MA=0.780  HE=0.652  IH=0.641  VB/IRMA=0.246  NV=0.471  VH=0.660  RD=0.532
+22:40:53 |   LR: backbone=7.8e-06  decoder=7.8e-05
+22:40:53 |   Epoch time: 1364s  |  Elapsed: 10h 27m 35s  |  ETA: 18h 11m 30s
+22:40:53 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+22:40:53 |   Thresholds: not yet optimized (runs after training completes)
+22:40:53 |   Resources: RAM=10.68/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.21/11.94GB(18%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+22:40:53 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+22:41:17 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.91/17.01GB
+22:41:17 |            self_rss=0.49GB children_rss=3.18GB children=4 | gpu0=10.21/11.94GB(94%)
+22:43:31 |     [checkpoint] mid-epoch save at batch 203 (global_step=26400)
+22:45:28 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.55/17.01GB
+22:45:28 |            self_rss=0.46GB children_rss=3.16GB children=4 | gpu0=10.21/11.94GB(100%)
+22:47:51 |     [checkpoint] mid-epoch save at batch 603 (global_step=26600)
+22:49:41 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.57/17.01GB
+22:49:41 |            self_rss=0.47GB children_rss=3.20GB children=4 | gpu0=10.21/11.94GB(100%)
+22:52:09 |     [checkpoint] mid-epoch save at batch 1003 (global_step=26800)
+22:53:52 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.41/17.01GB
+22:53:52 |            self_rss=0.47GB children_rss=3.16GB children=4 | gpu0=10.21/11.94GB(97%)
+22:56:27 |     [checkpoint] mid-epoch save at batch 1403 (global_step=27000)
+22:58:04 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.65/17.01GB
+22:58:04 |            self_rss=0.46GB children_rss=3.17GB children=4 | gpu0=10.21/11.94GB(96%)
+23:00:46 |     [checkpoint] mid-epoch save at batch 1803 (global_step=27200)
+23:02:15 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.61/17.01GB
+23:02:15 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.21/11.94GB(81%)
+23:03:43 | Epoch 28/75  |  train_loss=0.0343  val_loss=0.0256
+23:03:43 |   Macro F1: 0.5669  (best: 0.5687 @ epoch —)
+23:03:43 |   MA=0.774  HE=0.637  IH=0.630  VB/IRMA=0.243  NV=0.496  VH=0.647  RD=0.541
+23:03:43 |   LR: backbone=7.6e-06  decoder=7.6e-05
+23:03:43 |   Epoch time: 1364s  |  Elapsed: 10h 50m 25s  |  ETA: 17h 48m 43s
+23:03:43 |   Checkpoint: not saved (val F1 below best)
+23:03:43 |   Thresholds: not yet optimized (runs after training completes)
+23:03:43 |   Resources: RAM=10.55/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.21/11.94GB(6%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+23:03:43 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+23:04:06 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.75/17.01GB
+23:04:06 |            self_rss=0.48GB children_rss=3.21GB children=4 | gpu0=10.21/11.94GB(100%)
+23:06:53 |     [checkpoint] mid-epoch save at batch 255 (global_step=27400)
+23:08:17 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.44/17.01GB
+23:08:17 |            self_rss=0.46GB children_rss=3.15GB children=4 | gpu0=10.21/11.94GB(100%)
+23:11:11 |     [checkpoint] mid-epoch save at batch 655 (global_step=27600)
+23:12:29 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.61/17.01GB
+23:12:29 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.21/11.94GB(100%)
+23:15:30 |     [checkpoint] mid-epoch save at batch 1055 (global_step=27800)
+23:16:40 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.62/17.01GB
+23:16:40 |            self_rss=0.46GB children_rss=3.13GB children=4 | gpu0=10.21/11.94GB(100%)
+23:19:48 |     [checkpoint] mid-epoch save at batch 1455 (global_step=28000)
+23:20:52 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.68/17.01GB
+23:20:52 |            self_rss=0.46GB children_rss=3.10GB children=4 | gpu0=10.21/11.94GB(93%)
+23:24:07 |     [checkpoint] mid-epoch save at batch 1855 (global_step=28200)
+23:25:03 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.84/17.01GB
+23:25:03 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.21/11.94GB(100%)
+23:26:32 | Epoch 29/75  |  train_loss=0.0339  val_loss=0.0255
+23:26:32 |   Macro F1: 0.5608  (best: 0.5687 @ epoch —)
+23:26:32 |   MA=0.762  HE=0.641  IH=0.610  VB/IRMA=0.238  NV=0.449  VH=0.675  RD=0.551
+23:26:32 |   LR: backbone=7.4e-06  decoder=7.4e-05
+23:26:32 |   Epoch time: 1363s  |  Elapsed: 11h 13m 14s  |  ETA: 17h 25m 42s
+23:26:32 |   Checkpoint: not saved (val F1 below best)
+23:26:32 |   Thresholds: not yet optimized (runs after training completes)
+23:26:32 |   Resources: RAM=10.59/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.21/11.94GB(7%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+23:26:32 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+23:26:55 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.70/17.01GB
+23:26:55 |            self_rss=0.48GB children_rss=3.20GB children=4 | gpu0=10.21/11.94GB(100%)
+23:30:15 |     [checkpoint] mid-epoch save at batch 307 (global_step=28400)
+23:31:06 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.50/17.01GB
+23:31:06 |            self_rss=0.46GB children_rss=3.16GB children=4 | gpu0=10.21/11.94GB(100%)
+23:34:34 |     [checkpoint] mid-epoch save at batch 707 (global_step=28600)
+23:35:18 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.53/17.01GB
+23:35:18 |            self_rss=0.46GB children_rss=3.16GB children=4 | gpu0=10.21/11.94GB(97%)
+23:38:53 |     [checkpoint] mid-epoch save at batch 1107 (global_step=28800)
+23:39:30 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.81/17.01GB
+23:39:30 |            self_rss=0.48GB children_rss=3.21GB children=4 | gpu0=10.21/11.94GB(100%)
+23:43:11 |     [checkpoint] mid-epoch save at batch 1507 (global_step=29000)
+23:43:42 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.84/17.01GB
+23:43:42 |            self_rss=0.46GB children_rss=3.14GB children=4 | gpu0=10.21/11.94GB(99%)
+23:47:30 |     [checkpoint] mid-epoch save at batch 1907 (global_step=29200)
+23:47:53 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.70/17.01GB
+23:47:53 |            self_rss=0.48GB children_rss=3.09GB children=4 | gpu0=10.21/11.94GB(97%)
+23:49:24 | Epoch 30/75  |  train_loss=0.0336  val_loss=0.0257
+23:49:24 |   Macro F1: 0.5643  (best: 0.5687 @ epoch —)
+23:49:24 |   MA=0.754  HE=0.648  IH=0.622  VB/IRMA=0.242  NV=0.487  VH=0.680  RD=0.518
+23:49:24 |   LR: backbone=7.2e-06  decoder=7.2e-05
+23:49:24 |   Epoch time: 1365s  |  Elapsed: 11h 36m 7s  |  ETA: 17h 3m 16s
+23:49:24 |   Checkpoint: not saved (val F1 below best)
+23:49:24 |   Thresholds: not yet optimized (runs after training completes)
+23:49:24 |   Resources: RAM=10.45/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.21/11.94GB(0%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+23:49:24 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+23:49:48 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.57/17.01GB
+23:49:48 |            self_rss=0.49GB children_rss=3.22GB children=4 | gpu0=10.21/11.94GB(100%)
+23:53:41 |     [checkpoint] mid-epoch save at batch 359 (global_step=29400)
+23:54:00 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.57/17.01GB
+23:54:00 |            self_rss=0.48GB children_rss=3.15GB children=4 | gpu0=10.21/11.94GB(100%)
+23:58:00 |     [checkpoint] mid-epoch save at batch 759 (global_step=29600)
+23:58:12 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.84/17.01GB
+23:58:12 |            self_rss=0.48GB children_rss=3.12GB children=4 | gpu0=10.21/11.94GB(88%)
+00:02:19 |     [checkpoint] mid-epoch save at batch 1159 (global_step=29800)
+00:02:24 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.94/17.01GB
+00:02:24 |            self_rss=0.48GB children_rss=3.11GB children=4 | gpu0=10.21/11.94GB(100%)
+00:06:29 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.62/17.01GB
+00:06:29 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.21/11.94GB(100%)
+00:06:38 |     [checkpoint] mid-epoch save at batch 1559 (global_step=30000)
+00:10:41 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.73/17.01GB
+00:10:41 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.21/11.94GB(100%)
+00:12:10 | Epoch 31/75  |  train_loss=0.0340  val_loss=0.0256
+00:12:10 |   Macro F1: 0.5648  (best: 0.5687 @ epoch —)
+00:12:10 |   MA=0.741  HE=0.635  IH=0.632  VB/IRMA=0.245  NV=0.478  VH=0.671  RD=0.551
+00:12:10 |   LR: backbone=7.0e-06  decoder=7.0e-05
+00:12:10 |   Epoch time: 1360s  |  Elapsed: 11h 58m 52s  |  ETA: 16h 39m 30s
+00:12:10 |   Checkpoint: not saved (val F1 below best)
+00:12:10 |   Thresholds: not yet optimized (runs after training completes)
+00:12:10 |   Resources: RAM=10.48/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.21/11.94GB(7%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+00:12:10 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+00:12:33 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.72/17.01GB
+00:12:33 |            self_rss=0.48GB children_rss=3.20GB children=4 | gpu0=10.21/11.94GB(0%)
+00:12:47 |     [checkpoint] mid-epoch save at batch 11 (global_step=30200)
+00:16:45 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.41/17.01GB
+00:16:45 |            self_rss=0.46GB children_rss=3.17GB children=4 | gpu0=10.21/11.94GB(99%)
+00:17:06 |     [checkpoint] mid-epoch save at batch 411 (global_step=30400)
+00:20:57 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.59/17.01GB
+00:20:57 |            self_rss=0.47GB children_rss=3.20GB children=4 | gpu0=10.21/11.94GB(100%)
+00:21:24 |     [checkpoint] mid-epoch save at batch 811 (global_step=30600)
+00:25:09 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.48/17.01GB
+00:25:09 |            self_rss=0.47GB children_rss=3.16GB children=4 | gpu0=10.21/11.94GB(99%)
+00:25:43 |     [checkpoint] mid-epoch save at batch 1211 (global_step=30800)
+00:29:20 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.72/17.01GB
+00:29:20 |            self_rss=0.47GB children_rss=3.10GB children=4 | gpu0=10.21/11.94GB(99%)
+00:30:01 |     [checkpoint] mid-epoch save at batch 1611 (global_step=31000)
+00:33:32 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.81/17.01GB
+00:33:32 |            self_rss=0.47GB children_rss=3.09GB children=4 | gpu0=10.21/11.94GB(87%)
+00:35:01 | Epoch 32/75  |  train_loss=0.0337  val_loss=0.0257
+00:35:01 |   Macro F1: 0.5629  (best: 0.5687 @ epoch —)
+00:35:01 |   MA=0.730  HE=0.616  IH=0.633  VB/IRMA=0.243  NV=0.480  VH=0.703  RD=0.535
+00:35:01 |   LR: backbone=6.8e-06  decoder=6.8e-05
+00:35:01 |   Epoch time: 1365s  |  Elapsed: 12h 21m 44s  |  ETA: 16h 17m 16s
+00:35:01 |   Checkpoint: not saved (val F1 below best)
+00:35:01 |   Thresholds: not yet optimized (runs after training completes)
+00:35:01 |   Resources: RAM=10.67/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.21/11.94GB(6%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+00:35:01 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+00:35:24 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.74/17.01GB
+00:35:24 |            self_rss=0.49GB children_rss=3.19GB children=4 | gpu0=10.21/11.94GB(100%)
+00:36:10 |     [checkpoint] mid-epoch save at batch 63 (global_step=31200)
+00:39:36 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.59/17.01GB
+00:39:36 |            self_rss=0.47GB children_rss=3.17GB children=4 | gpu0=10.21/11.94GB(100%)
+00:40:29 |     [checkpoint] mid-epoch save at batch 463 (global_step=31400)
+00:43:47 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.72/17.01GB
+00:43:47 |            self_rss=0.46GB children_rss=3.10GB children=4 | gpu0=10.21/11.94GB(100%)
+00:44:48 |     [checkpoint] mid-epoch save at batch 863 (global_step=31600)
+00:47:59 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.64/17.01GB
+00:47:59 |            self_rss=0.46GB children_rss=3.13GB children=4 | gpu0=10.21/11.94GB(100%)
+00:49:07 |     [checkpoint] mid-epoch save at batch 1263 (global_step=31800)
+00:52:11 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.71/17.01GB
+00:52:11 |            self_rss=0.46GB children_rss=3.10GB children=4 | gpu0=10.21/11.94GB(100%)
+00:53:25 |     [checkpoint] mid-epoch save at batch 1663 (global_step=32000)
+00:56:23 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.64/17.01GB
+00:56:23 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.21/11.94GB(81%)
+00:57:53 | Epoch 33/75  |  train_loss=0.0341  val_loss=0.0259
+00:57:53 |   Macro F1: 0.5565  (best: 0.5687 @ epoch —)
+00:57:53 |   MA=0.748  HE=0.619  IH=0.636  VB/IRMA=0.249  NV=0.458  VH=0.668  RD=0.517
+00:57:53 |   LR: backbone=6.5e-06  decoder=6.5e-05
+00:57:53 |   Epoch time: 1365s  |  Elapsed: 12h 44m 35s  |  ETA: 15h 54m 55s
+00:57:53 |   Checkpoint: not saved (val F1 below best)
+00:57:53 |   Thresholds: not yet optimized (runs after training completes)
+00:57:53 |   Resources: RAM=10.50/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.21/11.94GB(5%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+00:57:53 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+00:58:16 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.68/17.01GB
+00:58:16 |            self_rss=0.48GB children_rss=3.22GB children=4 | gpu0=10.21/11.94GB(100%)
+00:59:35 |     [checkpoint] mid-epoch save at batch 115 (global_step=32200)
+01:02:27 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.51/17.01GB
+01:02:27 |            self_rss=0.47GB children_rss=3.20GB children=4 | gpu0=10.21/11.94GB(100%)
+01:03:53 |     [checkpoint] mid-epoch save at batch 515 (global_step=32400)
+01:06:39 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.47/17.01GB
+01:06:39 |            self_rss=0.47GB children_rss=3.16GB children=4 | gpu0=10.21/11.94GB(100%)
+01:08:12 |     [checkpoint] mid-epoch save at batch 915 (global_step=32600)
+01:10:50 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.58/17.01GB
+01:10:50 |            self_rss=0.47GB children_rss=3.21GB children=4 | gpu0=10.21/11.94GB(100%)
+01:12:30 |     [checkpoint] mid-epoch save at batch 1315 (global_step=32800)
+01:15:02 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.81/17.01GB
+01:15:02 |            self_rss=0.46GB children_rss=3.14GB children=4 | gpu0=10.21/11.94GB(92%)
+01:16:48 |     [checkpoint] mid-epoch save at batch 1715 (global_step=33000)
+01:19:13 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.53/17.01GB
+01:19:13 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.21/11.94GB(100%)
+01:20:41 | Epoch 34/75  |  train_loss=0.0331  val_loss=0.0257
+01:20:41 |   Macro F1: 0.5574  (best: 0.5687 @ epoch —)
+01:20:41 |   MA=0.753  HE=0.625  IH=0.632  VB/IRMA=0.249  NV=0.469  VH=0.664  RD=0.511
+01:20:41 |   LR: backbone=6.3e-06  decoder=6.3e-05
+01:20:41 |   Epoch time: 1362s  |  Elapsed: 13h 7m 24s  |  ETA: 15h 31m 50s
+01:20:41 |   Checkpoint: not saved (val F1 below best)
+01:20:41 |   Thresholds: not yet optimized (runs after training completes)
+01:20:41 |   Resources: RAM=10.55/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.21/11.94GB(7%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+01:20:41 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+01:21:04 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.69/17.01GB
+01:21:04 |            self_rss=0.48GB children_rss=3.22GB children=4 | gpu0=10.21/11.94GB(100%)
+01:22:56 |     [checkpoint] mid-epoch save at batch 167 (global_step=33200)
+01:25:15 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.10/17.01GB
+01:25:15 |            self_rss=0.47GB children_rss=3.19GB children=4 | gpu0=10.18/11.94GB(99%)
+01:27:14 |     [checkpoint] mid-epoch save at batch 567 (global_step=33400)
+01:29:26 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.93/17.01GB
+01:29:26 |            self_rss=0.46GB children_rss=3.13GB children=4 | gpu0=10.16/11.94GB(96%)
+01:31:31 |     [checkpoint] mid-epoch save at batch 967 (global_step=33600)
+01:33:37 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.07/17.01GB
+01:33:37 |            self_rss=0.46GB children_rss=3.14GB children=4 | gpu0=10.16/11.94GB(95%)
+01:35:49 |     [checkpoint] mid-epoch save at batch 1367 (global_step=33800)
+01:37:47 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.05/17.01GB
+01:37:47 |            self_rss=0.48GB children_rss=3.15GB children=4 | gpu0=10.16/11.94GB(100%)
+01:40:06 |     [checkpoint] mid-epoch save at batch 1767 (global_step=34000)
+01:41:58 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.04/17.01GB
+01:41:58 |            self_rss=0.47GB children_rss=3.08GB children=4 | gpu0=10.16/11.94GB(100%)
+01:43:28 | Epoch 35/75  |  train_loss=0.0329  val_loss=0.0258
+01:43:28 |   Macro F1: 0.5699  (best: 0.5699 @ epoch 35)
+01:43:28 |   MA=0.765  HE=0.650  IH=0.648  VB/IRMA=0.247  NV=0.470  VH=0.681  RD=0.529
+01:43:28 |   LR: backbone=6.1e-06  decoder=6.1e-05
+01:43:28 |   Epoch time: 1358s  |  Elapsed: 13h 30m 11s  |  ETA: 15h 8m 1s
+01:43:28 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+01:43:28 |   Thresholds: not yet optimized (runs after training completes)
+01:43:28 |   Resources: RAM=10.80/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.16/11.94GB(12%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+01:43:28 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+01:43:52 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.02/17.01GB
+01:43:52 |            self_rss=0.49GB children_rss=3.22GB children=4 | gpu0=10.16/11.94GB(100%)
+01:46:17 |     [checkpoint] mid-epoch save at batch 219 (global_step=34200)
+01:48:04 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.81/17.01GB
+01:48:04 |            self_rss=0.47GB children_rss=3.20GB children=4 | gpu0=10.16/11.94GB(100%)
+01:50:35 |     [checkpoint] mid-epoch save at batch 619 (global_step=34400)
+01:52:14 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.64/17.01GB
+01:52:14 |            self_rss=0.48GB children_rss=3.18GB children=4 | gpu0=10.16/11.94GB(100%)
+01:54:52 |     [checkpoint] mid-epoch save at batch 1019 (global_step=34600)
+01:56:25 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.54/17.01GB
+01:56:25 |            self_rss=0.47GB children_rss=3.17GB children=4 | gpu0=10.16/11.94GB(91%)
+01:59:10 |     [checkpoint] mid-epoch save at batch 1419 (global_step=34800)
+02:00:36 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.93/17.01GB
+02:00:36 |            self_rss=0.46GB children_rss=3.11GB children=4 | gpu0=10.15/11.94GB(97%)
+02:03:27 |     [checkpoint] mid-epoch save at batch 1819 (global_step=35000)
+02:04:46 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.85/17.01GB
+02:04:46 |            self_rss=0.48GB children_rss=3.09GB children=4 | gpu0=10.15/11.94GB(100%)
+02:06:13 | Epoch 36/75  |  train_loss=0.0332  val_loss=0.0257
+02:06:13 |   Macro F1: 0.5617  (best: 0.5699 @ epoch —)
+02:06:13 |   MA=0.781  HE=0.652  IH=0.647  VB/IRMA=0.242  NV=0.449  VH=0.647  RD=0.514
+02:06:13 |   LR: backbone=5.9e-06  decoder=5.9e-05
+02:06:13 |   Epoch time: 1359s  |  Elapsed: 13h 52m 55s  |  ETA: 14h 44m 45s
+02:06:13 |   Checkpoint: not saved (val F1 below best)
+02:06:13 |   Thresholds: not yet optimized (runs after training completes)
+02:06:13 |   Resources: RAM=10.68/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.15/11.94GB(7%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+02:06:13 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+02:06:36 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.86/17.01GB
+02:06:36 |            self_rss=0.48GB children_rss=3.54GB children=9 | gpu0=10.15/11.94GB(81%)
+02:09:33 |     [checkpoint] mid-epoch save at batch 271 (global_step=35200)
+02:10:47 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.69/17.01GB
+02:10:47 |            self_rss=0.48GB children_rss=3.50GB children=9 | gpu0=10.15/11.94GB(97%)
+02:13:50 |     [checkpoint] mid-epoch save at batch 671 (global_step=35400)
+02:14:57 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.79/17.01GB
+02:14:57 |            self_rss=0.46GB children_rss=3.42GB children=9 | gpu0=10.15/11.94GB(80%)
+02:18:07 |     [checkpoint] mid-epoch save at batch 1071 (global_step=35600)
+02:19:07 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.77/17.01GB
+02:19:07 |            self_rss=0.48GB children_rss=3.42GB children=9 | gpu0=10.15/11.94GB(100%)
+02:22:24 |     [checkpoint] mid-epoch save at batch 1471 (global_step=35800)
+02:23:17 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.80/17.01GB
+02:23:17 |            self_rss=0.48GB children_rss=3.45GB children=9 | gpu0=10.15/11.94GB(100%)
+02:26:41 |     [checkpoint] mid-epoch save at batch 1871 (global_step=36000)
+02:27:28 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.91/17.01GB
+02:27:28 |            self_rss=0.47GB children_rss=3.42GB children=9 | gpu0=10.15/11.94GB(100%)
+02:28:55 | Epoch 37/75  |  train_loss=0.0329  val_loss=0.0257
+02:28:55 |   Macro F1: 0.5644  (best: 0.5699 @ epoch —)
+02:28:55 |   MA=0.774  HE=0.636  IH=0.658  VB/IRMA=0.241  NV=0.453  VH=0.641  RD=0.547
+02:28:55 |   LR: backbone=5.7e-06  decoder=5.7e-05
+02:28:55 |   Epoch time: 1356s  |  Elapsed: 14h 15m 37s  |  ETA: 14h 21m 5s
+02:28:55 |   Checkpoint: not saved (val F1 below best)
+02:28:55 |   Thresholds: not yet optimized (runs after training completes)
+02:28:55 |   Resources: RAM=10.64/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.15/11.94GB(6%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+02:28:55 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+02:29:18 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.88/17.01GB
+02:29:18 |            self_rss=0.48GB children_rss=3.18GB children=4 | gpu0=10.15/11.94GB(94%)
+02:32:47 |     [checkpoint] mid-epoch save at batch 323 (global_step=36200)
+02:33:28 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.58/17.01GB
+02:33:28 |            self_rss=0.47GB children_rss=3.19GB children=4 | gpu0=10.15/11.94GB(99%)
+02:37:05 |     [checkpoint] mid-epoch save at batch 723 (global_step=36400)
+02:37:39 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.68/17.01GB
+02:37:39 |            self_rss=0.48GB children_rss=3.18GB children=4 | gpu0=10.15/11.94GB(100%)
+02:41:23 |     [checkpoint] mid-epoch save at batch 1123 (global_step=36600)
+02:41:50 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.68/17.01GB
+02:41:50 |            self_rss=0.48GB children_rss=3.20GB children=4 | gpu0=10.15/11.94GB(100%)
+02:45:40 |     [checkpoint] mid-epoch save at batch 1523 (global_step=36800)
+02:46:00 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.89/17.01GB
+02:46:00 |            self_rss=0.48GB children_rss=3.18GB children=4 | gpu0=10.15/11.94GB(95%)
+02:49:57 |     [checkpoint] mid-epoch save at batch 1923 (global_step=37000)
+02:50:10 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.86/17.01GB
+02:50:10 |            self_rss=0.48GB children_rss=3.09GB children=4 | gpu0=10.15/11.94GB(100%)
+02:51:38 | Epoch 38/75  |  train_loss=0.0327  val_loss=0.0257
+02:51:38 |   Macro F1: 0.5677  (best: 0.5699 @ epoch —)
+02:51:38 |   MA=0.766  HE=0.649  IH=0.650  VB/IRMA=0.243  NV=0.466  VH=0.671  RD=0.529
+02:51:38 |   LR: backbone=5.4e-06  decoder=5.4e-05
+02:51:38 |   Epoch time: 1358s  |  Elapsed: 14h 38m 21s  |  ETA: 13h 58m 4s
+02:51:38 |   Checkpoint: not saved (val F1 below best)
+02:51:38 |   Thresholds: not yet optimized (runs after training completes)
+02:51:38 |   Resources: RAM=10.49/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.15/11.94GB(7%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+02:51:38 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+02:52:01 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.69/17.01GB
+02:52:01 |            self_rss=0.49GB children_rss=3.21GB children=4 | gpu0=10.15/11.94GB(80%)
+02:56:03 |     [checkpoint] mid-epoch save at batch 375 (global_step=37200)
+02:56:11 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.68/17.01GB
+02:56:11 |            self_rss=0.48GB children_rss=3.16GB children=4 | gpu0=10.15/11.94GB(99%)
+03:00:20 |     [checkpoint] mid-epoch save at batch 775 (global_step=37400)
+03:00:21 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.01/17.01GB
+03:00:21 |            self_rss=0.48GB children_rss=3.12GB children=4 | gpu0=10.15/11.94GB(100%)
+03:04:26 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.59/17.01GB
+03:04:26 |            self_rss=0.46GB children_rss=3.14GB children=4 | gpu0=10.15/11.94GB(100%)
+03:04:37 |     [checkpoint] mid-epoch save at batch 1175 (global_step=37600)
+03:08:36 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.61/17.01GB
+03:08:36 |            self_rss=0.47GB children_rss=3.08GB children=4 | gpu0=10.15/11.94GB(90%)
+03:08:54 |     [checkpoint] mid-epoch save at batch 1575 (global_step=37800)
+03:12:47 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.67/17.01GB
+03:12:47 |            self_rss=0.47GB children_rss=3.08GB children=4 | gpu0=10.15/11.94GB(82%)
+03:14:17 | Epoch 39/75  |  train_loss=0.0328  val_loss=0.0259
+03:14:17 |   Macro F1: 0.5742  (best: 0.5742 @ epoch 39)
+03:14:17 |   MA=0.754  HE=0.664  IH=0.654  VB/IRMA=0.244  NV=0.482  VH=0.692  RD=0.529
+03:14:17 |   LR: backbone=5.2e-06  decoder=5.2e-05
+03:14:17 |   Epoch time: 1350s  |  Elapsed: 15h 0m 59s  |  ETA: 13h 33m 47s
+03:14:17 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+03:14:17 |   Thresholds: not yet optimized (runs after training completes)
+03:14:17 |   Resources: RAM=10.48/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.15/11.94GB(14%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+03:14:17 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+03:14:41 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.70/17.01GB
+03:14:41 |            self_rss=0.49GB children_rss=3.20GB children=4 | gpu0=10.15/11.94GB(82%)
+03:15:05 |     [checkpoint] mid-epoch save at batch 27 (global_step=38000)
+03:18:52 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.57/17.01GB
+03:18:52 |            self_rss=0.47GB children_rss=3.19GB children=4 | gpu0=10.15/11.94GB(92%)
+03:19:22 |     [checkpoint] mid-epoch save at batch 427 (global_step=38200)
+03:23:02 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.47/17.01GB
+03:23:02 |            self_rss=0.47GB children_rss=3.18GB children=4 | gpu0=10.15/11.94GB(81%)
+03:23:39 |     [checkpoint] mid-epoch save at batch 827 (global_step=38400)
+03:27:13 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.49/17.01GB
+03:27:13 |            self_rss=0.47GB children_rss=3.19GB children=4 | gpu0=10.15/11.94GB(100%)
+03:27:56 |     [checkpoint] mid-epoch save at batch 1227 (global_step=38600)
+03:31:23 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.74/17.01GB
+03:31:23 |            self_rss=0.46GB children_rss=3.14GB children=4 | gpu0=10.15/11.94GB(97%)
+03:32:14 |     [checkpoint] mid-epoch save at batch 1627 (global_step=38800)
+03:35:33 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.71/17.01GB
+03:35:33 |            self_rss=0.47GB children_rss=3.09GB children=4 | gpu0=10.15/11.94GB(81%)
+03:37:03 | Epoch 40/75  |  train_loss=0.0322  val_loss=0.0259
+03:37:03 |   Macro F1: 0.5817  (best: 0.5817 @ epoch 40)
+03:37:03 |   MA=0.746  HE=0.663  IH=0.651  VB/IRMA=0.245  NV=0.492  VH=0.722  RD=0.554
+03:37:03 |   LR: backbone=5.0e-06  decoder=5.0e-05
+03:37:03 |   Epoch time: 1358s  |  Elapsed: 15h 23m 46s  |  ETA: 13h 11m 29s
+03:37:03 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+03:37:03 |   Thresholds: not yet optimized (runs after training completes)
+03:37:03 |   Resources: RAM=10.56/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.15/11.94GB(11%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+03:37:03 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+03:37:27 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.72/17.01GB
+03:37:27 |            self_rss=0.48GB children_rss=3.22GB children=4 | gpu0=10.15/11.94GB(0%)
+03:38:22 |     [checkpoint] mid-epoch save at batch 79 (global_step=39000)
+03:41:37 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.59/17.01GB
+03:41:37 |            self_rss=0.47GB children_rss=3.15GB children=4 | gpu0=10.15/11.94GB(100%)
+03:42:40 |     [checkpoint] mid-epoch save at batch 479 (global_step=39200)
+03:45:47 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.68/17.01GB
+03:45:47 |            self_rss=0.46GB children_rss=3.11GB children=4 | gpu0=10.15/11.94GB(96%)
+03:46:57 |     [checkpoint] mid-epoch save at batch 879 (global_step=39400)
+03:49:58 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.78/17.01GB
+03:49:58 |            self_rss=0.48GB children_rss=3.13GB children=4 | gpu0=10.15/11.94GB(100%)
+03:51:14 |     [checkpoint] mid-epoch save at batch 1279 (global_step=39600)
+03:54:08 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.72/17.01GB
+03:54:08 |            self_rss=0.47GB children_rss=3.11GB children=4 | gpu0=10.15/11.94GB(98%)
+03:55:31 |     [checkpoint] mid-epoch save at batch 1679 (global_step=39800)
+03:58:18 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.64/17.01GB
+03:58:18 |            self_rss=0.47GB children_rss=3.09GB children=4 | gpu0=10.15/11.94GB(97%)
+03:59:45 | Epoch 41/75  |  train_loss=0.0330  val_loss=0.0258
+03:59:45 |   Macro F1: 0.5792  (best: 0.5817 @ epoch —)
+03:59:45 |   MA=0.742  HE=0.655  IH=0.660  VB/IRMA=0.246  NV=0.492  VH=0.714  RD=0.545
+03:59:45 |   LR: backbone=4.8e-06  decoder=4.8e-05
+03:59:45 |   Epoch time: 1356s  |  Elapsed: 15h 46m 27s  |  ETA: 12h 48m 39s
+03:59:45 |   Checkpoint: not saved (val F1 below best)
+03:59:45 |   Thresholds: not yet optimized (runs after training completes)
+03:59:45 |   Resources: RAM=10.46/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.15/11.94GB(8%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+03:59:45 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+04:00:08 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.71/17.01GB
+04:00:08 |            self_rss=0.48GB children_rss=3.22GB children=4 | gpu0=10.15/11.94GB(99%)
+04:01:36 |     [checkpoint] mid-epoch save at batch 131 (global_step=40000)
+04:04:18 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.40/17.01GB
+04:04:18 |            self_rss=0.47GB children_rss=3.20GB children=4 | gpu0=10.15/11.94GB(100%)
+04:05:54 |     [checkpoint] mid-epoch save at batch 531 (global_step=40200)
+04:08:29 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.38/17.01GB
+04:08:29 |            self_rss=0.47GB children_rss=3.18GB children=4 | gpu0=10.15/11.94GB(80%)
+04:10:11 |     [checkpoint] mid-epoch save at batch 931 (global_step=40400)
+04:12:39 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.38/17.01GB
+04:12:39 |            self_rss=0.47GB children_rss=3.18GB children=4 | gpu0=10.15/11.94GB(100%)
+04:14:29 |     [checkpoint] mid-epoch save at batch 1331 (global_step=40600)
+04:16:50 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.52/17.01GB
+04:16:50 |            self_rss=0.46GB children_rss=3.11GB children=4 | gpu0=10.15/11.94GB(100%)
+04:18:46 |     [checkpoint] mid-epoch save at batch 1731 (global_step=40800)
+04:21:00 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.61/17.01GB
+04:21:00 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.15/11.94GB(86%)
+04:22:26 | Epoch 42/75  |  train_loss=0.0327  val_loss=0.0257
+04:22:26 |   Macro F1: 0.5727  (best: 0.5817 @ epoch —)
+04:22:26 |   MA=0.732  HE=0.657  IH=0.648  VB/IRMA=0.246  NV=0.495  VH=0.696  RD=0.534
+04:22:26 |   LR: backbone=4.6e-06  decoder=4.6e-05
+04:22:26 |   Epoch time: 1356s  |  Elapsed: 16h 9m 9s  |  ETA: 12h 25m 58s
+04:22:26 |   Checkpoint: not saved (val F1 below best)
+04:22:26 |   Thresholds: not yet optimized (runs after training completes)
+04:22:26 |   Resources: RAM=10.46/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.15/11.94GB(7%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+04:22:26 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+04:22:49 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.75/17.01GB
+04:22:49 |            self_rss=0.48GB children_rss=3.22GB children=4 | gpu0=10.15/11.94GB(100%)
+04:24:50 |     [checkpoint] mid-epoch save at batch 183 (global_step=41000)
+04:27:00 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.46/17.01GB
+04:27:00 |            self_rss=0.47GB children_rss=3.17GB children=4 | gpu0=10.15/11.94GB(80%)
+04:29:08 |     [checkpoint] mid-epoch save at batch 583 (global_step=41200)
+04:31:10 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.58/17.01GB
+04:31:10 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.15/11.94GB(100%)
+04:33:25 |     [checkpoint] mid-epoch save at batch 983 (global_step=41400)
+04:35:21 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.64/17.01GB
+04:35:21 |            self_rss=0.46GB children_rss=3.13GB children=4 | gpu0=10.15/11.94GB(100%)
+04:37:43 |     [checkpoint] mid-epoch save at batch 1383 (global_step=41600)
+04:39:32 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.67/17.01GB
+04:39:32 |            self_rss=0.47GB children_rss=3.09GB children=4 | gpu0=10.15/11.94GB(100%)
+04:42:00 |     [checkpoint] mid-epoch save at batch 1783 (global_step=41800)
+04:43:42 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.60/17.01GB
+04:43:42 |            self_rss=0.47GB children_rss=3.08GB children=4 | gpu0=10.15/11.94GB(100%)
+04:45:09 | Epoch 43/75  |  train_loss=0.0326  val_loss=0.0256
+04:45:09 |   Macro F1: 0.5749  (best: 0.5817 @ epoch —)
+04:45:09 |   MA=0.742  HE=0.656  IH=0.637  VB/IRMA=0.250  NV=0.518  VH=0.662  RD=0.558
+04:45:09 |   LR: backbone=4.3e-06  decoder=4.3e-05
+04:45:09 |   Epoch time: 1356s  |  Elapsed: 16h 31m 51s  |  ETA: 12h 3m 23s
+04:45:09 |   Checkpoint: not saved (val F1 below best)
+04:45:09 |   Thresholds: not yet optimized (runs after training completes)
+04:45:09 |   Resources: RAM=10.56/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.15/11.94GB(7%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+04:45:09 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+04:45:32 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.73/17.01GB
+04:45:32 |            self_rss=0.48GB children_rss=3.19GB children=4 | gpu0=10.15/11.94GB(100%)
+04:48:06 |     [checkpoint] mid-epoch save at batch 235 (global_step=42000)
+04:49:42 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.38/17.01GB
+04:49:42 |            self_rss=0.47GB children_rss=3.20GB children=4 | gpu0=10.15/11.94GB(100%)
+04:52:23 |     [checkpoint] mid-epoch save at batch 635 (global_step=42200)
+04:53:53 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.45/17.01GB
+04:53:53 |            self_rss=0.47GB children_rss=3.19GB children=4 | gpu0=10.15/11.94GB(81%)
+04:56:40 |     [checkpoint] mid-epoch save at batch 1035 (global_step=42400)
+04:58:03 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.48/17.01GB
+04:58:03 |            self_rss=0.47GB children_rss=3.18GB children=4 | gpu0=10.15/11.94GB(100%)
+05:00:57 |     [checkpoint] mid-epoch save at batch 1435 (global_step=42600)
+05:02:13 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.59/17.01GB
+05:02:13 |            self_rss=0.46GB children_rss=3.13GB children=4 | gpu0=10.15/11.94GB(99%)
+05:05:15 |     [checkpoint] mid-epoch save at batch 1835 (global_step=42800)
+05:06:24 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.44/17.01GB
+05:06:24 |            self_rss=0.46GB children_rss=3.08GB children=4 | gpu0=10.15/11.94GB(100%)
+05:07:51 | Epoch 44/75  |  train_loss=0.0320  val_loss=0.0256
+05:07:51 |   Macro F1: 0.5755  (best: 0.5817 @ epoch —)
+05:07:51 |   MA=0.748  HE=0.657  IH=0.636  VB/IRMA=0.250  NV=0.510  VH=0.674  RD=0.554
+05:07:51 |   LR: backbone=4.1e-06  decoder=4.1e-05
+05:07:51 |   Epoch time: 1357s  |  Elapsed: 16h 54m 33s  |  ETA: 11h 40m 48s
+05:07:51 |   Checkpoint: not saved (val F1 below best)
+05:07:51 |   Thresholds: not yet optimized (runs after training completes)
+05:07:51 |   Resources: RAM=10.52/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.15/11.94GB(8%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+05:07:51 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+05:08:14 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.64/17.01GB
+05:08:14 |            self_rss=0.49GB children_rss=3.17GB children=4 | gpu0=10.15/11.94GB(100%)
+05:11:20 |     [checkpoint] mid-epoch save at batch 287 (global_step=43000)
+05:12:24 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.34/17.01GB
+05:12:24 |            self_rss=0.47GB children_rss=3.20GB children=4 | gpu0=10.15/11.94GB(92%)
+05:15:37 |     [checkpoint] mid-epoch save at batch 687 (global_step=43200)
+05:16:35 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.52/17.01GB
+05:16:35 |            self_rss=0.46GB children_rss=3.13GB children=4 | gpu0=10.15/11.94GB(99%)
+05:19:55 |     [checkpoint] mid-epoch save at batch 1087 (global_step=43400)
+05:20:45 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.66/17.01GB
+05:20:45 |            self_rss=0.48GB children_rss=3.13GB children=4 | gpu0=10.15/11.94GB(80%)
+05:24:12 |     [checkpoint] mid-epoch save at batch 1487 (global_step=43600)
+05:24:55 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.80/17.01GB
+05:24:55 |            self_rss=0.48GB children_rss=3.11GB children=4 | gpu0=10.15/11.94GB(100%)
+05:28:29 |     [checkpoint] mid-epoch save at batch 1887 (global_step=43800)
+05:29:05 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.71/17.01GB
+05:29:05 |            self_rss=0.48GB children_rss=3.08GB children=4 | gpu0=10.16/11.94GB(83%)
+05:30:31 | Epoch 45/75  |  train_loss=0.0327  val_loss=0.0254
+05:30:31 |   Macro F1: 0.5732  (best: 0.5817 @ epoch —)
+05:30:31 |   MA=0.758  HE=0.656  IH=0.638  VB/IRMA=0.252  NV=0.483  VH=0.654  RD=0.571
+05:30:31 |   LR: backbone=3.9e-06  decoder=3.9e-05
+05:30:31 |   Epoch time: 1355s  |  Elapsed: 17h 17m 14s  |  ETA: 11h 17m 56s
+05:30:31 |   Checkpoint: not saved (val F1 below best)
+05:30:31 |   Thresholds: not yet optimized (runs after training completes)
+05:30:31 |   Resources: RAM=10.43/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.16/11.94GB(6%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+05:30:31 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+05:30:55 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.68/17.01GB
+05:30:55 |            self_rss=0.48GB children_rss=3.22GB children=4 | gpu0=10.16/11.94GB(100%)
+05:34:34 |     [checkpoint] mid-epoch save at batch 339 (global_step=44000)
+05:35:05 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.56/17.01GB
+05:35:05 |            self_rss=0.49GB children_rss=3.17GB children=4 | gpu0=10.16/11.94GB(98%)
+05:38:51 |     [checkpoint] mid-epoch save at batch 739 (global_step=44200)
+05:39:16 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.60/17.01GB
+05:39:16 |            self_rss=0.49GB children_rss=3.18GB children=4 | gpu0=10.16/11.94GB(100%)
+05:43:09 |     [checkpoint] mid-epoch save at batch 1139 (global_step=44400)
+05:43:26 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.53/17.01GB
+05:43:26 |            self_rss=0.49GB children_rss=3.20GB children=4 | gpu0=10.16/11.94GB(83%)
+05:47:26 |     [checkpoint] mid-epoch save at batch 1539 (global_step=44600)
+05:47:36 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.86/17.01GB
+05:47:36 |            self_rss=0.48GB children_rss=3.11GB children=4 | gpu0=10.16/11.94GB(100%)
+05:51:43 |     [checkpoint] mid-epoch save at batch 1939 (global_step=44800)
+05:51:46 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.08/17.01GB
+05:51:46 |            self_rss=0.48GB children_rss=3.09GB children=4 | gpu0=10.16/11.94GB(98%)
+05:53:14 | Epoch 46/75  |  train_loss=0.0322  val_loss=0.0255
+05:53:14 |   Macro F1: 0.5718  (best: 0.5817 @ epoch —)
+05:53:14 |   MA=0.761  HE=0.659  IH=0.638  VB/IRMA=0.253  NV=0.484  VH=0.661  RD=0.547
+05:53:14 |   LR: backbone=3.7e-06  decoder=3.7e-05
+05:53:14 |   Epoch time: 1357s  |  Elapsed: 17h 39m 56s  |  ETA: 10h 55m 28s
+05:53:14 |   Checkpoint: not saved (val F1 below best)
+05:53:14 |   Thresholds: not yet optimized (runs after training completes)
+05:53:14 |   Resources: RAM=10.47/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.16/11.94GB(8%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+05:53:14 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+05:53:37 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.70/17.01GB
+05:53:37 |            self_rss=0.48GB children_rss=3.17GB children=4 | gpu0=10.16/11.94GB(79%)
+05:57:41 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.44/17.01GB
+05:57:41 |            self_rss=0.47GB children_rss=3.16GB children=4 | gpu0=10.16/11.94GB(100%)
+05:57:49 |     [checkpoint] mid-epoch save at batch 391 (global_step=45000)
+06:01:52 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.61/17.01GB
+06:01:52 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.16/11.94GB(97%)
+06:02:06 |     [checkpoint] mid-epoch save at batch 791 (global_step=45200)
+06:06:02 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.55/17.01GB
+06:06:02 |            self_rss=0.47GB children_rss=3.14GB children=4 | gpu0=10.16/11.94GB(96%)
+06:06:23 |     [checkpoint] mid-epoch save at batch 1191 (global_step=45400)
+06:10:12 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.66/17.01GB
+06:10:12 |            self_rss=0.47GB children_rss=3.13GB children=4 | gpu0=10.16/11.94GB(80%)
+06:10:40 |     [checkpoint] mid-epoch save at batch 1591 (global_step=45600)
+06:14:23 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.38/17.01GB
+06:14:23 |            self_rss=0.47GB children_rss=3.08GB children=4 | gpu0=10.16/11.94GB(98%)
+06:15:51 | Epoch 47/75  |  train_loss=0.0319  val_loss=0.0253
+06:15:51 |   Macro F1: 0.5741  (best: 0.5817 @ epoch —)
+06:15:51 |   MA=0.754  HE=0.659  IH=0.636  VB/IRMA=0.253  NV=0.481  VH=0.689  RD=0.547
+06:15:51 |   LR: backbone=3.5e-06  decoder=3.5e-05
+06:15:51 |   Epoch time: 1352s  |  Elapsed: 18h 2m 33s  |  ETA: 10h 32m 14s
+06:15:51 |   Checkpoint: not saved (val F1 below best)
+06:15:51 |   Thresholds: not yet optimized (runs after training completes)
+06:15:51 |   Resources: RAM=10.46/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.16/11.94GB(7%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+06:15:51 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+06:16:14 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.53/17.01GB
+06:16:14 |            self_rss=0.49GB children_rss=3.18GB children=4 | gpu0=10.16/11.94GB(100%)
+06:16:47 |     [checkpoint] mid-epoch save at batch 43 (global_step=45800)
+06:20:25 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.37/17.01GB
+06:20:25 |            self_rss=0.47GB children_rss=3.19GB children=4 | gpu0=10.16/11.94GB(100%)
+06:21:05 |     [checkpoint] mid-epoch save at batch 443 (global_step=46000)
+06:24:35 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.33/17.01GB
+06:24:35 |            self_rss=0.47GB children_rss=3.18GB children=4 | gpu0=10.16/11.94GB(100%)
+06:25:23 |     [checkpoint] mid-epoch save at batch 843 (global_step=46200)
+06:28:46 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.47/17.01GB
+06:28:46 |            self_rss=0.47GB children_rss=3.20GB children=4 | gpu0=10.16/11.94GB(80%)
+06:29:40 |     [checkpoint] mid-epoch save at batch 1243 (global_step=46400)
+06:32:57 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.66/17.01GB
+06:32:57 |            self_rss=0.46GB children_rss=3.10GB children=4 | gpu0=10.16/11.94GB(100%)
+06:33:58 |     [checkpoint] mid-epoch save at batch 1643 (global_step=46600)
+06:37:08 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.53/17.01GB
+06:37:08 |            self_rss=0.47GB children_rss=3.07GB children=4 | gpu0=10.16/11.94GB(96%)
+06:38:35 | Epoch 48/75  |  train_loss=0.0319  val_loss=0.0253
+06:38:35 |   Macro F1: 0.5754  (best: 0.5817 @ epoch —)
+06:38:35 |   MA=0.758  HE=0.656  IH=0.639  VB/IRMA=0.252  NV=0.482  VH=0.680  RD=0.560
+06:38:35 |   LR: backbone=3.2e-06  decoder=3.2e-05
+06:38:35 |   Epoch time: 1358s  |  Elapsed: 18h 25m 18s  |  ETA: 10h 10m 8s
+06:38:35 |   Checkpoint: not saved (val F1 below best)
+06:38:35 |   Thresholds: not yet optimized (runs after training completes)
+06:38:35 |   Resources: RAM=10.54/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.16/11.94GB(4%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+06:38:35 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+06:38:58 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.73/17.01GB
+06:38:58 |            self_rss=0.49GB children_rss=3.18GB children=4 | gpu0=10.16/11.94GB(0%)
+06:40:04 |     [checkpoint] mid-epoch save at batch 95 (global_step=46800)
+06:43:09 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.41/17.01GB
+06:43:09 |            self_rss=0.47GB children_rss=3.19GB children=4 | gpu0=10.16/11.94GB(81%)
+06:44:22 |     [checkpoint] mid-epoch save at batch 495 (global_step=47000)
+06:47:19 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.57/17.01GB
+06:47:19 |            self_rss=0.46GB children_rss=3.13GB children=4 | gpu0=10.16/11.94GB(100%)
+06:48:39 |     [checkpoint] mid-epoch save at batch 895 (global_step=47200)
+06:51:30 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.53/17.01GB
+06:51:30 |            self_rss=0.47GB children_rss=3.14GB children=4 | gpu0=10.16/11.94GB(79%)
+06:52:56 |     [checkpoint] mid-epoch save at batch 1295 (global_step=47400)
+06:55:40 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.64/17.01GB
+06:55:40 |            self_rss=0.47GB children_rss=3.11GB children=4 | gpu0=10.16/11.94GB(81%)
+06:57:13 |     [checkpoint] mid-epoch save at batch 1695 (global_step=47600)
+06:59:50 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.64/17.01GB
+06:59:50 |            self_rss=0.47GB children_rss=3.08GB children=4 | gpu0=10.16/11.94GB(97%)
+07:01:17 | Epoch 49/75  |  train_loss=0.0322  val_loss=0.0254
+07:01:17 |   Macro F1: 0.5670  (best: 0.5817 @ epoch —)
+07:01:17 |   MA=0.758  HE=0.646  IH=0.632  VB/IRMA=0.252  NV=0.465  VH=0.665  RD=0.551
+07:01:17 |   LR: backbone=3.0e-06  decoder=3.0e-05
+07:01:17 |   Epoch time: 1356s  |  Elapsed: 18h 48m 0s  |  ETA: 9h 47m 35s
+07:01:17 |   Checkpoint: not saved (val F1 below best)
+07:01:17 |   Thresholds: not yet optimized (runs after training completes)
+07:01:17 |   Resources: RAM=10.34/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.16/11.94GB(3%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+07:01:17 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+07:01:40 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.51/17.01GB
+07:01:40 |            self_rss=0.49GB children_rss=3.16GB children=4 | gpu0=10.16/11.94GB(100%)
+07:03:18 |     [checkpoint] mid-epoch save at batch 147 (global_step=47800)
+07:05:50 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.50/17.01GB
+07:05:50 |            self_rss=0.48GB children_rss=3.15GB children=4 | gpu0=10.16/11.94GB(78%)
+07:07:36 |     [checkpoint] mid-epoch save at batch 547 (global_step=48000)
+07:10:01 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.48/17.01GB
+07:10:01 |            self_rss=0.47GB children_rss=3.22GB children=4 | gpu0=10.16/11.94GB(79%)
+07:11:53 |     [checkpoint] mid-epoch save at batch 947 (global_step=48200)
+07:14:11 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.36/17.01GB
+07:14:11 |            self_rss=0.47GB children_rss=3.18GB children=4 | gpu0=10.16/11.94GB(77%)
+07:16:11 |     [checkpoint] mid-epoch save at batch 1347 (global_step=48400)
+07:18:22 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.57/17.01GB
+07:18:22 |            self_rss=0.48GB children_rss=3.13GB children=4 | gpu0=10.16/11.94GB(100%)
+07:20:27 |     [checkpoint] mid-epoch save at batch 1747 (global_step=48600)
+07:22:32 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.39/17.01GB
+07:22:32 |            self_rss=0.47GB children_rss=3.09GB children=4 | gpu0=10.16/11.94GB(100%)
+07:23:59 | Epoch 50/75  |  train_loss=0.0319  val_loss=0.0253
+07:23:59 |   Macro F1: 0.5685  (best: 0.5817 @ epoch —)
+07:23:59 |   MA=0.767  HE=0.640  IH=0.626  VB/IRMA=0.256  NV=0.466  VH=0.668  RD=0.556
+07:23:59 |   LR: backbone=2.8e-06  decoder=2.8e-05
+07:23:59 |   Epoch time: 1356s  |  Elapsed: 19h 10m 41s  |  ETA: 9h 24m 56s
+07:23:59 |   Checkpoint: not saved (val F1 below best)
+07:23:59 |   Thresholds: not yet optimized (runs after training completes)
+07:23:59 |   Resources: RAM=10.48/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.16/11.94GB(7%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+07:23:59 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+07:24:21 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.62/17.01GB
+07:24:21 |            self_rss=0.48GB children_rss=3.19GB children=4 | gpu0=10.16/11.94GB(81%)
+07:26:32 |     [checkpoint] mid-epoch save at batch 199 (global_step=48800)
+07:28:32 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.40/17.01GB
+07:28:32 |            self_rss=0.47GB children_rss=3.20GB children=4 | gpu0=10.16/11.94GB(97%)
+07:30:50 |     [checkpoint] mid-epoch save at batch 599 (global_step=49000)
+07:32:42 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.50/17.01GB
+07:32:42 |            self_rss=0.47GB children_rss=3.09GB children=4 | gpu0=10.16/11.94GB(100%)
+07:35:07 |     [checkpoint] mid-epoch save at batch 999 (global_step=49200)
+07:36:53 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.64/17.01GB
+07:36:53 |            self_rss=0.48GB children_rss=3.11GB children=4 | gpu0=10.16/11.94GB(95%)
+07:39:25 |     [checkpoint] mid-epoch save at batch 1399 (global_step=49400)
+07:41:03 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.77/17.01GB
+07:41:03 |            self_rss=0.47GB children_rss=3.15GB children=4 | gpu0=10.16/11.94GB(80%)
+07:43:42 |     [checkpoint] mid-epoch save at batch 1799 (global_step=49600)
+07:45:13 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.66/17.01GB
+07:45:13 |            self_rss=0.47GB children_rss=3.09GB children=4 | gpu0=10.16/11.94GB(100%)
+07:46:40 | Epoch 51/75  |  train_loss=0.0318  val_loss=0.0252
+07:46:40 |   Macro F1: 0.5741  (best: 0.5817 @ epoch —)
+07:46:40 |   MA=0.775  HE=0.648  IH=0.636  VB/IRMA=0.260  NV=0.488  VH=0.674  RD=0.538
+07:46:40 |   LR: backbone=2.6e-06  decoder=2.6e-05
+07:46:40 |   Epoch time: 1356s  |  Elapsed: 19h 33m 23s  |  ETA: 9h 2m 22s
+07:46:40 |   Checkpoint: not saved (val F1 below best)
+07:46:40 |   Thresholds: not yet optimized (runs after training completes)
+07:46:40 |   Resources: RAM=10.40/17.01GB  self_rss=0.49GB  GPU=[gpu0=10.16/11.94GB(6%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+07:46:40 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+07:47:03 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.52/17.01GB
+07:47:03 |            self_rss=0.49GB children_rss=3.18GB children=4 | gpu0=10.16/11.94GB(51%)
+07:49:47 |     [checkpoint] mid-epoch save at batch 251 (global_step=49800)
+07:51:14 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.81/17.01GB
+07:51:14 |            self_rss=0.48GB children_rss=3.17GB children=4 | gpu0=10.18/11.94GB(84%)
+07:54:06 |     [checkpoint] mid-epoch save at batch 651 (global_step=50000)
+07:55:27 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=14.44/17.01GB
+07:55:27 |            self_rss=0.47GB children_rss=3.15GB children=4 | gpu0=10.43/11.94GB(78%)
+07:58:29 |     [checkpoint] mid-epoch save at batch 1051 (global_step=50200)
+07:59:42 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=14.18/17.01GB
+07:59:42 |            self_rss=0.44GB children_rss=3.17GB children=4 | gpu0=10.33/11.94GB(100%)
+08:02:49 |     [checkpoint] mid-epoch save at batch 1451 (global_step=50400)
+08:03:55 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=14.09/17.01GB
+08:03:55 |            self_rss=0.46GB children_rss=3.20GB children=4 | gpu0=10.32/11.94GB(97%)
+08:07:07 |     [checkpoint] mid-epoch save at batch 1851 (global_step=50600)
+08:08:06 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.78/17.01GB
+08:08:06 |            self_rss=0.44GB children_rss=3.02GB children=4 | gpu0=10.26/11.94GB(99%)
+08:09:37 | Epoch 52/75  |  train_loss=0.0314  val_loss=0.0252
+08:09:37 |   Macro F1: 0.5791  (best: 0.5817 @ epoch —)
+08:09:37 |   MA=0.775  HE=0.651  IH=0.644  VB/IRMA=0.263  NV=0.493  VH=0.694  RD=0.534
+08:09:37 |   LR: backbone=2.4e-06  decoder=2.4e-05
+08:09:37 |   Epoch time: 1370s  |  Elapsed: 19h 56m 20s  |  ETA: 8h 41m 25s
+08:09:37 |   Checkpoint: not saved (val F1 below best)
+08:09:37 |   Thresholds: not yet optimized (runs after training completes)
+08:09:37 |   Resources: RAM=11.56/17.01GB  self_rss=0.46GB  GPU=[gpu0=10.24/11.94GB(6%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+08:09:37 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+08:10:03 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.89/17.01GB
+08:10:03 |            self_rss=0.46GB children_rss=3.22GB children=4 | gpu0=10.23/11.94GB(45%)
+08:13:19 |     [checkpoint] mid-epoch save at batch 303 (global_step=50800)
+08:14:12 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.83/17.01GB
+08:14:12 |            self_rss=0.46GB children_rss=3.15GB children=4 | gpu0=10.20/11.94GB(100%)
+08:17:35 |     [checkpoint] mid-epoch save at batch 703 (global_step=51000)
+08:18:22 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.47/17.01GB
+08:18:22 |            self_rss=0.46GB children_rss=3.15GB children=4 | gpu0=10.24/11.94GB(79%)
+08:21:52 |     [checkpoint] mid-epoch save at batch 1103 (global_step=51200)
+08:22:32 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.58/17.01GB
+08:22:32 |            self_rss=0.46GB children_rss=3.08GB children=4 | gpu0=10.24/11.94GB(95%)
+08:26:10 |     [checkpoint] mid-epoch save at batch 1503 (global_step=51400)
+08:26:42 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.78/17.01GB
+08:26:42 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.24/11.94GB(100%)
+08:30:26 |     [checkpoint] mid-epoch save at batch 1903 (global_step=51600)
+08:30:52 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.87/17.01GB
+08:30:52 |            self_rss=0.46GB children_rss=3.08GB children=4 | gpu0=10.24/11.94GB(97%)
+08:32:22 | Epoch 53/75  |  train_loss=0.0315  val_loss=0.0251
+08:32:22 |   Macro F1: 0.5790  (best: 0.5817 @ epoch —)
+08:32:22 |   MA=0.779  HE=0.660  IH=0.650  VB/IRMA=0.264  NV=0.482  VH=0.683  RD=0.534
+08:32:22 |   LR: backbone=2.2e-06  decoder=2.2e-05
+08:32:22 |   Epoch time: 1358s  |  Elapsed: 20h 19m 4s  |  ETA: 8h 18m 32s
+08:32:22 |   Checkpoint: not saved (val F1 below best)
+08:32:22 |   Thresholds: not yet optimized (runs after training completes)
+08:32:22 |   Resources: RAM=11.45/17.01GB  self_rss=0.47GB  GPU=[gpu0=10.24/11.94GB(7%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+08:32:22 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+08:32:47 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.70/17.01GB
+08:32:47 |            self_rss=0.46GB children_rss=3.20GB children=4 | gpu0=10.24/11.94GB(100%)
+08:36:36 |     [checkpoint] mid-epoch save at batch 355 (global_step=51800)
+08:36:57 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.78/17.01GB
+08:36:57 |            self_rss=0.46GB children_rss=3.13GB children=4 | gpu0=10.24/11.94GB(100%)
+08:40:53 |     [checkpoint] mid-epoch save at batch 755 (global_step=52000)
+08:41:07 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.73/17.01GB
+08:41:07 |            self_rss=0.46GB children_rss=3.11GB children=4 | gpu0=10.24/11.94GB(96%)
+08:45:04 |     [checkpoint] mid-epoch save at batch 1155 (global_step=52200)
+08:45:11 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.30/17.01GB
+08:45:11 |            self_rss=0.46GB children_rss=3.15GB children=4 | gpu0=10.32/11.94GB(89%)
+08:49:15 |     [checkpoint] mid-epoch save at batch 1555 (global_step=52400)
+08:49:15 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.09/17.01GB
+08:49:15 |            self_rss=0.46GB children_rss=3.12GB children=4 | gpu0=10.36/11.94GB(24%)
+08:53:14 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.36/17.01GB
+08:53:14 |            self_rss=0.44GB children_rss=3.10GB children=4 | gpu0=10.32/11.94GB(96%)
+08:54:29 | Epoch 54/75  |  train_loss=0.0313  val_loss=0.0251
+08:54:29 |   Macro F1: 0.5860  (best: 0.5860 @ epoch 54)
+08:54:29 |   MA=0.772  HE=0.664  IH=0.652  VB/IRMA=0.268  NV=0.503  VH=0.695  RD=0.547
+08:54:29 |   LR: backbone=2.1e-06  decoder=2.1e-05
+08:54:29 |   Epoch time: 1321s  |  Elapsed: 20h 41m 12s  |  ETA: 7h 51m 48s
+08:54:29 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+08:54:29 |   Thresholds: not yet optimized (runs after training completes)
+08:54:29 |   Resources: RAM=11.22/17.01GB  self_rss=0.47GB  GPU=[gpu0=10.31/11.94GB(10%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+08:54:29 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+08:54:52 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.66/17.01GB
+08:54:52 |            self_rss=0.47GB children_rss=3.16GB children=4 | gpu0=10.30/11.94GB(100%)
+08:55:01 |     [checkpoint] mid-epoch save at batch 7 (global_step=52600)
+08:58:55 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.17/17.01GB
+08:58:55 |            self_rss=0.45GB children_rss=3.21GB children=4 | gpu0=10.28/11.94GB(100%)
+08:59:11 |     [checkpoint] mid-epoch save at batch 407 (global_step=52800)
+09:02:58 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.16/17.01GB
+09:02:58 |            self_rss=0.45GB children_rss=3.18GB children=4 | gpu0=10.28/11.94GB(96%)
+09:03:21 |     [checkpoint] mid-epoch save at batch 807 (global_step=53000)
+09:07:02 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.26/17.01GB
+09:07:02 |            self_rss=0.45GB children_rss=3.10GB children=4 | gpu0=10.28/11.94GB(94%)
+09:07:31 |     [checkpoint] mid-epoch save at batch 1207 (global_step=53200)
+09:11:05 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.32/17.01GB
+09:11:05 |            self_rss=0.45GB children_rss=3.15GB children=4 | gpu0=10.28/11.94GB(99%)
+09:11:41 |     [checkpoint] mid-epoch save at batch 1607 (global_step=53400)
+09:15:08 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.26/17.01GB
+09:15:08 |            self_rss=0.45GB children_rss=3.08GB children=4 | gpu0=10.28/11.94GB(100%)
+09:16:20 | Epoch 55/75  |  train_loss=0.0313  val_loss=0.0250
+09:16:20 |   Macro F1: 0.5843  (best: 0.5860 @ epoch —)
+09:16:20 |   MA=0.774  HE=0.666  IH=0.658  VB/IRMA=0.266  NV=0.496  VH=0.683  RD=0.547
+09:16:20 |   LR: backbone=1.9e-06  decoder=1.9e-05
+09:16:20 |   Epoch time: 1307s  |  Elapsed: 21h 3m 3s  |  ETA: 7h 25m 11s
+09:16:20 |   Checkpoint: not saved (val F1 below best)
+09:16:20 |   Thresholds: not yet optimized (runs after training completes)
+09:16:20 |   Resources: RAM=11.09/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.28/11.94GB(11%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+09:16:20 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+09:16:42 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.33/17.01GB
+09:16:42 |            self_rss=0.48GB children_rss=3.19GB children=4 | gpu0=10.28/11.94GB(100%)
+09:17:23 |     [checkpoint] mid-epoch save at batch 59 (global_step=53600)
+09:20:45 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.22/17.01GB
+09:20:45 |            self_rss=0.47GB children_rss=3.09GB children=4 | gpu0=10.28/11.94GB(99%)
+09:21:33 |     [checkpoint] mid-epoch save at batch 459 (global_step=53800)
+09:24:48 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.25/17.01GB
+09:24:48 |            self_rss=0.45GB children_rss=3.14GB children=4 | gpu0=10.28/11.94GB(99%)
+09:25:42 |     [checkpoint] mid-epoch save at batch 859 (global_step=54000)
+09:28:51 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.18/17.01GB
+09:28:51 |            self_rss=0.45GB children_rss=3.11GB children=4 | gpu0=10.28/11.94GB(99%)
+09:29:52 |     [checkpoint] mid-epoch save at batch 1259 (global_step=54200)
+09:32:54 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.21/17.01GB
+09:32:54 |            self_rss=0.45GB children_rss=3.15GB children=4 | gpu0=10.28/11.94GB(100%)
+09:34:02 |     [checkpoint] mid-epoch save at batch 1659 (global_step=54400)
+09:36:58 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.10/17.01GB
+09:36:58 |            self_rss=0.45GB children_rss=3.10GB children=4 | gpu0=10.28/11.94GB(100%)
+09:38:13 | Epoch 56/75  |  train_loss=0.0309  val_loss=0.0250
+09:38:13 |   Macro F1: 0.5866  (best: 0.5866 @ epoch 56)
+09:38:13 |   MA=0.778  HE=0.667  IH=0.655  VB/IRMA=0.268  NV=0.495  VH=0.680  RD=0.565
+09:38:13 |   LR: backbone=1.7e-06  decoder=1.7e-05
+09:38:13 |   Epoch time: 1305s  |  Elapsed: 21h 24m 55s  |  ETA: 7h 0m 4s
+09:38:13 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+09:38:13 |   Thresholds: not yet optimized (runs after training completes)
+09:38:13 |   Resources: RAM=10.89/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.28/11.94GB(12%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+09:38:13 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+09:38:35 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=13.14/17.01GB
+09:38:35 |            self_rss=0.48GB children_rss=3.23GB children=4 | gpu0=10.28/11.94GB(54%)
+09:39:48 |     [checkpoint] mid-epoch save at batch 111 (global_step=54600)
+09:42:38 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.76/17.01GB
+09:42:38 |            self_rss=0.45GB children_rss=3.18GB children=4 | gpu0=10.28/11.94GB(100%)
+09:43:58 |     [checkpoint] mid-epoch save at batch 511 (global_step=54800)
+09:46:42 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.67/17.01GB
+09:46:42 |            self_rss=0.45GB children_rss=3.23GB children=4 | gpu0=10.28/11.94GB(98%)
+09:48:08 |     [checkpoint] mid-epoch save at batch 911 (global_step=55000)
+09:50:45 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.79/17.01GB
+09:50:45 |            self_rss=0.45GB children_rss=3.11GB children=4 | gpu0=10.28/11.94GB(99%)
+09:52:18 |     [checkpoint] mid-epoch save at batch 1311 (global_step=55200)
+09:54:48 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.94/17.01GB
+09:54:48 |            self_rss=0.45GB children_rss=3.11GB children=4 | gpu0=10.29/11.94GB(98%)
+09:56:28 |     [checkpoint] mid-epoch save at batch 1711 (global_step=55400)
+09:58:51 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.74/17.01GB
+09:58:51 |            self_rss=0.45GB children_rss=3.09GB children=4 | gpu0=10.29/11.94GB(94%)
+10:00:04 | Epoch 57/75  |  train_loss=0.0311  val_loss=0.0249
+10:00:04 |   Macro F1: 0.5796  (best: 0.5866 @ epoch —)
+10:00:04 |   MA=0.774  HE=0.664  IH=0.653  VB/IRMA=0.265  NV=0.483  VH=0.664  RD=0.556
+10:00:04 |   LR: backbone=1.5e-06  decoder=1.5e-05
+10:00:04 |   Epoch time: 1307s  |  Elapsed: 21h 46m 46s  |  ETA: 6h 36m 12s
+10:00:04 |   Checkpoint: not saved (val F1 below best)
+10:00:04 |   Thresholds: not yet optimized (runs after training completes)
+10:00:04 |   Resources: RAM=10.74/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.29/11.94GB(10%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+10:00:04 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+10:00:25 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.91/17.01GB
+10:00:25 |            self_rss=0.47GB children_rss=3.23GB children=4 | gpu0=10.29/11.94GB(91%)
+10:02:10 |     [checkpoint] mid-epoch save at batch 163 (global_step=55600)
+10:04:29 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.45/17.01GB
+10:04:29 |            self_rss=0.45GB children_rss=3.21GB children=4 | gpu0=10.29/11.94GB(98%)
+10:06:20 |     [checkpoint] mid-epoch save at batch 563 (global_step=55800)
+10:08:32 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.54/17.01GB
+10:08:32 |            self_rss=0.45GB children_rss=3.13GB children=4 | gpu0=10.29/11.94GB(99%)
+10:10:30 |     [checkpoint] mid-epoch save at batch 963 (global_step=56000)
+10:12:35 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.54/17.01GB
+10:12:35 |            self_rss=0.45GB children_rss=3.11GB children=4 | gpu0=10.29/11.94GB(100%)
+10:14:40 |     [checkpoint] mid-epoch save at batch 1363 (global_step=56200)
+10:16:38 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.45/17.01GB
+10:16:38 |            self_rss=0.45GB children_rss=3.14GB children=4 | gpu0=10.29/11.94GB(97%)
+10:18:50 |     [checkpoint] mid-epoch save at batch 1763 (global_step=56400)
+10:20:41 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.31/17.01GB
+10:20:41 |            self_rss=0.45GB children_rss=3.10GB children=4 | gpu0=10.29/11.94GB(100%)
+10:21:55 | Epoch 58/75  |  train_loss=0.0310  val_loss=0.0249
+10:21:55 |   Macro F1: 0.5888  (best: 0.5888 @ epoch 58)
+10:21:55 |   MA=0.775  HE=0.663  IH=0.655  VB/IRMA=0.269  NV=0.494  VH=0.688  RD=0.579
+10:21:55 |   LR: backbone=1.4e-06  decoder=1.4e-05
+10:21:55 |   Epoch time: 1305s  |  Elapsed: 22h 8m 38s  |  ETA: 6h 12m 49s
+10:21:55 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+10:21:55 |   Thresholds: not yet optimized (runs after training completes)
+10:21:55 |   Resources: RAM=10.24/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.29/11.94GB(11%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+10:21:55 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+10:22:17 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.37/17.01GB
+10:22:17 |            self_rss=0.48GB children_rss=3.16GB children=4 | gpu0=10.29/11.94GB(26%)
+10:24:34 |     [checkpoint] mid-epoch save at batch 215 (global_step=56600)
+10:26:21 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.29/17.01GB
+10:26:21 |            self_rss=0.45GB children_rss=3.22GB children=4 | gpu0=10.29/11.94GB(100%)
+10:28:44 |     [checkpoint] mid-epoch save at batch 615 (global_step=56800)
+10:30:24 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.26/17.01GB
+10:30:24 |            self_rss=0.45GB children_rss=3.18GB children=4 | gpu0=10.29/11.94GB(99%)
+10:32:55 |     [checkpoint] mid-epoch save at batch 1015 (global_step=57000)
+10:34:28 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.22/17.01GB
+10:34:28 |            self_rss=0.45GB children_rss=3.18GB children=4 | gpu0=10.29/11.94GB(92%)
+10:37:05 |     [checkpoint] mid-epoch save at batch 1415 (global_step=57200)
+10:38:31 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.31/17.01GB
+10:38:31 |            self_rss=0.44GB children_rss=3.10GB children=4 | gpu0=10.29/11.94GB(98%)
+10:41:15 |     [checkpoint] mid-epoch save at batch 1815 (global_step=57400)
+10:42:34 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.36/17.01GB
+10:42:34 |            self_rss=0.44GB children_rss=3.10GB children=4 | gpu0=10.29/11.94GB(94%)
+10:43:47 | Epoch 59/75  |  train_loss=0.0310  val_loss=0.0248
+10:43:47 |   Macro F1: 0.5841  (best: 0.5888 @ epoch —)
+10:43:47 |   MA=0.769  HE=0.655  IH=0.649  VB/IRMA=0.270  NV=0.489  VH=0.686  RD=0.569
+10:43:47 |   LR: backbone=1.2e-06  decoder=1.2e-05
+10:43:47 |   Epoch time: 1307s  |  Elapsed: 22h 30m 29s  |  ETA: 5h 50m 10s
+10:43:47 |   Checkpoint: not saved (val F1 below best)
+10:43:47 |   Thresholds: not yet optimized (runs after training completes)
+10:43:47 |   Resources: RAM=10.32/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.29/11.94GB(9%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+10:43:47 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+10:44:08 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.42/17.01GB
+10:44:08 |            self_rss=0.46GB children_rss=3.22GB children=4 | gpu0=10.29/11.94GB(92%)
+10:46:57 |     [checkpoint] mid-epoch save at batch 267 (global_step=57600)
+10:48:12 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.38/17.01GB
+10:48:12 |            self_rss=0.46GB children_rss=3.25GB children=4 | gpu0=10.29/11.94GB(99%)
+10:51:07 |     [checkpoint] mid-epoch save at batch 667 (global_step=57800)
+10:52:15 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.27/17.01GB
+10:52:15 |            self_rss=0.44GB children_rss=3.11GB children=4 | gpu0=10.29/11.94GB(96%)
+10:55:17 |     [checkpoint] mid-epoch save at batch 1067 (global_step=58000)
+10:56:18 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.30/17.01GB
+10:56:18 |            self_rss=0.46GB children_rss=3.13GB children=4 | gpu0=10.29/11.94GB(92%)
+10:59:27 |     [checkpoint] mid-epoch save at batch 1467 (global_step=58200)
+11:00:21 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.49/17.01GB
+11:00:21 |            self_rss=0.46GB children_rss=3.15GB children=4 | gpu0=10.29/11.94GB(97%)
+11:03:37 |     [checkpoint] mid-epoch save at batch 1867 (global_step=58400)
+11:04:25 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.36/17.01GB
+11:04:25 |            self_rss=0.44GB children_rss=3.08GB children=4 | gpu0=10.29/11.94GB(93%)
+11:05:38 | Epoch 60/75  |  train_loss=0.0308  val_loss=0.0248
+11:05:38 |   Macro F1: 0.5866  (best: 0.5888 @ epoch —)
+11:05:38 |   MA=0.767  HE=0.665  IH=0.650  VB/IRMA=0.272  NV=0.491  VH=0.688  RD=0.574
+11:05:38 |   LR: backbone=1.1e-06  decoder=1.1e-05
+11:05:38 |   Epoch time: 1307s  |  Elapsed: 22h 52m 20s  |  ETA: 5h 27m 48s
+11:05:38 |   Checkpoint: not saved (val F1 below best)
+11:05:38 |   Thresholds: not yet optimized (runs after training completes)
+11:05:38 |   Resources: RAM=10.22/17.01GB  self_rss=0.47GB  GPU=[gpu0=10.29/11.94GB(11%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+11:05:38 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+11:05:59 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.29/17.01GB
+11:05:59 |            self_rss=0.46GB children_rss=3.17GB children=4 | gpu0=10.29/11.94GB(100%)
+11:09:20 |     [checkpoint] mid-epoch save at batch 319 (global_step=58600)
+11:10:03 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.28/17.01GB
+11:10:03 |            self_rss=0.44GB children_rss=3.16GB children=4 | gpu0=10.29/11.94GB(100%)
+11:13:30 |     [checkpoint] mid-epoch save at batch 719 (global_step=58800)
+11:14:06 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.26/17.01GB
+11:14:06 |            self_rss=0.44GB children_rss=3.17GB children=4 | gpu0=10.29/11.94GB(91%)
+11:17:40 |     [checkpoint] mid-epoch save at batch 1119 (global_step=59000)
+11:18:09 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.28/17.01GB
+11:18:09 |            self_rss=0.46GB children_rss=3.21GB children=4 | gpu0=10.29/11.94GB(99%)
+11:21:50 |     [checkpoint] mid-epoch save at batch 1519 (global_step=59200)
+11:22:12 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.66/17.01GB
+11:22:12 |            self_rss=0.46GB children_rss=3.18GB children=4 | gpu0=10.29/11.94GB(98%)
+11:25:59 |     [checkpoint] mid-epoch save at batch 1919 (global_step=59400)
+11:26:15 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.57/17.01GB
+11:26:15 |            self_rss=0.46GB children_rss=3.10GB children=4 | gpu0=10.29/11.94GB(100%)
+11:27:30 | Epoch 61/75  |  train_loss=0.0307  val_loss=0.0247
+11:27:30 |   Macro F1: 0.5914  (best: 0.5914 @ epoch 61)
+11:27:30 |   MA=0.774  HE=0.672  IH=0.653  VB/IRMA=0.271  NV=0.491  VH=0.681  RD=0.598
+11:27:30 |   LR: backbone=9.5e-07  decoder=9.5e-06
+11:27:30 |   Epoch time: 1305s  |  Elapsed: 23h 14m 12s  |  ETA: 5h 5m 32s
+11:27:30 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+11:27:30 |   Thresholds: not yet optimized (runs after training completes)
+11:27:30 |   Resources: RAM=10.33/17.01GB  self_rss=0.46GB  GPU=[gpu0=10.29/11.94GB(9%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+11:27:30 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+11:27:52 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.55/17.01GB
+11:27:52 |            self_rss=0.44GB children_rss=3.17GB children=4 | gpu0=10.29/11.94GB(92%)
+11:31:45 |     [checkpoint] mid-epoch save at batch 371 (global_step=59600)
+11:31:56 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.52/17.01GB
+11:31:56 |            self_rss=0.46GB children_rss=3.20GB children=4 | gpu0=10.29/11.94GB(100%)
+11:35:55 |     [checkpoint] mid-epoch save at batch 771 (global_step=59800)
+11:35:59 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.74/17.01GB
+11:35:59 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.29/11.94GB(93%)
+11:39:57 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.54/17.01GB
+11:39:57 |            self_rss=0.44GB children_rss=3.15GB children=4 | gpu0=10.29/11.94GB(90%)
+11:40:05 |     [checkpoint] mid-epoch save at batch 1171 (global_step=60000)
+11:44:01 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.59/17.01GB
+11:44:01 |            self_rss=0.44GB children_rss=3.18GB children=4 | gpu0=10.29/11.94GB(98%)
+11:44:15 |     [checkpoint] mid-epoch save at batch 1571 (global_step=60200)
+11:48:04 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.49/17.01GB
+11:48:04 |            self_rss=0.44GB children_rss=3.10GB children=4 | gpu0=10.29/11.94GB(100%)
+11:49:16 | Epoch 62/75  |  train_loss=0.0309  val_loss=0.0247
+11:49:16 |   Macro F1: 0.5898  (best: 0.5914 @ epoch —)
+11:49:16 |   MA=0.778  HE=0.671  IH=0.650  VB/IRMA=0.268  NV=0.498  VH=0.685  RD=0.579
+11:49:16 |   LR: backbone=8.3e-07  decoder=8.3e-06
+11:49:16 |   Epoch time: 1302s  |  Elapsed: 23h 35m 59s  |  ETA: 4h 43m 14s
+11:49:16 |   Checkpoint: not saved (val F1 below best)
+11:49:16 |   Thresholds: not yet optimized (runs after training completes)
+11:49:16 |   Resources: RAM=10.31/17.01GB  self_rss=0.47GB  GPU=[gpu0=10.29/11.94GB(11%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+11:49:16 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+11:49:38 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.53/17.01GB
+11:49:38 |            self_rss=0.47GB children_rss=3.16GB children=4 | gpu0=10.29/11.94GB(89%)
+11:49:57 |     [checkpoint] mid-epoch save at batch 23 (global_step=60400)
+11:53:41 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.53/17.01GB
+11:53:41 |            self_rss=0.44GB children_rss=3.11GB children=4 | gpu0=10.29/11.94GB(100%)
+11:54:07 |     [checkpoint] mid-epoch save at batch 423 (global_step=60600)
+11:57:45 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.49/17.01GB
+11:57:45 |            self_rss=0.44GB children_rss=3.14GB children=4 | gpu0=10.29/11.94GB(98%)
+11:58:17 |     [checkpoint] mid-epoch save at batch 823 (global_step=60800)
+12:01:48 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.35/17.01GB
+12:01:48 |            self_rss=0.44GB children_rss=3.10GB children=4 | gpu0=10.29/11.94GB(90%)
+12:02:27 |     [checkpoint] mid-epoch save at batch 1223 (global_step=61000)
+12:05:51 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.42/17.01GB
+12:05:51 |            self_rss=0.44GB children_rss=3.16GB children=4 | gpu0=10.29/11.94GB(100%)
+12:06:37 |     [checkpoint] mid-epoch save at batch 1623 (global_step=61200)
+12:09:55 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.41/17.01GB
+12:09:55 |            self_rss=0.45GB children_rss=3.09GB children=4 | gpu0=10.29/11.94GB(100%)
+12:11:09 | Epoch 63/75  |  train_loss=0.0312  val_loss=0.0247
+12:11:09 |   Macro F1: 0.5929  (best: 0.5929 @ epoch 63)
+12:11:09 |   MA=0.781  HE=0.672  IH=0.655  VB/IRMA=0.270  NV=0.498  VH=0.680  RD=0.593
+12:11:09 |   LR: backbone=7.1e-07  decoder=7.1e-06
+12:11:09 |   Epoch time: 1306s  |  Elapsed: 23h 57m 52s  |  ETA: 4h 21m 23s
+12:11:09 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+12:11:09 |   Thresholds: not yet optimized (runs after training completes)
+12:11:09 |   Resources: RAM=10.21/17.01GB  self_rss=0.46GB  GPU=[gpu0=10.29/11.94GB(11%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+12:11:09 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+12:11:31 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.34/17.01GB
+12:11:31 |            self_rss=0.45GB children_rss=3.20GB children=4 | gpu0=10.29/11.94GB(100%)
+12:12:22 |     [checkpoint] mid-epoch save at batch 75 (global_step=61400)
+12:15:34 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.24/17.01GB
+12:15:34 |            self_rss=0.45GB children_rss=3.18GB children=4 | gpu0=10.29/11.94GB(100%)
+12:16:32 |     [checkpoint] mid-epoch save at batch 475 (global_step=61600)
+12:19:38 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.09/17.01GB
+12:19:38 |            self_rss=0.45GB children_rss=3.17GB children=4 | gpu0=10.29/11.94GB(98%)
+12:20:42 |     [checkpoint] mid-epoch save at batch 875 (global_step=61800)
+12:23:41 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.47/17.01GB
+12:23:41 |            self_rss=0.44GB children_rss=3.12GB children=4 | gpu0=10.29/11.94GB(100%)
+12:24:53 |     [checkpoint] mid-epoch save at batch 1275 (global_step=62000)
+12:27:45 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.63/17.01GB
+12:27:45 |            self_rss=0.44GB children_rss=3.17GB children=4 | gpu0=10.29/11.94GB(98%)
+12:29:03 |     [checkpoint] mid-epoch save at batch 1675 (global_step=62200)
+12:31:49 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.06/17.01GB
+12:31:49 |            self_rss=0.44GB children_rss=3.09GB children=4 | gpu0=10.28/11.94GB(92%)
+12:33:04 | Epoch 64/75  |  train_loss=0.0301  val_loss=0.0248
+12:33:04 |   Macro F1: 0.5968  (best: 0.5968 @ epoch 64)
+12:33:04 |   MA=0.784  HE=0.679  IH=0.664  VB/IRMA=0.274  NV=0.497  VH=0.681  RD=0.598
+12:33:04 |   LR: backbone=6.0e-07  decoder=6.0e-06
+12:33:04 |   Epoch time: 1308s  |  Elapsed: 24h 19m 46s  |  ETA: 3h 59m 38s
+12:33:04 |   Checkpoint: saved -> outputs\exp_j5_wm_s52\best_model.pth
+12:33:04 |   Thresholds: not yet optimized (runs after training completes)
+12:33:04 |   Resources: RAM=9.99/17.01GB  self_rss=0.46GB  GPU=[gpu0=10.29/11.94GB(11%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+12:33:04 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+12:33:26 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.05/17.01GB
+12:33:26 |            self_rss=0.48GB children_rss=3.17GB children=4 | gpu0=10.29/11.94GB(100%)
+12:34:49 |     [checkpoint] mid-epoch save at batch 127 (global_step=62400)
+12:37:30 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.85/17.01GB
+12:37:30 |            self_rss=0.46GB children_rss=3.12GB children=4 | gpu0=10.29/11.94GB(100%)
+12:38:59 |     [checkpoint] mid-epoch save at batch 527 (global_step=62600)
+12:41:33 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.94/17.01GB
+12:41:33 |            self_rss=0.44GB children_rss=3.10GB children=4 | gpu0=10.29/11.94GB(97%)
+12:43:09 |     [checkpoint] mid-epoch save at batch 927 (global_step=62800)
+12:45:36 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.01/17.01GB
+12:45:36 |            self_rss=0.44GB children_rss=3.09GB children=4 | gpu0=10.29/11.94GB(99%)
+12:47:19 |     [checkpoint] mid-epoch save at batch 1327 (global_step=63000)
+12:49:39 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.92/17.01GB
+12:49:39 |            self_rss=0.46GB children_rss=3.13GB children=4 | gpu0=10.29/11.94GB(100%)
+12:51:29 |     [checkpoint] mid-epoch save at batch 1727 (global_step=63200)
+12:53:42 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.87/17.01GB
+12:53:42 |            self_rss=0.44GB children_rss=3.11GB children=4 | gpu0=10.29/11.94GB(97%)
+12:54:56 | Epoch 65/75  |  train_loss=0.0303  val_loss=0.0248
+12:54:56 |   Macro F1: 0.5944  (best: 0.5968 @ epoch —)
+12:54:56 |   MA=0.782  HE=0.680  IH=0.663  VB/IRMA=0.272  NV=0.493  VH=0.672  RD=0.598
+12:54:56 |   LR: backbone=5.0e-07  decoder=5.0e-06
+12:54:56 |   Epoch time: 1308s  |  Elapsed: 24h 41m 38s  |  ETA: 3h 37m 52s
+12:54:56 |   Checkpoint: not saved (val F1 below best)
+12:54:56 |   Thresholds: not yet optimized (runs after training completes)
+12:54:56 |   Resources: RAM=10.05/17.01GB  self_rss=0.47GB  GPU=[gpu0=10.29/11.94GB(10%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+12:54:56 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+12:55:17 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.12/17.01GB
+12:55:17 |            self_rss=0.47GB children_rss=3.23GB children=4 | gpu0=10.29/11.94GB(89%)
+12:57:12 |     [checkpoint] mid-epoch save at batch 179 (global_step=63400)
+12:59:20 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.70/17.01GB
+12:59:20 |            self_rss=0.44GB children_rss=3.16GB children=4 | gpu0=10.29/11.94GB(100%)
+13:01:22 |     [checkpoint] mid-epoch save at batch 579 (global_step=63600)
+13:03:23 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.61/17.01GB
+13:03:23 |            self_rss=0.44GB children_rss=3.18GB children=4 | gpu0=10.29/11.94GB(96%)
+13:05:32 |     [checkpoint] mid-epoch save at batch 979 (global_step=63800)
+13:07:27 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.76/17.01GB
+13:07:27 |            self_rss=0.44GB children_rss=3.10GB children=4 | gpu0=10.29/11.94GB(99%)
+13:09:41 |     [checkpoint] mid-epoch save at batch 1379 (global_step=64000)
+13:11:30 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.81/17.01GB
+13:11:30 |            self_rss=0.44GB children_rss=3.12GB children=4 | gpu0=10.29/11.94GB(97%)
+13:13:51 |     [checkpoint] mid-epoch save at batch 1779 (global_step=64200)
+13:15:33 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.90/17.01GB
+13:15:33 |            self_rss=0.44GB children_rss=3.11GB children=4 | gpu0=10.29/11.94GB(100%)
+13:16:45 | Epoch 66/75  |  train_loss=0.0311  val_loss=0.0247
+13:16:45 |   Macro F1: 0.5942  (best: 0.5968 @ epoch —)
+13:16:45 |   MA=0.780  HE=0.674  IH=0.663  VB/IRMA=0.270  NV=0.489  VH=0.680  RD=0.603
+13:16:45 |   LR: backbone=4.0e-07  decoder=4.0e-06
+13:16:45 |   Epoch time: 1305s  |  Elapsed: 25h 3m 28s  |  ETA: 3h 15m 59s
+13:16:45 |   Checkpoint: not saved (val F1 below best)
+13:16:45 |   Thresholds: not yet optimized (runs after training completes)
+13:16:45 |   Resources: RAM=10.06/17.01GB  self_rss=0.46GB  GPU=[gpu0=10.29/11.94GB(11%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+13:16:45 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+13:17:07 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.15/17.01GB
+13:17:07 |            self_rss=0.46GB children_rss=3.17GB children=4 | gpu0=10.29/11.94GB(100%)
+13:19:33 |     [checkpoint] mid-epoch save at batch 231 (global_step=64400)
+13:21:10 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.97/17.01GB
+13:21:10 |            self_rss=0.44GB children_rss=3.11GB children=4 | gpu0=10.29/11.94GB(100%)
+13:23:43 |     [checkpoint] mid-epoch save at batch 631 (global_step=64600)
+13:25:13 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.08/17.01GB
+13:25:13 |            self_rss=0.46GB children_rss=3.14GB children=4 | gpu0=10.29/11.94GB(98%)
+13:27:53 |     [checkpoint] mid-epoch save at batch 1031 (global_step=64800)
+13:29:16 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.05/17.01GB
+13:29:16 |            self_rss=0.44GB children_rss=3.10GB children=4 | gpu0=10.29/11.94GB(99%)
+13:32:03 |     [checkpoint] mid-epoch save at batch 1431 (global_step=65000)
+13:33:19 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.03/17.01GB
+13:33:19 |            self_rss=0.46GB children_rss=3.11GB children=4 | gpu0=10.29/11.94GB(100%)
+13:36:13 |     [checkpoint] mid-epoch save at batch 1831 (global_step=65200)
+13:37:22 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.02/17.01GB
+13:37:22 |            self_rss=0.46GB children_rss=3.08GB children=4 | gpu0=10.29/11.94GB(100%)
+13:38:35 | Epoch 67/75  |  train_loss=0.0302  val_loss=0.0248
+13:38:35 |   Macro F1: 0.5921  (best: 0.5968 @ epoch —)
+13:38:35 |   MA=0.777  HE=0.676  IH=0.660  VB/IRMA=0.270  NV=0.482  VH=0.675  RD=0.603
+13:38:35 |   LR: backbone=3.2e-07  decoder=3.2e-06
+13:38:35 |   Epoch time: 1306s  |  Elapsed: 25h 25m 18s  |  ETA: 2h 54m 10s
+13:38:35 |   Checkpoint: not saved (val F1 below best)
+13:38:35 |   Thresholds: not yet optimized (runs after training completes)
+13:38:35 |   Resources: RAM=9.90/17.01GB  self_rss=0.47GB  GPU=[gpu0=10.29/11.94GB(10%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+13:38:35 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+13:38:57 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.12/17.01GB
+13:38:57 |            self_rss=0.46GB children_rss=3.16GB children=4 | gpu0=10.29/11.94GB(93%)
+13:41:55 |     [checkpoint] mid-epoch save at batch 283 (global_step=65400)
+13:43:00 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.81/17.01GB
+13:43:00 |            self_rss=0.44GB children_rss=3.19GB children=4 | gpu0=10.29/11.94GB(91%)
+13:46:05 |     [checkpoint] mid-epoch save at batch 683 (global_step=65600)
+13:47:03 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.88/17.01GB
+13:47:03 |            self_rss=0.46GB children_rss=3.22GB children=4 | gpu0=10.29/11.94GB(100%)
+13:50:15 |     [checkpoint] mid-epoch save at batch 1083 (global_step=65800)
+13:51:06 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.82/17.01GB
+13:51:06 |            self_rss=0.46GB children_rss=3.24GB children=4 | gpu0=10.29/11.94GB(90%)
+13:54:25 |     [checkpoint] mid-epoch save at batch 1483 (global_step=66000)
+13:55:10 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.15/17.01GB
+13:55:10 |            self_rss=0.46GB children_rss=3.15GB children=4 | gpu0=10.29/11.94GB(91%)
+13:58:35 |     [checkpoint] mid-epoch save at batch 1883 (global_step=66200)
+13:59:13 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=10.86/17.01GB
+13:59:13 |            self_rss=0.46GB children_rss=3.08GB children=4 | gpu0=10.29/11.94GB(100%)
+14:00:26 | Epoch 68/75  |  train_loss=0.0304  val_loss=0.0248
+14:00:26 |   Macro F1: 0.5936  (best: 0.5968 @ epoch —)
+14:00:26 |   MA=0.777  HE=0.676  IH=0.659  VB/IRMA=0.270  NV=0.491  VH=0.684  RD=0.598
+14:00:26 |   LR: backbone=2.4e-07  decoder=2.4e-06
+14:00:26 |   Epoch time: 1306s  |  Elapsed: 25h 47m 9s  |  ETA: 2h 32m 24s
+14:00:26 |   Checkpoint: not saved (val F1 below best)
+14:00:26 |   Thresholds: not yet optimized (runs after training completes)
+14:00:26 |   Resources: RAM=9.96/17.01GB  self_rss=0.47GB  GPU=[gpu0=10.29/11.94GB(11%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+14:00:26 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+14:00:48 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.20/17.01GB
+14:00:48 |            self_rss=0.47GB children_rss=3.23GB children=4 | gpu0=10.29/11.94GB(31%)
+14:04:18 |     [checkpoint] mid-epoch save at batch 335 (global_step=66400)
+14:04:51 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.97/17.01GB
+14:04:51 |            self_rss=0.44GB children_rss=3.21GB children=4 | gpu0=10.29/11.94GB(100%)
+14:08:28 |     [checkpoint] mid-epoch save at batch 735 (global_step=66600)
+14:08:54 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.19/17.01GB
+14:08:54 |            self_rss=0.44GB children_rss=3.11GB children=4 | gpu0=10.29/11.94GB(100%)
+14:12:38 |     [checkpoint] mid-epoch save at batch 1135 (global_step=66800)
+14:12:57 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.27/17.01GB
+14:12:57 |            self_rss=0.44GB children_rss=3.12GB children=4 | gpu0=10.29/11.94GB(99%)
+14:16:47 |     [checkpoint] mid-epoch save at batch 1535 (global_step=67000)
+14:17:00 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.37/17.01GB
+14:17:00 |            self_rss=0.44GB children_rss=3.09GB children=4 | gpu0=10.29/11.94GB(100%)
+14:20:57 |     [checkpoint] mid-epoch save at batch 1935 (global_step=67200)
+14:21:03 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.46/17.01GB
+14:21:03 |            self_rss=0.46GB children_rss=3.08GB children=4 | gpu0=10.29/11.94GB(94%)
+14:22:17 | Epoch 69/75  |  train_loss=0.0301  val_loss=0.0248
+14:22:17 |   Macro F1: 0.5948  (best: 0.5968 @ epoch —)
+14:22:17 |   MA=0.779  HE=0.676  IH=0.657  VB/IRMA=0.270  NV=0.495  VH=0.683  RD=0.603
+14:22:17 |   LR: backbone=1.8e-07  decoder=1.8e-06
+14:22:17 |   Epoch time: 1307s  |  Elapsed: 26h 9m 0s  |  ETA: 2h 10m 39s
+14:22:17 |   Checkpoint: not saved (val F1 below best)
+14:22:17 |   Thresholds: not yet optimized (runs after training completes)
+14:22:17 |   Resources: RAM=9.95/17.01GB  self_rss=0.46GB  GPU=[gpu0=10.29/11.94GB(11%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+14:22:17 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+14:22:39 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.08/17.01GB
+14:22:39 |            self_rss=0.46GB children_rss=3.17GB children=4 | gpu0=10.29/11.94GB(93%)
+14:26:41 |     [checkpoint] mid-epoch save at batch 387 (global_step=67400)
+14:26:42 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.16/17.01GB
+14:26:42 |            self_rss=0.47GB children_rss=3.16GB children=4 | gpu0=10.29/11.94GB(100%)
+14:30:40 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.85/17.01GB
+14:30:40 |            self_rss=0.44GB children_rss=3.22GB children=4 | gpu0=10.29/11.94GB(100%)
+14:30:51 |     [checkpoint] mid-epoch save at batch 787 (global_step=67600)
+14:34:44 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.90/17.01GB
+14:34:44 |            self_rss=0.44GB children_rss=3.19GB children=4 | gpu0=10.29/11.94GB(93%)
+14:35:01 |     [checkpoint] mid-epoch save at batch 1187 (global_step=67800)
+14:38:47 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.07/17.01GB
+14:38:47 |            self_rss=0.44GB children_rss=3.14GB children=4 | gpu0=10.29/11.94GB(100%)
+14:39:11 |     [checkpoint] mid-epoch save at batch 1587 (global_step=68000)
+14:42:50 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.12/17.01GB
+14:42:50 |            self_rss=0.44GB children_rss=3.10GB children=4 | gpu0=10.29/11.94GB(100%)
+14:44:02 | Epoch 70/75  |  train_loss=0.0300  val_loss=0.0248
+14:44:02 |   Macro F1: 0.5933  (best: 0.5968 @ epoch —)
+14:44:02 |   MA=0.778  HE=0.676  IH=0.659  VB/IRMA=0.269  NV=0.495  VH=0.683  RD=0.593
+14:44:02 |   LR: backbone=1.3e-07  decoder=1.3e-06
+14:44:02 |   Epoch time: 1300s  |  Elapsed: 26h 30m 45s  |  ETA: 1h 48m 43s
+14:44:02 |   Checkpoint: not saved (val F1 below best)
+14:44:02 |   Thresholds: not yet optimized (runs after training completes)
+14:44:02 |   Resources: RAM=10.02/17.01GB  self_rss=0.47GB  GPU=[gpu0=10.29/11.94GB(9%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+14:44:02 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+14:44:24 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.06/17.01GB
+14:44:24 |            self_rss=0.47GB children_rss=3.19GB children=4 | gpu0=10.29/11.94GB(100%)
+14:44:52 |     [checkpoint] mid-epoch save at batch 39 (global_step=68200)
+14:48:27 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.93/17.01GB
+14:48:27 |            self_rss=0.44GB children_rss=3.21GB children=4 | gpu0=10.29/11.94GB(100%)
+14:49:02 |     [checkpoint] mid-epoch save at batch 439 (global_step=68400)
+14:52:30 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.00/17.01GB
+14:52:30 |            self_rss=0.44GB children_rss=3.13GB children=4 | gpu0=10.29/11.94GB(98%)
+14:53:12 |     [checkpoint] mid-epoch save at batch 839 (global_step=68600)
+14:56:33 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.02/17.01GB
+14:56:33 |            self_rss=0.44GB children_rss=3.14GB children=4 | gpu0=10.29/11.94GB(93%)
+14:57:22 |     [checkpoint] mid-epoch save at batch 1239 (global_step=68800)
+15:00:36 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.11/17.01GB
+15:00:36 |            self_rss=0.44GB children_rss=3.17GB children=4 | gpu0=10.29/11.94GB(100%)
+15:01:32 |     [checkpoint] mid-epoch save at batch 1639 (global_step=69000)
+15:04:39 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.07/17.01GB
+15:04:39 |            self_rss=0.44GB children_rss=3.09GB children=4 | gpu0=10.29/11.94GB(97%)
+15:05:51 | Epoch 71/75  |  train_loss=0.0302  val_loss=0.0248
+15:05:51 |   Macro F1: 0.5928  (best: 0.5968 @ epoch —)
+15:05:51 |   MA=0.776  HE=0.677  IH=0.660  VB/IRMA=0.272  NV=0.495  VH=0.681  RD=0.588
+15:05:51 |   LR: backbone=8.0e-08  decoder=8.0e-07
+15:05:51 |   Epoch time: 1304s  |  Elapsed: 26h 52m 33s  |  ETA: 1h 26m 57s
+15:05:51 |   Checkpoint: not saved (val F1 below best)
+15:05:51 |   Thresholds: not yet optimized (runs after training completes)
+15:05:51 |   Resources: RAM=10.19/17.01GB  self_rss=0.47GB  GPU=[gpu0=10.29/11.94GB(9%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+15:05:51 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+15:06:12 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.27/17.01GB
+15:06:12 |            self_rss=0.46GB children_rss=3.17GB children=4 | gpu0=10.29/11.94GB(100%)
+15:07:13 |     [checkpoint] mid-epoch save at batch 91 (global_step=69200)
+15:10:15 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.13/17.01GB
+15:10:15 |            self_rss=0.44GB children_rss=3.11GB children=4 | gpu0=10.29/11.94GB(99%)
+15:11:22 |     [checkpoint] mid-epoch save at batch 491 (global_step=69400)
+15:14:18 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.19/17.01GB
+15:14:18 |            self_rss=0.44GB children_rss=3.14GB children=4 | gpu0=10.29/11.94GB(100%)
+15:15:32 |     [checkpoint] mid-epoch save at batch 891 (global_step=69600)
+15:18:21 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.10/17.01GB
+15:18:21 |            self_rss=0.44GB children_rss=3.11GB children=4 | gpu0=10.29/11.94GB(100%)
+15:19:42 |     [checkpoint] mid-epoch save at batch 1291 (global_step=69800)
+15:22:24 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.17/17.01GB
+15:22:24 |            self_rss=0.45GB children_rss=3.15GB children=4 | gpu0=10.29/11.94GB(99%)
+15:23:52 |     [checkpoint] mid-epoch save at batch 1691 (global_step=70000)
+15:26:27 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.05/17.01GB
+15:26:27 |            self_rss=0.45GB children_rss=3.09GB children=4 | gpu0=10.29/11.94GB(100%)
+15:27:40 | Epoch 72/75  |  train_loss=0.0303  val_loss=0.0248
+15:27:40 |   Macro F1: 0.5923  (best: 0.5968 @ epoch —)
+15:27:40 |   MA=0.776  HE=0.676  IH=0.658  VB/IRMA=0.273  NV=0.497  VH=0.683  RD=0.583
+15:27:40 |   LR: backbone=4.5e-08  decoder=4.5e-07
+15:27:40 |   Epoch time: 1305s  |  Elapsed: 27h 14m 22s  |  ETA: 1h 5m 13s
+15:27:40 |   Checkpoint: not saved (val F1 below best)
+15:27:40 |   Thresholds: not yet optimized (runs after training completes)
+15:27:40 |   Resources: RAM=10.01/17.01GB  self_rss=0.48GB  GPU=[gpu0=10.29/11.94GB(10%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+15:27:40 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+15:28:01 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.27/17.01GB
+15:28:01 |            self_rss=0.48GB children_rss=3.19GB children=4 | gpu0=10.29/11.94GB(0%)
+15:29:33 |     [checkpoint] mid-epoch save at batch 143 (global_step=70200)
+15:32:04 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.04/17.01GB
+15:32:04 |            self_rss=0.45GB children_rss=3.22GB children=4 | gpu0=10.29/11.94GB(99%)
+15:33:43 |     [checkpoint] mid-epoch save at batch 543 (global_step=70400)
+15:36:07 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.91/17.01GB
+15:36:07 |            self_rss=0.45GB children_rss=3.18GB children=4 | gpu0=10.29/11.94GB(98%)
+15:37:53 |     [checkpoint] mid-epoch save at batch 943 (global_step=70600)
+15:40:10 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.08/17.01GB
+15:40:10 |            self_rss=0.44GB children_rss=3.10GB children=4 | gpu0=10.29/11.94GB(99%)
+15:42:03 |     [checkpoint] mid-epoch save at batch 1343 (global_step=70800)
+15:44:13 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.05/17.01GB
+15:44:13 |            self_rss=0.44GB children_rss=3.10GB children=4 | gpu0=10.29/11.94GB(96%)
+15:46:12 |     [checkpoint] mid-epoch save at batch 1743 (global_step=71000)
+15:48:16 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.08/17.01GB
+15:48:16 |            self_rss=0.44GB children_rss=3.10GB children=4 | gpu0=10.29/11.94GB(98%)
+15:49:28 | Epoch 73/75  |  train_loss=0.0306  val_loss=0.0248
+15:49:28 |   Macro F1: 0.5934  (best: 0.5968 @ epoch —)
+15:49:28 |   MA=0.780  HE=0.676  IH=0.662  VB/IRMA=0.273  NV=0.494  VH=0.681  RD=0.588
+15:49:28 |   LR: backbone=2.0e-08  decoder=2.0e-07
+15:49:28 |   Epoch time: 1304s  |  Elapsed: 27h 36m 11s  |  ETA: 43m 28s
+15:49:28 |   Checkpoint: not saved (val F1 below best)
+15:49:28 |   Thresholds: not yet optimized (runs after training completes)
+15:49:28 |   Resources: RAM=10.06/17.01GB  self_rss=0.47GB  GPU=[gpu0=10.29/11.94GB(11%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+15:49:28 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+15:49:49 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.25/17.01GB
+15:49:49 |            self_rss=0.47GB children_rss=3.22GB children=4 | gpu0=10.29/11.94GB(1%)
+15:51:53 |     [checkpoint] mid-epoch save at batch 195 (global_step=71200)
+15:53:52 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.19/17.01GB
+15:53:52 |            self_rss=0.44GB children_rss=3.16GB children=4 | gpu0=10.29/11.94GB(99%)
+15:56:03 |     [checkpoint] mid-epoch save at batch 595 (global_step=71400)
+15:57:55 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.16/17.01GB
+15:57:55 |            self_rss=0.44GB children_rss=3.15GB children=4 | gpu0=10.29/11.94GB(100%)
+16:00:13 |     [checkpoint] mid-epoch save at batch 995 (global_step=71600)
+16:01:58 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.47/17.01GB
+16:01:58 |            self_rss=0.44GB children_rss=3.14GB children=4 | gpu0=10.29/11.94GB(99%)
+16:04:22 |     [checkpoint] mid-epoch save at batch 1395 (global_step=71800)
+16:06:01 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.24/17.01GB
+16:06:01 |            self_rss=0.44GB children_rss=3.12GB children=4 | gpu0=10.29/11.94GB(100%)
+16:08:32 |     [checkpoint] mid-epoch save at batch 1795 (global_step=72000)
+16:10:04 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.26/17.01GB
+16:10:04 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.29/11.94GB(100%)
+16:11:17 | Epoch 74/75  |  train_loss=0.0305  val_loss=0.0248
+16:11:17 |   Macro F1: 0.5932  (best: 0.5968 @ epoch —)
+16:11:17 |   MA=0.778  HE=0.676  IH=0.660  VB/IRMA=0.271  NV=0.496  VH=0.683  RD=0.588
+16:11:17 |   LR: backbone=5.0e-09  decoder=5.0e-08
+16:11:17 |   Epoch time: 1305s  |  Elapsed: 27h 58m 0s  |  ETA: 21m 44s
+16:11:17 |   Checkpoint: not saved (val F1 below best)
+16:11:17 |   Thresholds: not yet optimized (runs after training completes)
+16:11:17 |   Resources: RAM=10.15/17.01GB  self_rss=0.47GB  GPU=[gpu0=10.29/11.94GB(11%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+16:11:17 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+16:11:39 |     [mem] batch 0/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.26/17.01GB
+16:11:39 |            self_rss=0.47GB children_rss=3.18GB children=4 | gpu0=10.29/11.94GB(100%)
+16:14:15 |     [checkpoint] mid-epoch save at batch 247 (global_step=72200)
+16:15:41 |     [mem] batch 389/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.09/17.01GB
+16:15:41 |            self_rss=0.46GB children_rss=3.19GB children=4 | gpu0=10.29/11.94GB(98%)
+16:18:24 |     [checkpoint] mid-epoch save at batch 647 (global_step=72400)
+16:19:44 |     [mem] batch 778/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=12.05/17.01GB
+16:19:44 |            self_rss=0.46GB children_rss=3.23GB children=4 | gpu0=10.29/11.94GB(92%)
+16:22:34 |     [checkpoint] mid-epoch save at batch 1047 (global_step=72600)
+16:23:47 |     [mem] batch 1167/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.12/17.01GB
+16:23:47 |            self_rss=0.44GB children_rss=3.13GB children=4 | gpu0=10.29/11.94GB(100%)
+16:26:43 |     [checkpoint] mid-epoch save at batch 1447 (global_step=72800)
+16:27:50 |     [mem] batch 1556/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.33/17.01GB
+16:27:50 |            self_rss=0.46GB children_rss=3.15GB children=4 | gpu0=10.29/11.94GB(97%)
+16:30:53 |     [checkpoint] mid-epoch save at batch 1847 (global_step=73000)
+16:31:53 |     [mem] batch 1945/1945 | alloc=7.14GB reserved=9.49GB peak=9.25GB | RAM=11.27/17.01GB
+16:31:53 |            self_rss=0.46GB children_rss=3.09GB children=4 | gpu0=10.32/11.94GB(100%)
+16:33:06 | Epoch 75/75  |  train_loss=0.0299  val_loss=0.0248
+16:33:06 |   Macro F1: 0.5919  (best: 0.5968 @ epoch —)
+16:33:06 |   MA=0.776  HE=0.676  IH=0.659  VB/IRMA=0.271  NV=0.495  VH=0.683  RD=0.583
+16:33:06 |   LR: backbone=0.0e+00  decoder=0.0e+00
+16:33:06 |   Epoch time: 1304s  |  Elapsed: 28h 19m 48s  |  ETA: 0s
+16:33:06 |   Checkpoint: not saved (val F1 below best)
+16:33:06 |   Thresholds: not yet optimized (runs after training completes)
+16:33:06 |   Resources: RAM=10.25/17.01GB  self_rss=0.47GB  GPU=[gpu0=10.32/11.94GB(10%)]  peak_ram=15.61GB  peak_gpu=7.14GB
+16:33:06 |   Checkpoint interval: every 200 steps  |  Resume state: fresh start
+16:33:06 | 
+16:33:06 | Training complete. Best val F1: 0.5968
+16:33:06 | Total training time: 28h 19m 48s
+16:33:06 | 
+16:33:06 | Loading best checkpoint for threshold optimization...
+16:33:07 |   Using EMA weights for evaluation
+16:33:07 | 
+16:33:07 | ======================================================================
+16:33:07 | THRESHOLD OPTIMIZATION
+16:33:07 | ======================================================================
+16:33:07 | Collecting validation predictions...
+16:34:14 | Searching optimal thresholds per class...
+16:34:14 | 
+=== Threshold Optimization Results (Validation Set) ===
+16:34:14 | 
+Lesion     Thresh  F1@0.5  F1@opt    Diff
+---------------------------------------------
+MA           0.75  0.7837  0.9072 +0.1235
+HE           0.70  0.6791  0.8369 +0.1578
+IH           0.70  0.6638  0.7925 +0.1287
+VB/IRMA      0.70  0.2744  0.4186 +0.1442
+NV           0.75  0.4971  0.7955 +0.2984
+VH           0.70  0.6814  0.8963 +0.2149
+RD           0.80  0.5983  0.7733 +0.1750
+---------------------------------------------
+Macro              0.5968  0.7743 +0.1775
+16:34:14 | Thresholds saved to outputs\exp_j5_wm_s52\thresholds.json
+16:34:16 | 
+16:34:16 | ======================================================================
+16:34:16 | TEST SET EVALUATION
+16:34:16 | ======================================================================
+16:34:16 | 
+--- CFP Test Set ---
+16:35:17 |   At 0.5:      macro_F1 = 0.5570
+16:35:17 |   At optimized: macro_F1 = 0.6904
+16:35:17 |   Δ = +0.1334
+16:35:17 |     MA  : F1@0.5=0.7416  F1@opt=0.8922  t=0.75
+16:35:17 |     HE  : F1@0.5=0.6423  F1@opt=0.7849  t=0.70
+16:35:17 |     IH  : F1@0.5=0.6205  F1@opt=0.7660  t=0.70
+16:35:17 |     VB  : F1@0.5=0.1643  F1@opt=0.1519  t=0.70
+16:35:17 |     NV  : F1@0.5=0.5577  F1@opt=0.7500  t=0.75
+16:35:17 |     VH  : F1@0.5=0.6012  F1@opt=0.7377  t=0.70
+16:35:17 |     RD  : F1@0.5=0.5714  F1@opt=0.7500  t=0.80
+16:35:17 | 
+--- UWF Test Set ---
+16:36:43 |   At 0.5:      macro_F1 = 0.6162
+16:36:43 |   At optimized: macro_F1 = 0.7726
+16:36:43 |   Δ = +0.1564
+16:36:43 |     MA  : F1@0.5=0.8114  F1@opt=0.9087  t=0.75
+16:36:43 |     HE  : F1@0.5=0.6448  F1@opt=0.8158  t=0.70
+16:36:43 |     IH  : F1@0.5=0.6600  F1@opt=0.8026  t=0.70
+16:36:43 |     VB  : F1@0.5=0.3156  F1@opt=0.4728  t=0.70
+16:36:43 |     NV  : F1@0.5=0.4801  F1@opt=0.7802  t=0.75
+16:36:43 |     VH  : F1@0.5=0.7347  F1@opt=0.8935  t=0.70
+16:36:43 |     RD  : F1@0.5=0.6667  F1@opt=0.7344  t=0.80
+16:36:43 | 
+Results saved to outputs\exp_j5_wm_s52\results.json
+16:36:43 | 
+16:36:43 | ======================================================================
+16:36:43 | DONE
+16:36:43 | Total time: 28h 23m 25s
+16:36:43 | ======================================================================

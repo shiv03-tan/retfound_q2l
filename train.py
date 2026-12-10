@@ -283,11 +283,13 @@ def train_one_epoch(
 
                 if chosen == "cutmix":
                     images, labels = apply_cutmix(
-                        images, labels, alpha=cfg.cutmix_alpha
+                        images, labels, alpha=cfg.cutmix_alpha,
+                        group=mod_ids if getattr(cfg, "mix_within_modality", False) else None,
                     )
                 else:
                     images, labels = apply_mixup(
-                        images, labels, alpha=cfg.mixup_alpha
+                        images, labels, alpha=cfg.mixup_alpha,
+                        group=mod_ids if getattr(cfg, "mix_within_modality", False) else None,
                     )
 
         # ── Forward + backward pass (OOM-safe) ─────────────────────────
@@ -476,7 +478,7 @@ def main():
     parser = argparse.ArgumentParser(description="Q2L Lesion Detection Training")
     parser.add_argument(
         "--experiment", "-e", type=str, required=True,
-        choices=["a", "b", "c", "d", "j0", "j1", "j3", "j4", "j5"],
+        choices=["a", "b", "c", "d", "p0", "p1", "j0", "j1", "j3", "j4", "j5", "a_pad", "b_pad", "p0_pad", "p1_pad", "j0_pad", "j1_pad", "j5_pad", "a_imnet", "b_imnet", "p0_imnet", "p1_imnet", "j0_imnet", "j1_imnet", "j5_imnet", "d_imnet", "d_pad", "a_pool", "b_pool"],
         help="Experiment: a=CFP, b=UWF, c=Joint, d=Joint+CMQC, "
              "j0=shared, j1=static, j3=gated_modality, j4=gated_content, j5=gated_full",
     )
@@ -516,10 +518,25 @@ def main():
         "--grad-accum-steps", type=int, default=None,
         help="Override config grad_accum_steps (effective_batch = batch_size * this)",
     )
+    parser.add_argument(
+        "--train-seed", type=int, default=None,
+        help="Training seed (init, augmentation, batch order). Split stays at seed 42. "
+             "Outputs go to outputs/<experiment>_s<seed>.",
+    )
+    parser.add_argument(
+        "--mix-within-modality", action="store_true",
+        help="CutMix/MixUp pair CFP only with CFP and UWF only with UWF. "
+             "Outputs go to outputs/<experiment>_wm[_s<seed>].",
+    )
     args = parser.parse_args()
 
     # ── Config ───────────────────────────────────────────────────────
     cfg = get_config(args.experiment, args.project_root)
+    cfg.mix_within_modality = bool(args.mix_within_modality)
+    if cfg.mix_within_modality:
+        cfg.experiment = f"{cfg.experiment}_wm"
+    if args.train_seed is not None:
+        cfg.experiment = f"{cfg.experiment}_s{args.train_seed}"
 
     # Apply CLI overrides for cross-validation
     if args.fold is not None:
@@ -571,6 +588,14 @@ def main():
     # ── Data ─────────────────────────────────────────────────────────
     logger.info("Building dataloaders...")
     train_loader, val_loader, test_loaders = build_dataloaders(cfg)
+    if args.train_seed is not None:
+        # split above used cfg.seed (42); everything after uses the training seed
+        if hasattr(train_loader, "sampler") and hasattr(train_loader.sampler, "seed"):
+            train_loader.sampler.seed = args.train_seed
+        set_seed(args.train_seed)
+        (cfg.output_dir / "train_seed.txt").write_text(
+            f"train_seed={args.train_seed}\nsplit_seed={cfg.seed}\n")
+        logger.info(f"  Training seed: {args.train_seed} (split seed: {cfg.seed})")
 
     logger.info(f"  Train batches: {len(train_loader)}")
     logger.info(f"  Val batches:   {len(val_loader)}")
@@ -696,6 +721,9 @@ def main():
         if cfg.use_mixup:
             aug_str.append(f"MixUp(α={cfg.mixup_alpha})")
         logger.info(f"  Augmentation: {' + '.join(aug_str)} @ p={cfg.augmix_prob}")
+        logger.info("  Mixing partners: "
+                    + ("same modality only" if getattr(cfg, "mix_within_modality", False)
+                       else "any image in the batch (CFP and UWF can be mixed)"))
     else:
         logger.info("  Augmentation: none (CutMix/MixUp disabled)")
 
@@ -850,6 +878,9 @@ def main():
         logger.info(f"  EMA state             : {_ema_status}")
         logger.info(f"  GradScaler state      : {_scaler_status}")
         logger.info("=" * 70)
+        # free resume checkpoint (patch): it holds a full extra copy on the GPU
+        del ckpt
+        torch.cuda.empty_cache()
 
     # ── Save config ──────────────────────────────────────────────────
     cfg.save()

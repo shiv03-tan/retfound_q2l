@@ -1,0 +1,66 @@
+10:12:23 | ======================================================================
+10:12:23 | Experiment: exp_a_cfp_imnet_wm_s42
+10:12:23 | Description: CFP-only baseline (Q2L + ASL)
+10:12:23 | Modalities: ['cfp']
+10:12:23 | Backbone: RETFound ViT-Large/16 (d=1024, LOCKED)
+10:12:23 | Device: cuda
+10:12:23 | Output: outputs\exp_a_cfp_imnet_wm_s42
+10:12:23 | ======================================================================
+10:12:23 | Building dataloaders...
+10:12:23 |   Training seed: 42 (split seed: 42)
+10:12:23 |   Train batches: 972
+10:12:23 |   Val batches:   139
+10:12:23 |   Test (cfp):    2225 samples
+10:12:23 | Building model...
+10:12:23 |   --backbone-weights received: 'C:/Research/retfound_q2l/weights/mae_pretrain_vit_large.pth'
+10:12:27 |   RETFound checkpoint: mae_pretrain_vit_large.pth (C:/Research/retfound_q2l/weights/mae_pretrain_vit_large.pth) — 294/294 backbone params matched, 0 missing, 0 unrecognized unexpected keys — success=True
+10:12:27 |   Backbone: 304,149,504 total, 304,149,504 trainable
+10:12:27 |   Decoder:  46,205,959 total, 46,205,959 trainable
+10:12:27 |   Total:    350,355,463 params, 350,355,463 trainable
+10:12:27 |   Gradient checkpointing: ENABLED (requested=True)
+10:12:28 |   Class-balanced weighting (β=0.999):
+10:12:28 |     MA      :  3046 positives → weight 0.217
+10:12:28 |     HE      :  1855 positives → weight 0.245
+10:12:28 |     IH      :  1796 positives → weight 0.247
+10:12:28 |     VB_IRMA :   173 positives → weight 1.299
+10:12:28 |     NV      :   371 positives → weight 0.666
+10:12:28 |     VH      :   262 positives → weight 0.895
+10:12:28 |     RD      :    62 positives → weight 3.432
+10:12:28 |   ASL: γ+=0.0, γ-=6.0, clip=0.1, reduction=mean
+10:12:28 |   LR backbone: 1e-05
+10:12:28 |   LR decoder:  0.0001
+10:12:28 |   Weight decay: 0.05
+10:12:28 |   Grad accumulation: 2 steps (effective batch=16)
+10:12:28 |   Per-class classifiers: True
+10:12:28 |   Augmentation: CutMix(α=1.0) + MixUp(α=0.8) @ p=0.5
+10:12:28 |   Mixing partners: same modality only
+10:12:28 |   CUDA devices visible to this process: 1 (CUDA_VISIBLE_DEVICES='0') — training on cuda only, no DataParallel/DDP.
+10:12:28 |   No self-imposed session timeout — training runs until Kaggle itself ends the session, or until cfg.epochs / early stopping is reached, whichever comes first. Resuming after a Kaggle-imposed stop is handled entirely by checkpoint auto-detection below, not by any wall-clock budget this process tracks itself.
+10:12:28 |   Mid-epoch checkpoint interval: 200 optimizer steps (enabled) — this, not any timeout prediction, is what makes an abrupt Kaggle kill resumable.
+10:12:40 | Resuming from outputs\exp_a_cfp_imnet_wm_s42\mid_epoch.pth
+10:12:43 |   Resumed from a MID-epoch checkpoint (was at batch 623 of epoch 9, which did NOT complete). Weights/optimizer/scheduler/scaler/EMA restored exactly; epoch 9's data iteration will be REDONE from batch 0 (scheduler.step() for this epoch has not yet been called, so this is consistent — see save_checkpoint() docstring for the full tradeoff).
+10:12:43 | ======================================================================
+10:12:43 | RESUME SUMMARY
+10:12:43 | ======================================================================
+10:12:43 |   Checkpoint file       : mid_epoch.pth
+10:12:43 |   Checkpoint path       : outputs\exp_a_cfp_imnet_wm_s42\mid_epoch.pth
+10:12:43 |   Checkpoint type       : mid-epoch (partial epoch)
+10:12:43 |   Resumed epoch         : 9
+10:12:43 |   Resumed batch_idx     : 623
+10:12:43 |   Global step           : 4200
+10:12:43 |   Best val F1 so far    : 0.3790
+10:12:43 |   Scheduler last_epoch  : 8
+10:12:43 |   Scheduler warmup_epochs : 5
+10:12:43 |   Scheduler total_epochs  : 75
+10:12:43 |   Current LR (backbone / decoder) : 9.95e-06 / 9.95e-05
+10:12:43 |   Model weights         : ✅ restored (unconditional)
+10:12:43 |   Optimizer state       : ✅ restored
+10:12:43 |   Scheduler state       : ✅ restored
+10:12:43 |   EMA state             : ✅ restored
+10:12:43 |   GradScaler state      : ✅ restored
+10:12:43 | ======================================================================
+10:12:43 | Config saved to outputs\exp_a_cfp_imnet_wm_s42\config.json
+10:12:43 | 
+10:12:43 | Starting training...
+10:13:06 |     [mem] batch 0/972 | alloc=7.13GB reserved=7.84GB peak=8.48GB | RAM=13.05/17.01GB
+10:13:06 |            self_rss=2.27GB children_rss=3.16GB children=4 | gpu0=8.81/11.94GB(100%)
