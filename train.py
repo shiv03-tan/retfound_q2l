@@ -478,7 +478,7 @@ def main():
     parser = argparse.ArgumentParser(description="Q2L Lesion Detection Training")
     parser.add_argument(
         "--experiment", "-e", type=str, required=True,
-        choices=["a", "b", "c", "d", "p0", "p1", "j0", "j1", "j3", "j4", "j5", "a_pad", "b_pad", "p0_pad", "p1_pad", "j0_pad", "j1_pad", "j5_pad", "a_imnet", "b_imnet", "p0_imnet", "p1_imnet", "j0_imnet", "j1_imnet", "j5_imnet", "d_imnet", "d_pad", "a_pool", "b_pool"],
+        choices=["a", "b", "c", "d", "p0", "p1", "j0", "j1", "j3", "j4", "j5", "a_pad", "b_pad", "p0_pad", "p1_pad", "j0_pad", "j1_pad", "j5_pad", "a_imnet", "b_imnet", "p0_imnet", "p1_imnet", "j0_imnet", "j1_imnet", "j5_imnet", "d_imnet", "d_pad", "a_pool", "b_pool", "c_bce", "c_uniform", "c_random", "c_in21k"],
         help="Experiment: a=CFP, b=UWF, c=Joint, d=Joint+CMQC, "
              "j0=shared, j1=static, j3=gated_modality, j4=gated_content, j5=gated_full",
     )

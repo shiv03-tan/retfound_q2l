@@ -375,6 +375,26 @@ def _get_config_base(experiment: str, project_root: str = ".") -> Config:
 def get_config(experiment: str, project_root: str = ".") -> Config:
     """Base experiments, plus <exp>_pad (pad-to-square preprocessing) and
     <exp>_imnet (separate folder for the ImageNet MAE backbone)."""
+    # JIT revision ablations: configuration C with one component changed.
+    if experiment in ("c_bce", "c_uniform", "c_random", "c_in21k"):
+        cfg = _get_config_base("c", project_root)
+        if experiment == "c_bce":
+            # ASL with gamma_pos = gamma_neg = 0 and clip = 0 is plain BCE
+            cfg.asl_gamma_pos = 0.0
+            cfg.asl_gamma_neg = 0.0
+            cfg.asl_clip = 0.0
+            cfg.description = "Ablation: C with BCE instead of ASL"
+        elif experiment == "c_uniform":
+            cfg.class_balance_enabled = False
+            cfg.description = "Ablation: C with uniform class weights"
+        elif experiment == "c_random":
+            cfg.balanced_sampling = False
+            cfg.description = "Ablation: C with random, not modality-balanced, sampling"
+        else:
+            cfg.description = "Ablation: C initialized from supervised ImageNet-21k ViT-L"
+        cfg.experiment = "exp_" + experiment
+        return cfg
+
     if experiment in ("a_pool", "b_pool"):
         cfg = _get_config_base(experiment[0], project_root)
         cfg.experiment = cfg.experiment + "_pool"
